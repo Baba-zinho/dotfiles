@@ -12,7 +12,7 @@
     },
     "Homepage": {
       "URL": "about:blank",
-      "StartPage": "none"
+      "StartPage": "previous-session"
     },
     "NewTabPage": false,
     "SearchEngines": {
