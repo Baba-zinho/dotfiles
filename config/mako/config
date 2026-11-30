@@ -40,11 +40,12 @@ default-timeout=1500
 
 [app-name=clavier]
 anchor=bottom-center
-margin=0,0,120,0
-width=170
-padding=6,12
-border-radius=10
+margin=0,0,220,0
+width=150
+padding=4,10
+border-size=1
+border-radius=8
 text-alignment=center
-font=Maple Mono NF 13
+font=Maple Mono NF Italic 11
 format=%s
 border-color=#7393ea

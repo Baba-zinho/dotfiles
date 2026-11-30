@@ -12,5 +12,5 @@ swaymsg -t subscribe -m '["input"]' \
         "English (US)"*)  fr="Anglais (US)" ;;
         *)                fr="$nom" ;;
     esac
-    notify-send -a clavier -r 4242 -t 1200 "$icone  $fr"
+    id=$(notify-send -p -a clavier -r "${id:-0}" -t 1200 "$icone  $fr")
 done
