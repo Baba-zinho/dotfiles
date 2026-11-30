@@ -37,3 +37,9 @@ default-timeout=0
 [category=osd]
 border-color=#7393ea
 default-timeout=1500
+
+[app-name=clavier]
+width=220
+text-alignment=center
+font=Maple Mono NF 15
+border-color=#7393ea
