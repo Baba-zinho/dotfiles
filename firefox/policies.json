@@ -80,14 +80,6 @@
       "browser.tabs.firefox-view": {
         "Value": false,
         "Status": "default"
-      },
-      "browser.link.open_newwindow": {
-        "Value": 1,
-        "Status": "default"
-      },
-      "browser.link.open_newwindow.restriction": {
-        "Value": 0,
-        "Status": "default"
       }
     }
   }
