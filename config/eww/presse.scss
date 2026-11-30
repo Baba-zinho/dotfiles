@@ -10,3 +10,6 @@
 .presse-image { min-height: 110px; border-radius: 6px; background-size: contain; background-repeat: no-repeat; background-position: left center; }
 .presse-suppr { padding: 8px 10px; color: $comment; }
 .presse-suppr:hover { color: $red; }
+.presse-epingle { padding: 8px 10px; color: $comment; }
+.presse-epingle:hover { color: $fg; }
+.presse-epingle.on { color: $green; }
