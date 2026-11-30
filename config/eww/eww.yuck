@@ -99,3 +99,4 @@
     (button :class "btn eteindre" :tooltip "Éteindre"
             :onclick "eww close panneau; swaynag -t warning -m 'Éteindre ?' -B 'Oui' 'systemctl poweroff' &"
       (label :text "󰐥"))))
+(include "./wifi.yuck")

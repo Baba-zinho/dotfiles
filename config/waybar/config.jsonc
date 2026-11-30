@@ -58,7 +58,8 @@
         "format-ethernet": "󰈀 filaire",
         "format-disconnected": "󰤭 hors ligne",
         "tooltip-format": "{ifname} · {ipaddr}\n{essid}",
-        "on-click": "nm-connection-editor"
+        "on-click": "~/.config/eww/scripts/wifi.sh ouvrir",
+        "on-click-right": "nm-connection-editor"
     },
     "cpu":    { "format": "󰻠 {usage}%", "interval": 5 },
     "memory": { "format": "󰍛 {percentage}%", "interval": 10, "tooltip-format": "{used:0.1f} / {total:0.1f} Gio" },

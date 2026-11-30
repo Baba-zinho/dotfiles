@@ -17,7 +17,7 @@ set $menu  pkill -x wofi || wofi --show drun
 
 # ═════════════════════════ Entrées ═════════════════════════
 input type:keyboard {
-    xkb_layout  fr
+    xkb_layout  fr,us
     repeat_delay 300
     repeat_rate  40
 }
@@ -27,6 +27,8 @@ input type:touchpad {
     natural_scroll   enabled
     dwt              enabled
     middle_emulation enabled
+    accel_profile "flat" # disable mouse acceleration (enabled by default; to set it manually, use "adaptive" instead of "flat")
+    pointer_accel 0.5 # set mouse sensitivity (between -1 and 1)
 }
 
 # ═════════════════════════ Écran & fond ═════════════════════════
@@ -148,6 +150,8 @@ bindsym --locked XF86AudioMute         exec pactl set-sink-mute @DEFAULT_SINK@ t
 bindsym --locked XF86AudioMicMute      exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
 bindsym --locked XF86MonBrightnessUp   exec brightnessctl set 10%+
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 10%-
+
+bindsym $mod+space input type:keyboard xkb_switch_layout next
 
 # ═════════════════════════ Barre ═════════════════════════
 bar {
