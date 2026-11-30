@@ -27,8 +27,8 @@ input type:touchpad {
     natural_scroll   enabled
     dwt              enabled
     middle_emulation enabled
-    accel_profile "flat" # disable mouse acceleration (enabled by default; to set it manually, use "adaptive" instead of "flat")
-    pointer_accel 0.5 # set mouse sensitivity (between -1 and 1)
+    accel_profile "flat"
+    pointer_accel 0.5
 }
 
 # ═════════════════════════ Écran & fond ═════════════════════════
