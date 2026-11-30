@@ -11,7 +11,7 @@
 
     "modules-left":   ["sway/workspaces", "sway/mode", "sway/window"],
     "modules-center": ["clock"],
-    "modules-right":  ["pulseaudio", "network", "bluetooth", "cpu", "memory", "backlight", "battery", "tray"],
+    "modules-right":  ["bluetooth", "network", "cpu", "memory", "pulseaudio", "backlight", "battery", "tray"],
 
     // ─── Gauche ───
     "sway/workspaces": {

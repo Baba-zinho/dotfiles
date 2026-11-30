@@ -9,7 +9,7 @@
 
 (defwindow bluetooth
   :monitor 0
-  :geometry (geometry :x "147px" :y "10px" :width "340px" :anchor "top right")
+  :geometry (geometry :x "287px" :y "10px" :width "340px" :anchor "top right")
   :stacking "overlay"
   :exclusive false
   :focusable false
