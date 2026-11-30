@@ -22,7 +22,7 @@
 ;; ═════════════ Fenêtre ═════════════
 (defwindow panneau
   :monitor 0
-  :geometry (geometry :x "10px" :y "10px" :width "380px" :anchor "top right")
+  :geometry (geometry :x "6px" :y "6px" :width "380px" :anchor "top right")
   :stacking "overlay"
   :exclusive false
   :focusable false
