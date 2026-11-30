@@ -1,2 +1,3 @@
 #!/usr/bin/env bash
-swaymsg "[app_id=firefox] focus" > /dev/null 2>&1 || exec firefox
+id=$(swaymsg -t get_tree | jq -r "[.. | select(.type? == \"workspace\") | select(any(..; .focused? == true)) | .. | select(.app_id? == \"firefox\") | .id][0] // empty")
+if [ -n "$id" ]; then swaymsg "[con_id=$id] focus" > /dev/null; else exec firefox --new-window; fi
