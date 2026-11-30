@@ -1,6 +1,6 @@
 # dotfiles « Feels »
 
-SwayFX · Waybar · kitty · wofi · Nemo · fish + Starship · mako · eww, sur openSUSE Tumbleweed **Slowroll**.
+SwayFX · Waybar · kitty · wofi · Nemo · fish + Starship · mako · eww · fastfetch, sur openSUSE Tumbleweed **Slowroll**.
 Palette tirée du fond d'écran : bleu nuit `#0e1726`, vert grenouille `#4cc274`, bleu `#7393ea`, orange `#e8894f`.
 
 ## Installer sur un PC neuf
@@ -22,7 +22,7 @@ Les anciens fichiers de config éventuels sont mis de côté dans `~/.config-ava
 - ajoute les dépôts `home:neifua` (SwayFX) et `home:BRavens:Compositors` (SceneFX) ;
 - installe SwayFX, les applis, le son PipeWire, NetworkManager, le Bluetooth, les pilotes Intel, fish, Starship… ;
 - télécharge ce qui n'est pas dans les dépôts : police Maple Mono NF, thème adw-gtk3, icônes xsi de Nemo, curseur Bibata, dossiers Papirus verts ;
-- configure Firefox (`firefox/policies.json`) : Bitwarden et uBlock Origin, page vide, Startpage, protection stricte (sauf Teams), densité compacte ;
+- configure Firefox (`firefox/policies.json`) : Bitwarden et uBlock Origin, restauration des onglets, Startpage, protection stricte (sauf Teams), densité compacte ;
 - relie chaque élément de `config/` dans `~/.config` (liens symboliques) ;
 - active les services, le démarrage automatique de Sway sur le TTY1 et l'identité Git.
 
@@ -41,20 +41,23 @@ Tout est dans **`config/`**, rangé exactement comme `~/.config` :
 dotfiles/
 ├── install.sh      installe tout (une commande)
 ├── config/         sway  waybar  kitty  wofi  swappy  mako  eww  fish
-│                   gtk-3.0  gtk-4.0  starship.toml
+│                   fastfetch  gtk-3.0  gtk-4.0  starship.toml
 ├── firefox/        policies.json (préférences et extensions de Firefox)
 └── wallpapers/     feels.png
 ```
 
-Dans `config/eww/`, `menus.sh` gère tous les menus (un seul ouvert à la fois),
+Dans `config/eww/`, `menus.sh` gère tous les menus et le lanceur wofi (un seul ouvert à la fois),
 `menus.scss` contient leur style commun, et chaque menu a son fichier `.yuck`.
+Dans `config/sway/`, `config` est la config principale, `config.d/` regroupe les ajouts par thème
+(menus, presse-papiers, thème, déplacement des fenêtres, Firefox) et `scripts/` les petits scripts.
 
 ## Modifier et sauvegarder
 
 Les fichiers de `~/.config` **sont** ceux du dépôt (liens) : modifie-les normalement, puis dans fish :
 
 - `dsave` : enregistre et envoie tout sur GitHub ;
-- `dots` : va dans `~/dotfiles`.
+- `dots` : va dans `~/dotfiles` ;
+- `fastfetch` : infos système avec le logo Pepe (s'adapte à la taille du terminal).
 
 Pour changer une couleur partout, modifie le même code hex dans `sway/palette.conf`, `waybar/style.css`,
 `wofi/style.css`, `kitty.conf`, `mako/config`, `gtk-3.0/gtk.css`, `eww.scss`, `feels-colors.fish` et `starship.toml`.
@@ -64,7 +67,8 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/palette.c
 | Raccourci | Action |
 | --- | --- |
 | Meta+Entrée | Terminal |
-| Meta+D | Lanceur (rappuyer pour fermer) |
+| Meta+D | Lanceur (Échap, clic ailleurs ou Meta+D pour fermer) |
+| Meta+B | Firefox (celui du bureau actuel, sinon une nouvelle fenêtre à gauche) |
 | Meta+E | Fichiers (Nemo) |
 | Meta+P | Panneau : heure, jauges, son, luminosité, musique, alimentation |
 | Meta+V | Presse-papiers (↑↓ choisir · Entrée coller · Suppr effacer · épingler) |
@@ -76,11 +80,13 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/palette.c
 | Meta+Maj+E | Quitter Sway |
 | Meta+H/J/K/L ou flèches | Changer de fenêtre (+Maj : déplacer) |
 | Meta+A | Conteneur parent |
+| Meta+R | Fenêtre de gauche à 65 % (rappuyer : 50/50) |
+| Meta+M | Échanger deux fenêtres (choisir la cible, Entrée ; Échap annule) |
 | Meta+1…0 | Bureau 1 à 10 (+Maj : y envoyer la fenêtre) |
 | Meta+Maj+S | Capture d'une zone à annoter |
 | Impr | Capture de l'écran |
 | Meta+N / Meta+Maj+N | Fermer la dernière / toutes les notifications |
-| Meta + clic gauche / droit | Déplacer / redimensionner à la souris |
+| Meta + clic gauche / droit | Déplacer (aperçu bleu de l'emplacement) / redimensionner à la souris |
 
 **Menus de la barre** : clic sur l'icône Bluetooth, Wi-Fi ou Son, ou sur l'horloge (panneau).
 Un seul menu à la fois ; Échap ou un clic sur une fenêtre le ferme. Clic droit sur le Wi-Fi :

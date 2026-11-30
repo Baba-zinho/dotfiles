@@ -13,7 +13,7 @@ set $up    k
 set $right l
 set $term  kitty
 set $files nemo
-# Lanceur en bascule : s'il est ouvert on le ferme, sinon on l'ouvre
+# Lanceur : géré comme les menus (Échap, clic ailleurs ou Meta+D le ferment)
 set $menu  ~/.config/eww/scripts/menus.sh ouvrir lanceur
 
 # ═════════════════════════ Entrées ═════════════════════════

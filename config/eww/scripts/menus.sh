@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ~/.config/eww/scripts/menus.sh — gestion de tous les menus eww (version rapide)
+# ~/.config/eww/scripts/menus.sh — gestion des menus eww et du lanceur wofi (un seul ouvert à la fois)
 MENUS=" wifi son bluetooth panneau presse "
 S=~/.config/eww/scripts
 
