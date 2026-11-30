@@ -31,7 +31,7 @@ default-timeout=3000
 
 [urgency=critical]
 border-color=#e5654a
-default-timeout=0
+default-timeout=5000
 
 # Notifications de volume / luminosité éventuelles : bordure bleue
 [category=osd]
