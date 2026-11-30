@@ -89,3 +89,7 @@ window#waybar.empty #window { background: transparent; border-color: transparent
 @keyframes clignote { to { background: alpha(@red, 0.4); } }
 
 #tray > .needs-attention { background: @orange; }
+
+#bluetooth { background: alpha(@bg, 0.72); border: 1px solid alpha(@border, 0.6); border-radius: 10px; padding: 0 12px; margin: 2px 0; color: @blue; }
+#bluetooth.disabled, #bluetooth.off { color: @comment; }
+#bluetooth.connected { color: @cyan; }

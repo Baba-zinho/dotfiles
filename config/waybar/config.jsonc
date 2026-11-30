@@ -11,7 +11,7 @@
 
     "modules-left":   ["sway/workspaces", "sway/mode", "sway/window"],
     "modules-center": ["clock"],
-    "modules-right":  ["pulseaudio", "network", "cpu", "memory", "backlight", "battery", "tray"],
+    "modules-right":  ["pulseaudio", "network", "bluetooth", "cpu", "memory", "backlight", "battery", "tray"],
 
     // ─── Gauche ───
     "sway/workspaces": {
@@ -61,6 +61,7 @@
         "on-click": "~/.config/eww/scripts/wifi.sh ouvrir",
         "on-click-right": "nm-connection-editor"
     },
+    "bluetooth": { "format": "󰂯", "format-disabled": "󰂲", "format-off": "󰂲", "format-connected": "󰂱 {num_connections}", "tooltip-format-connected": "{device_enumerate}", "tooltip-format-enumerate-connected": "{device_alias}", "on-click": "~/.config/eww/scripts/bluetooth.sh ouvrir" },
     "cpu":    { "format": "󰻠 {usage}%", "interval": 5 },
     "memory": { "format": "󰍛 {percentage}%", "interval": 10, "tooltip-format": "{used:0.1f} / {total:0.1f} Gio" },
     "backlight": {

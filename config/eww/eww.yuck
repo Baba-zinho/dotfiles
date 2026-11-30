@@ -101,3 +101,4 @@
       (label :text "󰐥"))))
 (include "./wifi.yuck")
 (include "./son.yuck")
+(include "./bluetooth.yuck")

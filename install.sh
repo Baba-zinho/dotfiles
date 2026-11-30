@@ -78,7 +78,7 @@ PAQUETS=(
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs
     # Socle absent d'une installation minimale
     pipewire pipewire-pulseaudio wireplumber
-    NetworkManager NetworkManager-connection-editor bluez
+    NetworkManager NetworkManager-connection-editor bluez blueman
     Mesa-dri intel-media-driver
     # Thème
     papirus-icon-theme adwaita-icon-theme
