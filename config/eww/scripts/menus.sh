@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ~/.config/eww/scripts/menus.sh — gestion de tous les menus eww (version rapide)
-MENUS=" wifi son bluetooth panneau "
+MENUS=" wifi son bluetooth panneau presse "
 S=~/.config/eww/scripts
 
 ouverts=""
@@ -20,8 +20,11 @@ case "$1" in
         nom=$2
         case " $ouverts " in *" $nom "*) fermer_tout; exit 0 ;; esac
         [ -n "$ouverts" ] && eww close $ouverts >/dev/null 2>&1
+        [ "$nom" = presse ] && eww update presse_sel=0 presse_liste="$("$S/presse.sh" liste)"
         eww open "$nom"
-        swaymsg mode menu >/dev/null &
+        if [ "$nom" = presse ]; then swaymsg mode presse >/dev/null &
+        else swaymsg mode menu >/dev/null &
+        fi
         case "$nom" in
             wifi)
                 ( eww update wifi_visible=true wifi_mdp_pour="" wifi_occupe=""

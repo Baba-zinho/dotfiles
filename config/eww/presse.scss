@@ -1,0 +1,12 @@
+// ~/.config/eww/presse.scss — presse-papiers
+.presse { padding: 16px; }
+.presse-vider { padding: 4px 10px; border-radius: 8px; font-size: 12px; color: $fg_dark; background-color: rgba($bg_hl, 0.6); }
+.presse-vider:hover { color: $red; }
+.presse-carte { background-color: rgba($bg_hl, 0.55); border-radius: 10px; border: 1px solid transparent; }
+.presse-carte:hover { background-color: rgba($bg_hl, 0.9); }
+.presse-carte.sel { border-color: $green; background-color: rgba($green, 0.12); }
+.presse-contenu { padding: 10px 12px; color: $fg; }
+.presse-texte { font-size: 13px; }
+.presse-image { min-height: 110px; border-radius: 6px; background-size: contain; background-repeat: no-repeat; background-position: left center; }
+.presse-suppr { padding: 8px 10px; color: $comment; }
+.presse-suppr:hover { color: $red; }

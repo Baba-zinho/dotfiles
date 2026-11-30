@@ -85,7 +85,7 @@ PAQUETS=(
     # Shell
     fish starship zoxide fzf eza bat
     # Outils pour ce script
-    git curl unzip tar xz meson jq
+    git curl unzip tar xz meson jq cliphist wtype
 )
 if ! sudo zypper --non-interactive install "${PAQUETS[@]}"; then
     jaune "⚠ Installation groupée refusée : on réessaie un par un"

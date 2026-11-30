@@ -1,0 +1,43 @@
+;; ~/.config/eww/presse.yuck — presse-papiers façon Windows 11 (Meta+V)
+
+(defvar presse_liste "[]")
+(defvar presse_sel 0)
+
+(defwindow presse
+  :monitor 0
+  :geometry (geometry :x "0px" :y "0px" :width "400px" :anchor "center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww"
+  (presse-panneau))
+
+(defwidget presse-panneau []
+  (box :class "panneau presse" :orientation "v" :space-evenly false :spacing 8
+    (box :class "wifi-entete" :space-evenly false
+      (label :class "wifi-titre" :halign "start" :hexpand true :text "Presse-papiers")
+      (button :class "presse-vider" :onclick "~/.config/eww/scripts/presse.sh vider &"
+        (label :text "Tout effacer")))
+    (box :class "separateur")
+    (label :class "wifi-sous-titre" :halign "start" :visible {arraylength(presse_liste) == 0}
+           :text "Rien de copié pour l'instant")
+    (scroll :vscroll true :hscroll false :height 380 :visible {arraylength(presse_liste) > 0}
+      (box :orientation "v" :space-evenly false :spacing 6
+        (for e in presse_liste
+          (presse-element :e e))))
+    (box :class "separateur")
+    (label :class "wifi-aide" :halign "center"
+           :text "↑↓ choisir · Entrée coller · Suppr effacer · Échap fermer")))
+
+(defwidget presse-element [e]
+  (box :class {e.n == presse_sel ? "presse-carte sel" : "presse-carte"} :space-evenly false
+    (button :class "presse-contenu" :hexpand true
+            :onclick "~/.config/eww/scripts/presse.sh coller ${e.id} &"
+      (box :orientation "v" :space-evenly false
+        (label :class "presse-texte" :visible {!e.image} :halign "start" :xalign 0
+               :wrap true :limit-width 140 :text {e.texte})
+        (box :class "presse-image" :visible {e.image}
+             :style {e.image ? "background-image: url('${e.chemin}');" : ""})))
+    (button :class "presse-suppr" :valign "start"
+            :onclick "~/.config/eww/scripts/presse.sh suppr ${e.id} &"
+      (label :text "󰅖"))))
