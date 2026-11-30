@@ -15,7 +15,7 @@ max-icon-size=48
 anchor=top-right
 layer=overlay
 max-visible=4
-default-timeout=5000
+default-timeout=1500
 format=<b>%s</b>\n%b
 
 # Fond semi-transparent (e0 = 88 %) : SwayFX le floute

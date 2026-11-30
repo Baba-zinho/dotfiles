@@ -28,10 +28,12 @@ case "$1" in
     ouvrir)
         if eww active-windows | grep -q '^wifi:'; then
             eww close wifi
+            swaymsg mode default >/dev/null
             eww update wifi_visible=false wifi_mdp_pour="" wifi_occupe=""
         else
             eww update wifi_visible=true wifi_mdp_pour="" wifi_occupe=""
             eww open wifi
+            swaymsg mode wifi >/dev/null
             rafraichir
             ( nmcli device wifi rescan >/dev/null 2>&1; sleep 2; rafraichir ) &
         fi ;;
@@ -66,4 +68,7 @@ case "$1" in
             notify-send -a Wi-Fi -u critical "Wi-Fi" "Mot de passe incorrect pour $ssid"
         fi
         eww update wifi_occupe=""; rafraichir ;;
+    fermer)
+        eww close wifi; eww update wifi_visible=false wifi_mdp_pour="" wifi_occupe=""
+        swaymsg mode default >/dev/null ;;
 esac

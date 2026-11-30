@@ -28,7 +28,7 @@ input type:touchpad {
     dwt              enabled
     middle_emulation enabled
     accel_profile "flat"
-    pointer_accel 0.5
+    pointer_accel 0
 }
 
 # ═════════════════════════ Écran & fond ═════════════════════════
@@ -40,8 +40,8 @@ font pango:Maple Mono NF 10
 default_border pixel 2
 default_floating_border pixel 2
 hide_edge_borders --i3 smart
-gaps inner 8
-gaps outer 4
+gaps inner 2
+gaps outer 2
 
 # classe                  bordure  fond     texte     indicateur  bordure_enfant
 client.focused            $green   $bg      $fg       $mint       $green
