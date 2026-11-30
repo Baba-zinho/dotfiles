@@ -33,17 +33,54 @@
       ]
     },
     "Preferences": {
-      "browser.startup.homepage": { "Value": "about:blank", "Status": "default" },
-      "browser.urlbar.suggest.engines": { "Value": false, "Status": "default" },
-      "signon.rememberSignons": { "Value": false, "Status": "default" },
-      "extensions.formautofill.addresses.enabled": { "Value": false, "Status": "default" },
-      "extensions.formautofill.creditCards.enabled": { "Value": false, "Status": "default" },
-      "browser.compactmode.show": { "Value": true, "Status": "default" },
-      "browser.uidensity": { "Value": 1, "Status": "default" },
-      "sidebar.revamp": { "Value": true, "Status": "default" },
-      "sidebar.verticalTabs": { "Value": true, "Status": "default" },
-      "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons": { "Value": false, "Status": "default" },
-      "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features": { "Value": false, "Status": "default" }
+      "browser.startup.homepage": {
+        "Value": "about:blank",
+        "Status": "default"
+      },
+      "browser.urlbar.suggest.engines": {
+        "Value": false,
+        "Status": "default"
+      },
+      "signon.rememberSignons": {
+        "Value": false,
+        "Status": "default"
+      },
+      "extensions.formautofill.addresses.enabled": {
+        "Value": false,
+        "Status": "default"
+      },
+      "extensions.formautofill.creditCards.enabled": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.compactmode.show": {
+        "Value": true,
+        "Status": "default"
+      },
+      "browser.uidensity": {
+        "Value": 1,
+        "Status": "default"
+      },
+      "sidebar.revamp": {
+        "Value": true,
+        "Status": "default"
+      },
+      "sidebar.verticalTabs": {
+        "Value": true,
+        "Status": "default"
+      },
+      "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.tabs.firefox-view": {
+        "Value": false,
+        "Status": "default"
+      }
     }
   }
 }
