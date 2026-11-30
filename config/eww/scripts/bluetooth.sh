@@ -1,66 +1,55 @@
 #!/usr/bin/env bash
-# ~/.config/eww/scripts/bluetooth.sh — panneau Bluetooth (bluetoothctl + eww)
+# ~/.config/eww/scripts/bluetooth.sh — panneau Bluetooth (lecture via D-Bus, rapide)
 
-etat() { bluetoothctl show 2>/dev/null | grep -q "Powered: yes" && echo true || echo false; }
+objets() {
+    busctl --system --json=short call org.bluez / \
+        org.freedesktop.DBus.ObjectManager GetManagedObjects 2>/dev/null || echo '{"data":[{}]}'
+}
+
+adaptateur() {
+    objets | jq -r '.data[0] | to_entries[] | select(.value["org.bluez.Adapter1"]) | .key' | head -n1
+}
+
+etat() {
+    objets | jq -r '[.data[0][] | .["org.bluez.Adapter1"] // empty | .Powered.data] | .[0] // false'
+}
 
 liste() {
-    bluetoothctl devices 2>/dev/null | while read -r _ mac nom; do
-        [ -z "$mac" ] && continue
-        [ "$nom" = "${mac//:/-}" ] && continue
-        info=$(bluetoothctl info "$mac" 2>/dev/null)
-        co=$(grep -q "Connected: yes" <<<"$info" && echo true || echo false)
-        ap=$(grep -q "Paired: yes" <<<"$info" && echo true || echo false)
-        ic=$(sed -n 's/^\s*Icon: //p' <<<"$info")
-        printf '%s\t%s\t%s\t%s\t%s\n' "$mac" "$nom" "$co" "$ap" "$ic"
-    done | jq -R -s -c '
-        split("\n") | map(select(length > 0) | split("\t")
-          | {mac: .[0], nom: .[1], connecte: (.[2] == "true"), appaire: (.[3] == "true"), type: .[4]})
+    objets | jq -c '
+        [.data[0][] | .["org.bluez.Device1"] // empty | select(.Name)
+         | {mac: .Address.data, nom: (.Alias.data // .Name.data),
+            connecte: (.Connected.data // false), appaire: (.Paired.data // false),
+            type: (.Icon.data // "")}]
         | sort_by([(if .connecte then 0 elif .appaire then 1 else 2 end), .nom]) | .[:12]'
 }
 
 rafraichir() { eww update bt_liste="$(liste)" bt_on="$(etat)"; }
 
-fermer() {
-    eww close bluetooth
-    eww update bt_visible=false bt_occupe=""
-    swaymsg mode default >/dev/null
-    bluetoothctl scan off >/dev/null 2>&1
-}
-
 case "$1" in
     liste) liste ;;
     etat)  etat ;;
-    ouvrir)
-        if eww active-windows | grep -q '^bluetooth:'; then
-            fermer
-        else
-            eww close wifi son panneau >/dev/null 2>&1
-            eww update wifi_visible=false bt_visible=true bt_occupe="" >/dev/null 2>&1
-            eww open bluetooth
-            swaymsg mode bluetooth >/dev/null
-            rafraichir
-            ( bluetoothctl --timeout 20 scan on >/dev/null 2>&1 ) &
-        fi ;;
-    fermer) fermer ;;
     basculer)
+        a=$(adaptateur)
         if [ "$(etat)" = true ]; then
-            bluetoothctl power off >/dev/null
+            eww update bt_on=false
+            busctl --system set-property org.bluez "$a" org.bluez.Adapter1 Powered b false
         else
+            eww update bt_on=true
             rfkill unblock bluetooth 2>/dev/null
-            bluetoothctl power on >/dev/null
-            ( bluetoothctl --timeout 20 scan on >/dev/null 2>&1 ) &
+            busctl --system set-property org.bluez "$a" org.bluez.Adapter1 Powered b true
+            ( bluetoothctl --timeout 20 scan on >/dev/null 2>&1 & )
         fi
-        sleep 1; rafraichir ;;
+        rafraichir ;;
     clic)
         mac=$2
-        info=$(bluetoothctl info "$mac" 2>/dev/null)
-        nom=$(sed -n 's/^\s*Name: //p' <<<"$info")
         eww update bt_occupe="$mac"
-        if grep -q "Connected: yes" <<<"$info"; then
+        appareil=$(liste | jq -c --arg m "$mac" '.[] | select(.mac == $m)')
+        nom=$(jq -r '.nom' <<<"$appareil")
+        if [ "$(jq -r '.connecte' <<<"$appareil")" = true ]; then
             bluetoothctl disconnect "$mac" >/dev/null 2>&1 \
                 && notify-send -a Bluetooth "Bluetooth" "$nom déconnecté"
         else
-            if ! grep -q "Paired: yes" <<<"$info"; then
+            if [ "$(jq -r '.appaire' <<<"$appareil")" != true ]; then
                 bluetoothctl --timeout 20 pair "$mac" >/dev/null 2>&1
                 bluetoothctl trust "$mac" >/dev/null 2>&1
             fi

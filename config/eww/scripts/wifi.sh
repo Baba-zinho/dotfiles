@@ -39,7 +39,7 @@ case "$1" in
         fi ;;
 
     basculer)
-        if [ "$(etat)" = true ]; then nmcli radio wifi off; else nmcli radio wifi on; fi
+        if [ "$(etat)" = true ]; then eww update wifi_on=false; nmcli radio wifi off; else eww update wifi_on=true; nmcli radio wifi on; fi
         sleep 1; rafraichir ;;
 
     connecter)
