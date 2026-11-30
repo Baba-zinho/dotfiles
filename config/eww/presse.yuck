@@ -35,7 +35,7 @@
             :onclick "~/.config/eww/scripts/presse.sh coller ${e.id} &"
       (box :orientation "v" :space-evenly false
         (label :class "presse-texte" :visible {!e.image} :halign "start" :xalign 0
-               :wrap true :limit-width 140 :text {e.texte})
+               :text {e.apercu})
         (box :class "presse-image" :visible {e.image}
              :style {e.image ? "background-image: url('${e.chemin}');" : ""})))
     (box :orientation "v" :space-evenly false :valign "start"
