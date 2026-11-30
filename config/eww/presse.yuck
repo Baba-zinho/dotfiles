@@ -42,7 +42,7 @@
       (button :class {e.epingle ? "presse-epingle on" : "presse-epingle"}
               :tooltip {e.epingle ? "Désépingler" : "Épingler"}
               :onclick "~/.config/eww/scripts/presse.sh epingle ${e.id} &"
-        (label :text {e.epingle ? "󰐃" : "󰤱"}))
+        (label :text {e.epingle ? "󰐃" : "󰐃"}))
       (button :class "presse-suppr" :visible {!e.epingle} :tooltip "Supprimer"
               :onclick "~/.config/eww/scripts/presse.sh suppr ${e.id} &"
         (label :text "󰅖")))))
