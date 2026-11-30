@@ -39,7 +39,12 @@ border-color=#7393ea
 default-timeout=1500
 
 [app-name=clavier]
-width=220
+anchor=bottom-center
+margin=0,0,120,0
+width=170
+padding=6,12
+border-radius=10
 text-alignment=center
-font=Maple Mono NF 15
+font=Maple Mono NF 13
+format=%s
 border-color=#7393ea
