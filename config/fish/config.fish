@@ -3,7 +3,7 @@
 # (fish charge automatiquement tout ce qui est dans conf.d/ avant ce fichier)
 
 if status is-interactive
-    # Pas de message d'accueil (on mettra fastfetch ici plus tard)
+    # Pas de message d'accueil
     set -g fish_greeting
 
     # ── Prompt ──
@@ -57,11 +57,13 @@ if status is-interactive
     # Dotfiles : aller dans le dépôt / tout sauvegarder sur GitHub
     abbr -a dots  'cd ~/dotfiles'
     abbr -a dsave 'git -C ~/dotfiles add -A && git -C ~/dotfiles commit -m "maj config" && git -C ~/dotfiles push'
+
     abbr -a ..   'cd ..'
     abbr -a ...  'cd ../..'
 end
 
 # Variables d'environnement (valables aussi en mode non interactif)
-set -gx EDITOR nano          # on passera à nvim quand on fera Neovim
+set -gx EDITOR nano
 fish_add_path -g ~/.local/bin
+# openSUSE définit une fenêtre de mot de passe graphique qui plante sous Sway : git demande dans le terminal
 set -e SSH_ASKPASS

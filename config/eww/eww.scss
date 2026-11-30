@@ -103,6 +103,7 @@ scale slider {
 .quitter:hover        { color: $blue; }
 .redemarrer:hover     { color: $orange; }
 .eteindre:hover       { color: $red; }
-@import "wifi";
-@import "son";
+
+// Menus (Wi-Fi, Bluetooth, Son) et presse-papiers
+@import "menus";
 @import "presse";

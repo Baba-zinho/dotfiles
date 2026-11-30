@@ -33,11 +33,8 @@ default-timeout=3000
 border-color=#e5654a
 default-timeout=5000
 
-# Notifications de volume / luminosité éventuelles : bordure bleue
-[category=osd]
-border-color=#7393ea
-default-timeout=1500
 
+# Changement de disposition du clavier (Meta+Espace) : petite pastille en bas au centre
 [app-name=clavier]
 anchor=bottom-center
 margin=0,0,220,0

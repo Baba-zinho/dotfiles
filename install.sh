@@ -85,7 +85,7 @@ PAQUETS=(
     # Shell
     fish starship zoxide fzf eza bat
     # Outils pour ce script
-    git curl unzip tar xz meson jq cliphist wtype
+    git gh curl unzip tar xz meson jq cliphist wtype
 )
 if ! sudo zypper --non-interactive install "${PAQUETS[@]}"; then
     jaune "⚠ Installation groupée refusée : on réessaie un par un"
@@ -143,11 +143,13 @@ mkdir -p "$HOME/.local/share/icons/default"
 printf '[Icon Theme]\nInherits=Bibata-Modern-Classic\n' > "$HOME/.local/share/icons/default/index.theme"
 vert "✔ Bibata-Modern-Classic"
 
-# ── 5b. Firefox : préférences et extensions (firefox/policies.json) ──
+
+# ── 5b. Firefox : préférences et extensions (firefox/policies.json) ─────
 etape "Firefox"
 sudo zypper --non-interactive install MozillaFirefox >/dev/null 2>&1 || true
 sudo install -Dm644 "$DOTDIR/firefox/policies.json" /etc/firefox/policies/policies.json
 vert "✔ Firefox configuré (vérifiable dans about:policies)"
+
 # ── 6. Configs : un lien par élément de config/ ───────────────────────
 etape "Liens des configs"
 SAUVEGARDE="$HOME/.config-avant-dotfiles/$(date +%Y%m%d-%H%M%S)"
@@ -168,7 +170,7 @@ for element in "$DOTDIR"/config/*; do
 done
 lier "$DOTDIR/wallpapers" "$HOME/.local/share/wallpapers"
 if [ -d "$SAUVEGARDE" ]; then jaune "Anciennes configs mises de côté dans : $SAUVEGARDE"; fi
-chmod +x "$DOTDIR"/config/eww/scripts/*.sh
+chmod +x "$DOTDIR"/config/eww/scripts/*.sh "$DOTDIR"/config/sway/scripts/*.sh
 
 # ── 7. Réglages système et session ─────────────────────────────────────
 etape "Services et session"
@@ -189,7 +191,21 @@ fi
 EOF
 fi
 
-# ── 8. Fin ─────────────────────────────────────────────────────────────
+# ── 8. Git : identité pour « dsave » ───────────────────────────────────
+etape "Git"
+git config --global user.name  >/dev/null || git config --global user.name  "Baba-zinho"
+git config --global user.email >/dev/null || git config --global user.email "Baba-zinho@users.noreply.github.com"
+git -C "$DOTDIR" remote set-url origin "$REPO_URL" 2>/dev/null || true
+if gh auth status >/dev/null 2>&1; then
+    gh auth setup-git >/dev/null 2>&1 || true
+    vert "✔ GitHub déjà connecté : « dsave » est prêt"
+else
+    jaune "GitHub n'est pas encore connecté sur ce PC (nécessaire pour « dsave ») :"
+    echo "    1. crée un jeton sur github.com/settings/tokens/new (cases repo, read:org, workflow)"
+    echo "    2. echo \"ghp_TON_JETON\" | gh auth login --with-token && gh auth setup-git"
+fi
+
+# ── 9. Fin ─────────────────────────────────────────────────────────────
 etape "Terminé"
 vert "✔ Tout est installé."
 echo "  • Redémarre (sudo reboot) puis connecte-toi sur le TTY1 : Sway se lance tout seul."

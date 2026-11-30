@@ -18,14 +18,14 @@
   (wifi-panneau))
 
 (defwidget wifi-panneau []
-  (box :class "panneau wifi" :orientation "v" :space-evenly false :spacing 8
-    (box :class "wifi-entete" :space-evenly false
-      (label :class "wifi-titre" :halign "start" :hexpand true :text "Wi-Fi")
+  (box :class "panneau menu" :orientation "v" :space-evenly false :spacing 8
+    (box :class "menu-entete" :space-evenly false
+      (label :class "menu-titre" :halign "start" :hexpand true :text "Wi-Fi")
       (button :class {wifi_on == "true" ? "interrupteur on" : "interrupteur off"}
               :onclick "~/.config/eww/scripts/wifi.sh basculer &"
         (box :class "pastille" :halign {wifi_on == "true" ? "end" : "start"})))
     (box :class "separateur")
-    (label :class "wifi-sous-titre" :halign "start"
+    (label :class "menu-sous-titre" :halign "start"
            :text {wifi_on == "true" ? (arraylength(wifi_liste) > 0 ? "Réseaux" : "Recherche des réseaux…") : "Wi-Fi désactivé"})
     (scroll :vscroll true :hscroll false :height 250 :visible {wifi_on == "true"}
       (box :orientation "v" :space-evenly false :spacing 2
@@ -33,17 +33,17 @@
           (wifi-reseau :r r))))
     (box :class "wifi-mdp" :orientation "v" :space-evenly false :spacing 6
          :visible {wifi_mdp_pour != ""}
-      (label :class "wifi-sous-titre" :halign "start" :limit-width 34
+      (label :class "menu-sous-titre" :halign "start" :limit-width 34
              :text "Mot de passe pour « ${wifi_mdp_pour} »")
       (input :class "champ" :password true
              :onaccept "~/.config/eww/scripts/wifi.sh connecter_mdp '{}' &")
-      (label :class "wifi-aide" :halign "start" :text "Entrée pour se connecter"))
+      (label :class "menu-aide" :halign "start" :text "Entrée pour se connecter"))
     (box :class "separateur")
-    (button :class "wifi-lien" :onclick "~/.config/eww/scripts/menus.sh fermer; nm-connection-editor &"
+    (button :class "menu-lien" :onclick "~/.config/eww/scripts/menus.sh fermer; nm-connection-editor &"
       (label :halign "start" :text "󰒓  Paramètres réseau…"))))
 
 (defwidget wifi-reseau [r]
-  (button :class {r.actif ? "reseau actif" : "reseau"}
+  (button :class {r.actif ? "ligne-menu actif" : "ligne-menu"}
           :onclick "~/.config/eww/scripts/wifi.sh connecter '${r.ssid}' ${r.secu} ${r.connu} &"
     (box :space-evenly false :spacing 12
       (label :class "signal"

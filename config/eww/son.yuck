@@ -13,8 +13,8 @@
   (son-panneau))
 
 (defwidget son-panneau []
-  (box :class "panneau sonp" :orientation "v" :space-evenly false :spacing 8
-    (label :class "sonp-titre" :halign "start" :text "Son")
+  (box :class "panneau menu" :orientation "v" :space-evenly false :spacing 8
+    (label :class "menu-titre" :halign "start" :text "Son")
     (box :class "ligne volume" :space-evenly false :spacing 10
       (button :class "icone-btn" :onclick "pactl set-sink-mute @DEFAULT_SINK@ toggle"
         (label :text {son.muet ? "󰝟" : "󰕾"}))
@@ -22,21 +22,21 @@
              :onchange "pactl set-sink-volume @DEFAULT_SINK@ $(printf %.0f {})%")
       (label :class "pourcent" :text "${son.niveau}%"))
     (box :class "separateur")
-    (label :class "sonp-sous-titre" :halign "start" :text "Sortie")
+    (label :class "menu-sous-titre" :halign "start" :text "Sortie")
     (box :orientation "v" :space-evenly false :spacing 2
       (for a in son_sorties
         (son-appareil :a a :type "sortie" :icone "󰓃")))
     (box :class "separateur")
-    (label :class "sonp-sous-titre" :halign "start" :text "Entrée")
+    (label :class "menu-sous-titre" :halign "start" :text "Entrée")
     (box :orientation "v" :space-evenly false :spacing 2
       (for a in son_entrees
         (son-appareil :a a :type "entree" :icone "󰍬")))
     (box :class "separateur")
-    (button :class "wifi-lien" :onclick "~/.config/eww/scripts/menus.sh fermer; pavucontrol &"
+    (button :class "menu-lien" :onclick "~/.config/eww/scripts/menus.sh fermer; pavucontrol &"
       (label :halign "start" :text "󰒓  Paramètres du son…"))))
 
 (defwidget son-appareil [a type icone]
-  (button :class {a.actif ? "reseau actif" : "reseau"}
+  (button :class {a.actif ? "ligne-menu actif" : "ligne-menu"}
           :onclick "~/.config/eww/scripts/son-panneau.sh ${type} '${a.nom}'"
     (box :space-evenly false :spacing 12
       (label :class "signal" :text icone)

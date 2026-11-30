@@ -20,10 +20,18 @@ Les anciens fichiers de config éventuels sont mis de côté dans `~/.config-ava
 ## Ce que fait `install.sh`
 
 - ajoute les dépôts `home:neifua` (SwayFX) et `home:BRavens:Compositors` (SceneFX) ;
-- installe SwayFX, les applis, le son PipeWire, NetworkManager, les pilotes Intel, fish, Starship… ;
+- installe SwayFX, les applis, le son PipeWire, NetworkManager, le Bluetooth, les pilotes Intel, fish, Starship… ;
 - télécharge ce qui n'est pas dans les dépôts : police Maple Mono NF, thème adw-gtk3, icônes xsi de Nemo, curseur Bibata, dossiers Papirus verts ;
+- configure Firefox (`firefox/policies.json`) : Bitwarden et uBlock Origin, page vide, Startpage, protection stricte (sauf Teams), densité compacte ;
 - relie chaque élément de `config/` dans `~/.config` (liens symboliques) ;
-- active les services et le démarrage automatique de Sway sur le TTY1.
+- active les services, le démarrage automatique de Sway sur le TTY1 et l'identité Git.
+
+Après l'installation, pour pouvoir utiliser `dsave` sur ce PC, connecte-le une fois à GitHub
+avec un jeton (`github.com/settings/tokens/new`, cases repo, read:org, workflow) :
+
+```bash
+echo "ghp_TON_JETON" | gh auth login --with-token && gh auth setup-git
+```
 
 ## Organisation
 
@@ -32,13 +40,14 @@ Tout est dans **`config/`**, rangé exactement comme `~/.config` :
 ```
 dotfiles/
 ├── install.sh      installe tout (une commande)
-├── publier.sh      envoie le dossier sur GitHub (une fois)
 ├── config/         sway  waybar  kitty  wofi  swappy  mako  eww  fish
 │                   gtk-3.0  gtk-4.0  starship.toml
+├── firefox/        policies.json (préférences et extensions de Firefox)
 └── wallpapers/     feels.png
 ```
 
-`install.sh` remplace chaque élément de `~/.config` par un lien vers `config/`.
+Dans `config/eww/`, `menus.sh` gère tous les menus (un seul ouvert à la fois),
+`menus.scss` contient leur style commun, et chaque menu a son fichier `.yuck`.
 
 ## Modifier et sauvegarder
 
@@ -48,7 +57,7 @@ Les fichiers de `~/.config` **sont** ceux du dépôt (liens) : modifie-les norma
 - `dots` : va dans `~/dotfiles`.
 
 Pour changer une couleur partout, modifie le même code hex dans `sway/palette.conf`, `waybar/style.css`,
-`wofi/style.css`, `kitty.conf`, `mako/config`, `gtk-*/gtk.css`, `eww.scss`, `feels-colors.fish` et `starship.toml`.
+`wofi/style.css`, `kitty.conf`, `mako/config`, `gtk-3.0/gtk.css`, `eww.scss`, `feels-colors.fish` et `starship.toml`.
 
 ## Raccourcis
 
@@ -57,7 +66,9 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/palette.c
 | Meta+Entrée | Terminal |
 | Meta+D | Lanceur (rappuyer pour fermer) |
 | Meta+E | Fichiers (Nemo) |
-| Meta+P | Panneau eww (ou clic sur l'horloge) |
+| Meta+P | Panneau : heure, jauges, son, luminosité, musique, alimentation |
+| Meta+V | Presse-papiers (↑↓ choisir · Entrée coller · Suppr effacer · épingler) |
+| Meta+Espace | Changer la disposition du clavier (fr ↔ us) |
 | Meta+Q | Fermer la fenêtre |
 | Meta+F | Plein écran |
 | Meta+Maj+Espace | Flottante / rangée |
@@ -70,6 +81,10 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/palette.c
 | Impr | Capture de l'écran |
 | Meta+N / Meta+Maj+N | Fermer la dernière / toutes les notifications |
 | Meta + clic gauche / droit | Déplacer / redimensionner à la souris |
+
+**Menus de la barre** : clic sur l'icône Bluetooth, Wi-Fi ou Son, ou sur l'horloge (panneau).
+Un seul menu à la fois ; Échap ou un clic sur une fenêtre le ferme. Clic droit sur le Wi-Fi :
+réglages réseau complets · clic droit sur le Son : couper le son.
 
 ## Mettre à jour le système
 

@@ -1,5 +1,6 @@
 # ~/.config/sway/config  —  SwayFX · palette « Feels »
-# Recharger à chaud : Meta+Maj+C   |   Vérifier la syntaxe : sway -C
+# Recharger : Meta+Maj+C · Les fichiers de config.d/ sont inclus à la fin.
+# Pas de commentaire en fin de ligne : Sway ne les accepte pas.
 
 # ═════════════════════════ Variables ═════════════════════════
 include ~/.config/sway/palette.conf
@@ -20,6 +21,11 @@ input type:keyboard {
     xkb_layout  fr,us
     repeat_delay 300
     repeat_rate  40
+}
+
+# Souris : pas d'accélération
+input type:pointer {
+    accel_profile "flat"
 }
 
 input type:touchpad {
@@ -151,7 +157,9 @@ bindsym --locked XF86AudioMicMute      exec pactl set-source-mute @DEFAULT_SOURC
 bindsym --locked XF86MonBrightnessUp   exec brightnessctl set 10%+
 bindsym --locked XF86MonBrightnessDown exec brightnessctl set 10%-
 
+# ── Clavier : Meta+Espace change de disposition (fr ↔ us), avec une notification ──
 bindsym $mod+space input type:keyboard xkb_switch_layout next
+exec ~/.config/sway/scripts/clavier-osd.sh
 
 # ═════════════════════════ Barre ═════════════════════════
 bar {

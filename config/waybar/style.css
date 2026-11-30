@@ -40,7 +40,7 @@ tooltip {
 tooltip label { color: @fg; }
 
 /* ── Pilules ── */
-#workspaces, #mode, #window, #clock, #pulseaudio, #network,
+#workspaces, #mode, #window, #clock, #pulseaudio, #network, #bluetooth,
 #cpu, #memory, #backlight, #battery, #tray {
     background: alpha(@bg, 0.72);
     border: 1px solid alpha(@border, 0.6);
@@ -75,6 +75,9 @@ window#waybar.empty #window { background: transparent; border-color: transparent
 #pulseaudio.muted { color: @comment; }
 #network    { color: @cyan; }
 #network.disconnected { color: @red; }
+#bluetooth { color: @blue; }
+#bluetooth.disabled, #bluetooth.off { color: @comment; }
+#bluetooth.connected { color: @cyan; }
 #cpu        { color: @green; }
 #memory     { color: @mint; }
 #backlight  { color: @yellow; }
@@ -89,7 +92,3 @@ window#waybar.empty #window { background: transparent; border-color: transparent
 @keyframes clignote { to { background: alpha(@red, 0.4); } }
 
 #tray > .needs-attention { background: @orange; }
-
-#bluetooth { background: alpha(@bg, 0.72); border: 1px solid alpha(@border, 0.6); border-radius: 10px; padding: 0 12px; margin: 2px 0; color: @blue; }
-#bluetooth.disabled, #bluetooth.off { color: @comment; }
-#bluetooth.connected { color: @cyan; }

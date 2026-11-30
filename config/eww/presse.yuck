@@ -13,20 +13,20 @@
   (presse-panneau))
 
 (defwidget presse-panneau []
-  (box :class "panneau presse" :orientation "v" :space-evenly false :spacing 8
-    (box :class "wifi-entete" :space-evenly false
-      (label :class "wifi-titre" :halign "start" :hexpand true :text "Presse-papiers")
+  (box :class "panneau menu presse" :orientation "v" :space-evenly false :spacing 8
+    (box :class "menu-entete" :space-evenly false
+      (label :class "menu-titre" :halign "start" :hexpand true :text "Presse-papiers")
       (button :class "presse-vider" :onclick "~/.config/eww/scripts/presse.sh vider &"
         (label :text "Tout effacer")))
     (box :class "separateur")
-    (label :class "wifi-sous-titre" :halign "start" :visible {arraylength(presse_liste) == 0}
+    (label :class "menu-sous-titre" :halign "start" :visible {arraylength(presse_liste) == 0}
            :text "Rien de copié pour l'instant")
     (scroll :vscroll true :hscroll false :height 380 :visible {arraylength(presse_liste) > 0}
       (box :orientation "v" :space-evenly false :spacing 6
         (for e in presse_liste
           (presse-element :e e))))
     (box :class "separateur")
-    (label :class "wifi-aide" :halign "center"
+    (label :class "menu-aide" :halign "center"
            :text "↑↓ choisir · Entrée coller · Suppr effacer · Échap fermer")))
 
 (defwidget presse-element [e]
@@ -42,7 +42,7 @@
       (button :class {e.epingle ? "presse-epingle on" : "presse-epingle"}
               :tooltip {e.epingle ? "Désépingler" : "Épingler"}
               :onclick "~/.config/eww/scripts/presse.sh epingle ${e.id} &"
-        (label :text {e.epingle ? "󰐃" : "󰐃"}))
+        (label :text "󰐃"))
       (button :class "presse-suppr" :visible {!e.epingle} :tooltip "Supprimer"
               :onclick "~/.config/eww/scripts/presse.sh suppr ${e.id} &"
         (label :text "󰅖")))))

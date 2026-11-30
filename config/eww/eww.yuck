@@ -99,6 +99,8 @@
     (button :class "btn eteindre" :tooltip "Éteindre"
             :onclick "~/.config/eww/scripts/menus.sh fermer; swaynag -t warning -m 'Éteindre ?' -B 'Oui' 'systemctl poweroff' &"
       (label :text "󰐥"))))
+
+;; ═════════════ Menus ouverts depuis Waybar (et Meta+V) ═════════════
 (include "./wifi.yuck")
 (include "./son.yuck")
 (include "./bluetooth.yuck")
