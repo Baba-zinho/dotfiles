@@ -32,7 +32,7 @@
       (for a in son_entrees
         (son-appareil :a a :type "entree" :icone "󰍬")))
     (box :class "separateur")
-    (button :class "wifi-lien" :onclick "~/.config/eww/scripts/son-panneau.sh fermer; pavucontrol &"
+    (button :class "wifi-lien" :onclick "~/.config/eww/scripts/menus.sh fermer; pavucontrol &"
       (label :halign "start" :text "󰒓  Paramètres du son…"))))
 
 (defwidget son-appareil [a type icone]

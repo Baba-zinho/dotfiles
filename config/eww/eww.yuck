@@ -88,16 +88,16 @@
 (defwidget alimentation []
   (box :class "alimentation" :space-evenly true :spacing 10
     (button :class "btn verrou" :tooltip "Verrouiller"
-            :onclick "eww close panneau; swaylock -f -i ~/.local/share/wallpapers/feels.png &"
+            :onclick "~/.config/eww/scripts/menus.sh fermer; swaylock -f -i ~/.local/share/wallpapers/feels.png &"
       (label :text "󰌾"))
     (button :class "btn quitter" :tooltip "Se déconnecter"
-            :onclick "eww close panneau; swaynag -t warning -m 'Se déconnecter ?' -B 'Oui' 'swaymsg exit' &"
+            :onclick "~/.config/eww/scripts/menus.sh fermer; swaynag -t warning -m 'Se déconnecter ?' -B 'Oui' 'swaymsg exit' &"
       (label :text "󰍃"))
     (button :class "btn redemarrer" :tooltip "Redémarrer"
-            :onclick "eww close panneau; swaynag -t warning -m 'Redémarrer ?' -B 'Oui' 'systemctl reboot' &"
+            :onclick "~/.config/eww/scripts/menus.sh fermer; swaynag -t warning -m 'Redémarrer ?' -B 'Oui' 'systemctl reboot' &"
       (label :text "󰜉"))
     (button :class "btn eteindre" :tooltip "Éteindre"
-            :onclick "eww close panneau; swaynag -t warning -m 'Éteindre ?' -B 'Oui' 'systemctl poweroff' &"
+            :onclick "~/.config/eww/scripts/menus.sh fermer; swaynag -t warning -m 'Éteindre ?' -B 'Oui' 'systemctl poweroff' &"
       (label :text "󰐥"))))
 (include "./wifi.yuck")
 (include "./son.yuck")

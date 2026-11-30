@@ -31,7 +31,7 @@
         (for d in bt_liste
           (bt-appareil :d d))))
     (box :class "separateur")
-    (button :class "wifi-lien" :onclick "~/.config/eww/scripts/bluetooth.sh fermer; blueman-manager &"
+    (button :class "wifi-lien" :onclick "~/.config/eww/scripts/menus.sh fermer; blueman-manager &"
       (label :halign "start" :text "󰒓  Paramètres Bluetooth…"))))
 
 (defwidget bt-appareil [d]

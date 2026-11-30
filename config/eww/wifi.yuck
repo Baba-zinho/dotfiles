@@ -39,7 +39,7 @@
              :onaccept "~/.config/eww/scripts/wifi.sh connecter_mdp '{}' &")
       (label :class "wifi-aide" :halign "start" :text "Entrée pour se connecter"))
     (box :class "separateur")
-    (button :class "wifi-lien" :onclick "~/.config/eww/scripts/wifi.sh fermer; nm-connection-editor &"
+    (button :class "wifi-lien" :onclick "~/.config/eww/scripts/menus.sh fermer; nm-connection-editor &"
       (label :halign "start" :text "󰒓  Paramètres réseau…"))))
 
 (defwidget wifi-reseau [r]

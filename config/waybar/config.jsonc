@@ -29,7 +29,7 @@
     // ─── Centre ───
     "clock": {
         "format": "󰥔  {:%H:%M}",
-        "on-click": "eww open --toggle panneau",
+        "on-click": "~/.config/eww/scripts/menus.sh ouvrir panneau",
         "locale": "fr_FR.UTF-8",
         "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "calendar": {
@@ -49,7 +49,7 @@
         "format": "{icon} {volume}%",
         "format-muted": "󰝟 muet",
         "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
-        "on-click": "~/.config/eww/scripts/son-panneau.sh ouvrir",
+        "on-click": "~/.config/eww/scripts/menus.sh ouvrir son",
         "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "scroll-step": 5
     },
@@ -58,10 +58,10 @@
         "format-ethernet": "󰈀 filaire",
         "format-disconnected": "󰤭 hors ligne",
         "tooltip-format": "{ifname} · {ipaddr}\n{essid}",
-        "on-click": "~/.config/eww/scripts/wifi.sh ouvrir",
+        "on-click": "~/.config/eww/scripts/menus.sh ouvrir wifi",
         "on-click-right": "nm-connection-editor"
     },
-    "bluetooth": { "format": "󰂯", "format-disabled": "󰂲", "format-off": "󰂲", "format-connected": "󰂱 {num_connections}", "tooltip-format-connected": "{device_enumerate}", "tooltip-format-enumerate-connected": "{device_alias}", "on-click": "~/.config/eww/scripts/bluetooth.sh ouvrir" },
+    "bluetooth": { "format": "󰂯", "format-disabled": "󰂲", "format-off": "󰂲", "format-connected": "󰂱 {num_connections}", "tooltip-format-connected": "{device_enumerate}", "tooltip-format-enumerate-connected": "{device_alias}", "on-click": "~/.config/eww/scripts/menus.sh ouvrir bluetooth" },
     "cpu":    { "format": "󰻠 {usage}%", "interval": 5 },
     "memory": { "format": "󰍛 {percentage}%", "interval": 10, "tooltip-format": "{used:0.1f} / {total:0.1f} Gio" },
     "backlight": {
