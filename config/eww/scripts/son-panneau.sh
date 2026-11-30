@@ -8,9 +8,9 @@ appareils() {
     jq -n -c --arg s "$s" --arg e "$e" \
         --argjson sinks "$(pactl -f json list sinks 2>/dev/null || echo '[]')" \
         --argjson sources "$(pactl -f json list sources 2>/dev/null || echo '[]')" '
-        {sorties: [$sinks[] | {nom: .name, desc: (.description // .name), actif: (.name == $s)}],
+        {sorties: [$sinks[] | {nom: .name, desc: ([.description, .properties["device.description"], .properties["node.nick"], .properties["alsa.card_name"], .properties["device.product.name"], .name] | map(select(. != null and . != "" and . != "(null)")) | .[0]), actif: (.name == $s)}],
          entrees: [$sources[] | select(.name | endswith(".monitor") | not)
-                   | {nom: .name, desc: (.description // .name), actif: (.name == $e)}]}'
+                   | {nom: .name, desc: ([.description, .properties["device.description"], .properties["node.nick"], .properties["alsa.card_name"], .properties["device.product.name"], .name] | map(select(. != null and . != "" and . != "(null)")) | .[0]), actif: (.name == $e)}]}'
 }
 
 fermer() {
