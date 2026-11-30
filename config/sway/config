@@ -50,7 +50,7 @@ gaps inner 3
 gaps outer 3
 
 # classe                  bordure  fond     texte     indicateur  bordure_enfant
-client.focused            $green   $bg      $fg       $mint       $green
+client.focused            $green   $bg      $fg       $blue       $green
 client.focused_inactive   $border  $bg      $fg_dark  $border     $border
 client.unfocused          $bg_hl   $bg_dark $comment  $bg_hl      $bg_hl
 client.urgent             $orange  $bg      $orange   $orange     $orange
