@@ -18,20 +18,6 @@
     "SearchEngines": {
       "Default": "Startpage"
     },
-    "SearchSuggestEnabled": false,
-    "FirefoxSuggest": {
-      "WebSuggestions": false,
-      "SponsoredSuggestions": false
-    },
-    "EnableTrackingProtection": {
-      "Value": true,
-      "Category": "strict",
-      "Exceptions": [
-        "https://teams.microsoft.com",
-        "https://teams.live.com",
-        "https://teams.cloud.microsoft"
-      ]
-    },
     "Preferences": {
       "browser.startup.homepage": {
         "Value": "about:blank",
@@ -78,6 +64,18 @@
         "Status": "default"
       },
       "browser.tabs.firefox-view": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.search.suggest.enabled": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.urlbar.suggest.quicksuggest.nonsponsored": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.urlbar.suggest.quicksuggest.sponsored": {
         "Value": false,
         "Status": "default"
       }

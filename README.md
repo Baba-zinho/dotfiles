@@ -22,7 +22,7 @@ Les anciens fichiers de config éventuels sont mis de côté dans `~/.config-ava
 - ajoute les dépôts `home:neifua` (SwayFX) et `home:BRavens:Compositors` (SceneFX) ;
 - installe SwayFX, les applis, le son PipeWire, NetworkManager, le Bluetooth, les pilotes Intel, fish, Starship… ;
 - télécharge ce qui n'est pas dans les dépôts : police Maple Mono NF, thème adw-gtk3, icônes xsi de Nemo, curseur Bibata, dossiers Papirus verts ;
-- configure Firefox (`firefox/policies.json`) : Bitwarden et uBlock Origin, restauration des onglets, Startpage, protection stricte (sauf Teams), densité compacte ;
+- configure Firefox (`firefox/policies.json`) : Bitwarden et uBlock Origin, Startpage, densité compacte, onglets verticaux ;
 - relie chaque élément de `config/` dans `~/.config` (liens symboliques) ;
 - active les services, le démarrage automatique de Sway sur le TTY1 et l'identité Git.
 
@@ -68,7 +68,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/palette.c
 | --- | --- |
 | Meta+Entrée | Terminal |
 | Meta+D | Lanceur (Échap, clic ailleurs ou Meta+D pour fermer) |
-| Meta+B | Firefox (celui du bureau actuel, sinon une nouvelle fenêtre à gauche) |
+| Meta+B | Firefox (celui du bureau actuel, sinon une nouvelle fenêtre) |
 | Meta+E | Fichiers (Nemo) |
 | Meta+P | Panneau : heure, jauges, son, luminosité, musique, alimentation |
 | Meta+V | Presse-papiers (↑↓ choisir · Entrée coller · Suppr effacer · épingler) |
