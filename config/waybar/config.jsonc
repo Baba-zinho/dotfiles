@@ -49,7 +49,7 @@
         "format": "{icon} {volume}%",
         "format-muted": "󰝟 muet",
         "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
-        "on-click": "pavucontrol",
+        "on-click": "~/.config/eww/scripts/son-panneau.sh ouvrir",
         "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "scroll-step": 5
     },
