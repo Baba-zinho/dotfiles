@@ -4,7 +4,7 @@
     "logo": {
         "type": "file-raw",
         "source": "~/.config/fastfetch/logo.txt",
-        "width": 41,
+        "width": 50,
         "height": 25,
         "padding": { "top": 0, "right": 4 }
     },
