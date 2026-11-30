@@ -41,7 +41,7 @@ default_border pixel 2
 default_floating_border pixel 2
 hide_edge_borders --i3 smart
 gaps inner 2
-gaps outer -4
+gaps outer -6
 
 # classe                  bordure  fond     texte     indicateur  bordure_enfant
 client.focused            $green   $bg      $fg       $mint       $green
