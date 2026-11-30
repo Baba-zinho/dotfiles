@@ -56,7 +56,7 @@ if status is-interactive
 
     # Dotfiles : aller dans le dépôt / tout sauvegarder sur GitHub
     abbr -a dots  'cd ~/dotfiles'
-    abbr -a dsave 'git -C ~/dotfiles add -A && git -C ~/dotfiles commit -m "maj config" && git -C ~/dotfiles push'
+    function dsave; git -C ~/dotfiles add -A; and git -C ~/dotfiles commit -m "maj config"; and git -C ~/dotfiles push; end
 
     abbr -a ..   'cd ..'
     abbr -a ...  'cd ../..'

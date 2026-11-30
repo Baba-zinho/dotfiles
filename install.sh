@@ -83,7 +83,7 @@ PAQUETS=(
     # Thème
     papirus-icon-theme adwaita-icon-theme
     # Shell
-    fish starship zoxide fzf eza bat
+    fish starship fastfetch zoxide fzf eza bat
     # Outils pour ce script
     git gh curl unzip tar xz meson jq cliphist wtype
 )
