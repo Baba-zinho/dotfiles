@@ -143,6 +143,11 @@ mkdir -p "$HOME/.local/share/icons/default"
 printf '[Icon Theme]\nInherits=Bibata-Modern-Classic\n' > "$HOME/.local/share/icons/default/index.theme"
 vert "✔ Bibata-Modern-Classic"
 
+# ── 5b. Firefox : préférences et extensions (firefox/policies.json) ──
+etape "Firefox"
+sudo zypper --non-interactive install MozillaFirefox >/dev/null 2>&1 || true
+sudo install -Dm644 "$DOTDIR/firefox/policies.json" /etc/firefox/policies/policies.json
+vert "✔ Firefox configuré (vérifiable dans about:policies)"
 # ── 6. Configs : un lien par élément de config/ ───────────────────────
 etape "Liens des configs"
 SAUVEGARDE="$HOME/.config-avant-dotfiles/$(date +%Y%m%d-%H%M%S)"
