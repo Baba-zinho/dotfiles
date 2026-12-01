@@ -11,8 +11,8 @@
     "spacing": 6,
 
     "modules-left":   ["sway/workspaces", "sway/mode", "sway/window"],
-    "modules-center": ["clock"],
-    "modules-right":  ["bluetooth", "network", "cpu", "memory", "pulseaudio", "backlight", "battery", "tray"],
+    "modules-center": ["cpu", "clock", "memory"],
+    "modules-right":  ["bluetooth", "network", "pulseaudio", "backlight", "battery", "tray"],
 
     // ─── Gauche ───
     "sway/workspaces": {
