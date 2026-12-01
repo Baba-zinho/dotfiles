@@ -1,28 +1,34 @@
 #!/usr/bin/env bash
 # ~/.config/sway/scripts/barre.sh — barre Waybar masquée façon Windows
-# montrer : affiche la barre ; cacher : la cache 3 s plus tard,
-# sauf tant qu'un menu (Wi-Fi, Son, panneau…) ou le lanceur est ouvert
-MINUTERIE="/tmp/barre-minuterie-$USER"
+# montrer : affiche la barre et la bande « sortie » juste en dessous
+# cacher  : la souris a quitté la barre → on la cache tout de suite,
+#           ou dès la fermeture du menu (Wi-Fi, Son, panneau…) ou du lanceur s'il y en a un d'ouvert
+ATTENTE="/tmp/barre-attente-$USER"
 
-arreter_minuterie() {
-    [ -f "$MINUTERIE" ] && kill "$(cat "$MINUTERIE")" 2>/dev/null
-    rm -f "$MINUTERIE"
+arreter_attente() {
+    [ -f "$ATTENTE" ] && kill "$(cat "$ATTENTE")" 2>/dev/null
+    rm -f "$ATTENTE"
+}
+
+menu_ouvert() {
+    eww active-windows 2>/dev/null | grep -qE '^(wifi|son|bluetooth|panneau|presse):' \
+        || pgrep -x wofi >/dev/null
 }
 
 case "$1" in
     montrer)
-        arreter_minuterie
-        swaymsg bar hidden_state show >/dev/null ;;
+        arreter_attente
+        swaymsg bar hidden_state show >/dev/null
+        eww open sortie >/dev/null 2>&1 ;;
     cacher)
-        arreter_minuterie
-        (
-            sleep 3
-            while eww active-windows 2>/dev/null | grep -qE '^(wifi|son|bluetooth|panneau|presse):' \
-                  || pgrep -x wofi >/dev/null; do
-                sleep 1
-            done
+        arreter_attente
+        eww close sortie >/dev/null 2>&1
+        if menu_ouvert; then
+            ( while menu_ouvert; do sleep 0.5; done
+              swaymsg bar hidden_state hide >/dev/null
+              rm -f "$ATTENTE" ) &
+            echo $! > "$ATTENTE"
+        else
             swaymsg bar hidden_state hide >/dev/null
-            rm -f "$MINUTERIE"
-        ) &
-        echo $! > "$MINUTERIE" ;;
+        fi ;;
 esac
