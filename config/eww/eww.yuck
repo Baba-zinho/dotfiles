@@ -65,11 +65,11 @@
         (label :text {son.muet ? "󰝟" : "󰕾"}))
       (scale :class "curseur" :hexpand true :min 0 :max 101
              :value {son.niveau}
-             :onchange "pactl set-sink-volume @DEFAULT_SINK@ $(printf %.0f {})%")
+             :onchange "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ $(printf %.0f {})%")
       (label :class "pourcent" :text "${son.niveau}%"))
     (box :class "ligne lumi" :visible {a_lumi == "true"} :space-evenly false :spacing 10
       (label :class "icone-btn" :text "󰃠")
-      (scale :class "curseur" :hexpand true :min 1 :max 101
+      (scale :class "curseur" :hexpand true :min 5 :max 101
              :value {lumi == "" ? 0 : lumi}
              :onchange "brightnessctl -q set $(printf %.0f {})%")
       (label :class "pourcent" :text "${lumi}%"))))

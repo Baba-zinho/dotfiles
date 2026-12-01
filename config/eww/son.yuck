@@ -19,7 +19,7 @@
       (button :class "icone-btn" :onclick "pactl set-sink-mute @DEFAULT_SINK@ toggle"
         (label :text {son.muet ? "󰝟" : "󰕾"}))
       (scale :class "curseur" :hexpand true :min 0 :max 101 :value {son.niveau}
-             :onchange "pactl set-sink-volume @DEFAULT_SINK@ $(printf %.0f {})%")
+             :onchange "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ $(printf %.0f {})%")
       (label :class "pourcent" :text "${son.niveau}%"))
     (box :class "separateur")
     (label :class "menu-sous-titre" :halign "start" :text "Sortie")
