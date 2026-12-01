@@ -74,7 +74,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/palette.c
 | Meta+B | Nouvelle fenêtre Firefox |
 | Meta+E | Fichiers (Nemo) |
 | Meta+P | Panneau : heure, jauges, son, luminosité, musique, alimentation |
-| Touches son / luminosité | Pas de 5 % avec une petite bulle (son ≤ 100 %, luminosité ≥ 5 %), même menu ouvert |
+| Touches son / luminosité | Son par 5 %, luminosité par 10 %, avec une petite bulle (son ≤ 100 %, luminosité ≥ 5 %), même menu ouvert |
 | Meta+V | Presse-papiers (↑↓ choisir · Entrée coller · Suppr effacer · épingler) |
 | Meta+Espace | Changer la disposition du clavier (fr ↔ us) |
 | Meta+Q | Fermer la fenêtre |
