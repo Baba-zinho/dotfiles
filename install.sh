@@ -162,6 +162,22 @@ sudo zypper --non-interactive install MozillaFirefox >/dev/null 2>&1 || true
 sudo install -Dm644 "$DOTDIR/firefox/policies.json" /etc/firefox/policies/policies.json
 vert "✔ Firefox configuré (vérifiable dans about:policies)"
 
+# ── 5c. Aide-mémoire des commandes openSUSE (PDF) ─────────────────────
+# Téléchargé depuis le site de son auteur (linuxsimply.com) vers Téléchargements
+etape "Aide-mémoire openSUSE"
+xdg-user-dirs-update >/dev/null 2>&1 || true
+TELECH=$(xdg-user-dir DOWNLOAD 2>/dev/null || echo "$HOME/Téléchargements")
+mkdir -p "$TELECH"
+if [ -f "$TELECH/Suse-Linux-Commands-Cheat-Sheet.pdf" ]; then
+    vert "✔ Aide-mémoire déjà présent"
+elif curl -fsSL -o "$TELECH/Suse-Linux-Commands-Cheat-Sheet.pdf" \
+        "https://linuxsimply.com/wp-content/uploads/2023/05/Suse-Linux-Commands-Cheat-Sheet-by-Linuxsimply.pdf"; then
+    vert "✔ Aide-mémoire dans $TELECH"
+else
+    rm -f "$TELECH/Suse-Linux-Commands-Cheat-Sheet.pdf"
+    jaune "⚠ Aide-mémoire non téléchargé (pas de réseau ou lien changé)"
+fi
+
 # ── 6. Configs : un lien par élément de config/ ───────────────────────
 etape "Liens des configs"
 SAUVEGARDE="$HOME/.config-avant-dotfiles/$(date +%Y%m%d-%H%M%S)"
