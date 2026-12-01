@@ -71,8 +71,8 @@
     "cpu":    { "format": "󰻠 {usage}%", "interval": 5 },
     "memory": { "format": "󰍛 {percentage}%", "interval": 10, "tooltip-format": "{used:0.1f} / {total:0.1f} Gio" },
     "backlight": {
-        "on-scroll-up": "brightnessctl -q set 10%+",
-        "on-scroll-down": "~/.config/sway/scripts/lumi-baisser.sh",
+        "on-scroll-up": "~/.config/sway/scripts/osd.sh lumi+",
+        "on-scroll-down": "~/.config/sway/scripts/osd.sh lumi-",
         "format": "{icon} {percent}%",
         "format-icons": ["󰃞", "󰃟", "󰃠"]
     },
