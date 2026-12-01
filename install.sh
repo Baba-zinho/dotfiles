@@ -95,6 +95,18 @@ if ! sudo zypper --non-interactive install "${PAQUETS[@]}"; then
     done
 fi
 
+# ── 4b. Codecs vidéo (Packman via opi) ─────────────────────────────────
+# Indispensables pour les vidéos H.264 (Instagram, etc.) dans Firefox
+etape "Codecs vidéo"
+sudo zypper --non-interactive install opi >/dev/null 2>&1 || true
+if zypper lr 2>/dev/null | grep -qi packman; then
+    vert "✔ Packman déjà présent : codecs déjà installés"
+elif command -v opi >/dev/null && opi -n codecs; then
+    vert "✔ Codecs vidéo installés (Packman)"
+else
+    jaune "⚠ Codecs non installés : lance « opi codecs » à la main"
+fi
+
 # ── 5. Ce qui n'est pas dans les dépôts ────────────────────────────────
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 

@@ -21,6 +21,7 @@ Les anciens fichiers de config éventuels sont mis de côté dans `~/.config-ava
 
 - ajoute les dépôts `home:neifua` (SwayFX) et `home:BRavens:Compositors` (SceneFX) ;
 - installe SwayFX, les applis, le son PipeWire, NetworkManager, le Bluetooth, les pilotes Intel, fish, Starship… ;
+- installe opi et les codecs vidéo de Packman (vidéos H.264 dans Firefox, Instagram…) ;
 - télécharge ce qui n'est pas dans les dépôts : police Maple Mono NF, thème adw-gtk3, icônes xsi de Nemo, curseur Bibata, dossiers Papirus verts ;
 - configure Firefox (`firefox/policies.json`) : Bitwarden et uBlock Origin, restauration des onglets, Startpage, densité compacte, onglets verticaux ;
 - relie chaque élément de `config/` dans `~/.config` (liens symboliques) ;
