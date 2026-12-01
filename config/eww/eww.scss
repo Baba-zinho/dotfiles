@@ -107,3 +107,6 @@ scale slider {
 // Menus (Wi-Fi, Bluetooth, Son) et presse-papiers
 @import "menus";
 @import "presse";
+
+// Bande invisible qui fait apparaître la barre (barre.yuck)
+.declencheur { background-color: transparent; min-height: 2px; }

@@ -162,8 +162,12 @@ bindsym $mod+space input type:keyboard xkb_switch_layout next
 exec ~/.config/sway/scripts/clavier-osd.sh
 
 # ═════════════════════════ Barre ═════════════════════════
+# Barre masquée : elle apparaît en touchant le haut de l'écran (voir scripts/barre.sh)
 bar {
     swaybar_command waybar
+    mode hide
+    hidden_state hide
+    modifier none
 }
 
 # ═════════════════════════ Démarrage ═════════════════════════

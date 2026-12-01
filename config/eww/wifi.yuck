@@ -10,7 +10,7 @@
 
 (defwindow wifi
   :monitor 0
-  :geometry (geometry :x "232px" :y "6px" :width "340px" :anchor "top right")
+  :geometry (geometry :x "232px" :y "46px" :width "340px" :anchor "top right")
   :stacking "overlay"
   :exclusive false
   :focusable "ondemand"

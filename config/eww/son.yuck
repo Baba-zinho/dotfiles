@@ -5,7 +5,7 @@
 
 (defwindow son
   :monitor 0
-  :geometry (geometry :x "31px" :y "6px" :width "340px" :anchor "top right")
+  :geometry (geometry :x "31px" :y "46px" :width "340px" :anchor "top right")
   :stacking "overlay"
   :exclusive false
   :focusable false

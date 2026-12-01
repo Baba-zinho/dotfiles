@@ -1,0 +1,13 @@
+;; ~/.config/eww/barre.yuck — bande invisible de 2 px en haut de l'écran
+;; Survol → la barre Waybar apparaît ; on la quitte → elle se cache 3 s après
+(defwindow declencheur
+  :monitor 0
+  :geometry (geometry :x "0px" :y "0px" :width "100%" :height "2px" :anchor "top center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww-declencheur"
+  (eventbox :class "declencheur"
+            :onhover "~/.config/sway/scripts/barre.sh montrer"
+            :onhoverlost "~/.config/sway/scripts/barre.sh cacher"
+    (box)))
