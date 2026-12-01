@@ -70,7 +70,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/palette.c
 | --- | --- |
 | Meta+Entrée | Terminal |
 | Meta+D | Lanceur (Échap, clic ailleurs ou Meta+D pour fermer) |
-| Meta+B | Firefox (celui du bureau actuel, sinon une nouvelle fenêtre) |
+| Meta+B | Nouvelle fenêtre Firefox |
 | Meta+E | Fichiers (Nemo) |
 | Meta+P | Panneau : heure, jauges, son, luminosité, musique, alimentation |
 | Meta+V | Presse-papiers (↑↓ choisir · Entrée coller · Suppr effacer · épingler) |
