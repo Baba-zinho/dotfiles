@@ -6,6 +6,7 @@ Palette tirée du fond d'écran : bleu nuit `#0e1726`, vert grenouille `#4cc274`
 ## Installer sur un PC neuf
 
 1. Installer openSUSE **Slowroll** sans environnement de bureau (Btrfs + snapshots par défaut).
+   En dual boot avec Windows, prévoir une partition EFI d'au moins 1 Go.
 2. Se connecter sur l'écran texte, puis :
 
 ```bash
@@ -14,13 +15,19 @@ curl -fsSL https://raw.githubusercontent.com/Baba-zinho/dotfiles/main/install.sh
 
 3. `sudo reboot`, se reconnecter sur le TTY1 : Sway démarre tout seul.
 
+Pour installer une version figée plutôt que la dernière (ici la **v1**) :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Baba-zinho/dotfiles/v1/install.sh | DOTFILES_REF=v1 bash
+```
+
 Le script ne pose pas de question à part ton mot de passe, et on peut le relancer sans risque.
 Les anciens fichiers de config éventuels sont mis de côté dans `~/.config-avant-dotfiles/`.
 
 ## Ce que fait `install.sh`
 
-- ajoute les dépôts `home:neifua` (SwayFX) et `home:BRavens:Compositors` (SceneFX) ;
-- installe SwayFX, les applis, le son PipeWire, NetworkManager, le Bluetooth, les pilotes Intel, fish, Starship… ;
+- ajoute les dépôts `home:neifua` (SwayFX) et `home:BRavens:Compositors` (SceneFX), puis met tout le système à jour (`zypper dup`) ;
+- installe SwayFX, XWayland, les applis, le son PipeWire, NetworkManager, le Bluetooth, les pilotes Intel, fish, Starship… ;
 - installe opi et les codecs vidéo de Packman (vidéos H.264 dans Firefox, Instagram…) ;
 - télécharge ce qui n'est pas dans les dépôts : police Maple Mono NF, thème adw-gtk3, icônes xsi de Nemo, curseur Bibata, dossiers Papirus verts ;
 - télécharge l'aide-mémoire des commandes openSUSE (PDF de linuxsimply.com) dans Téléchargements ;
@@ -82,6 +89,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/palette.c
 | Meta+Maj+Espace | Flottante / rangée |
 | Meta+Maj+C | Recharger la config |
 | Meta+Maj+E | Quitter Sway |
+| Meta+Échap | Verrouiller l'écran (automatique après 5 min) |
 | Meta+H/J/K/L ou flèches | Changer de fenêtre (+Maj : déplacer) |
 | Meta+A | Conteneur parent |
 | Meta+R | Fenêtre de gauche à 65 % (rappuyer : 50/50) |
@@ -95,6 +103,12 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/palette.c
 **Menus de la barre** : clic sur l'icône Bluetooth, Wi-Fi ou Son, ou sur l'horloge (panneau).
 Un seul menu à la fois ; Échap ou un clic sur une fenêtre le ferme. Clic droit sur le Wi-Fi :
 réglages réseau complets · clic droit sur le Son : couper le son.
+
+## Versions
+
+- **v1** : première version complète (barre masquée, menus eww, presse-papiers, bulles son/luminosité, Firefox, fastfetch).
+
+Revenir à la v1 sur ce PC : `git -C ~/dotfiles checkout v1 -- .` puis `dsave`.
 
 ## Mettre à jour le système
 

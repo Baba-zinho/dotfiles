@@ -82,6 +82,8 @@ for_window [app_id="swappy"]               floating enable
 for_window [app_id="nm-connection-editor"] floating enable
 for_window [window_role="pop-up"]          floating enable
 for_window [window_role="dialog"]          floating enable
+# Nemo translucide (flou derrière), comme kitty
+for_window [app_id="nemo"]                 opacity 0.90
 
 # ═════════════════════════ Raccourcis ═════════════════════════
 
@@ -94,6 +96,7 @@ bindsym $mod+f            fullscreen
 bindsym $mod+Shift+space  floating toggle
 bindsym $mod+Shift+c      reload
 bindsym $mod+Shift+e      exec swaynag -t warning -m 'Quitter Sway ?' -B 'Oui' 'swaymsg exit'
+bindsym $mod+Escape       exec swaylock -f -i ~/.local/share/wallpapers/feels.png
 
 # ── Fenêtres : focus (vim + flèches) ──
 bindsym $mod+$left   focus left
@@ -145,9 +148,9 @@ bindcode $mod+Shift+19 move container to workspace number 10
 
 # ── Captures d'écran (dossier : ~/Images/Captures) ──
 # Meta+Maj+S : sélection d'une zone → ouverte dans swappy pour annoter
-bindsym $mod+Shift+s exec grim -g "$(slurp -b 0e172699 -c 4cc274ff -w 2)" - | swappy -f -
+bindsym $mod+Shift+s exec ~/.config/sway/scripts/capture.sh zone
 # Impr : tout l'écran → fichier + presse-papiers
-bindsym Print exec mkdir -p ~/Images/Captures && grim - | tee ~/Images/Captures/ecran_$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy
+bindsym Print exec ~/.config/sway/scripts/capture.sh ecran
 
 # ── Son et luminosité (--locked = marche aussi écran verrouillé) ──
 bindsym --locked XF86AudioRaiseVolume  exec ~/.config/sway/scripts/osd.sh son+

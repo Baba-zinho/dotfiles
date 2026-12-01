@@ -6,6 +6,8 @@
 #
 #  Sur une installation neuve (sans bureau), connecté en TTY :
 #    curl -fsSL https://raw.githubusercontent.com/Baba-zinho/dotfiles/main/install.sh | bash
+#  Une version précise (étiquette) :
+#    curl -fsSL https://raw.githubusercontent.com/Baba-zinho/dotfiles/v1/install.sh | DOTFILES_REF=v1 bash
 #  Ou depuis le dépôt déjà cloné :
 #    cd ~/dotfiles && ./install.sh
 #
@@ -15,6 +17,8 @@
 set -euo pipefail
 
 REPO_URL="${DOTFILES_REPO:-https://github.com/Baba-zinho/dotfiles.git}"
+# Version à installer : main (la dernière) ou une étiquette, ex. DOTFILES_REF=v1
+REF="${DOTFILES_REF:-main}"
 DOTDIR="${DOTFILES_DIR:-$HOME/dotfiles}"
 
 vert()  { printf '\033[1;32m%s\033[0m\n' "$*"; }
@@ -35,9 +39,11 @@ if [ -z "$SCRIPT_DIR" ] || [ ! -d "$SCRIPT_DIR/config" ]; then
     etape "Récupération du dépôt dotfiles"
     sudo zypper --non-interactive install git
     if [ -d "$DOTDIR/.git" ]; then
-        git -C "$DOTDIR" pull --ff-only
+        git -C "$DOTDIR" fetch --tags origin
+        git -C "$DOTDIR" checkout "$REF"
+        [ "$REF" = main ] && git -C "$DOTDIR" pull --ff-only
     else
-        git clone "$REPO_URL" "$DOTDIR"
+        git clone --branch "$REF" "$REPO_URL" "$DOTDIR"
     fi
     exec bash "$DOTDIR/install.sh" </dev/tty
 fi
@@ -63,6 +69,11 @@ ajouter_depot home_neifua               "home:/neifua"
 ajouter_depot home_BRavens_Compositors  "home:/BRavens:/Compositors"
 sudo zypper --non-interactive --gpg-auto-import-keys refresh
 
+# ── 3b. Mise à jour complète du système (toujours « dup » sur Slowroll) ──
+etape "Mise à jour du système"
+sudo zypper --non-interactive dup --auto-agree-with-licenses \
+    || jaune "⚠ Mise à jour incomplète : relance « sudo zypper dup » à la main après l'installation"
+
 # ── 4. Paquets ──────────────────────────────────────────────────────────
 etape "SwayFX"
 # --from : SwayFX vient de home:neifua (sa bibliothèque SceneFX de BRavens est tirée automatiquement)
@@ -73,7 +84,7 @@ etape "Paquets"
 PAQUETS=(
     # Bureau
     waybar kitty wofi nemo eww mako libnotify-tools
-    swaybg swayidle swaylock grim slurp swappy wl-clipboard
+    swaybg swayidle swaylock grim slurp swappy wl-clipboard xwayland
     brightnessctl playerctl pavucontrol polkit-gnome
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs
     # Socle absent d'une installation minimale
@@ -155,7 +166,6 @@ mkdir -p "$HOME/.local/share/icons/default"
 printf '[Icon Theme]\nInherits=Bibata-Modern-Classic\n' > "$HOME/.local/share/icons/default/index.theme"
 vert "✔ Bibata-Modern-Classic"
 
-
 # ── 5b. Firefox : préférences et extensions (firefox/policies.json) ─────
 etape "Firefox"
 sudo zypper --non-interactive install MozillaFirefox >/dev/null 2>&1 || true
@@ -205,7 +215,6 @@ etape "Services et session"
 sudo systemctl enable --now NetworkManager >/dev/null 2>&1 || true
 sudo systemctl enable bluetooth >/dev/null 2>&1 || true
 systemctl --user enable pipewire pipewire-pulse wireplumber >/dev/null 2>&1 || true
-xdg-user-dirs-update || true
 mkdir -p "$HOME/Images/Captures"
 
 # Sway démarre tout seul après connexion sur le TTY1 (bash reste le shell de connexion)
