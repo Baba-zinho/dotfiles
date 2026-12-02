@@ -100,7 +100,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/config`, 
 | Meta+Échap | Verrouiller l'écran (automatique après 5 min) |
 | Meta+H/J/K/L ou flèches | Changer de fenêtre (+Maj : déplacer) |
 | Meta+A | Conteneur parent |
-| Meta+R | Fenêtre de gauche à 65 % (rappuyer : 50/50) |
+| Meta+R | Fenêtre de gauche à 65 % (rappuyer : retour à sa largeur d'avant) |
 | Meta+M | Échanger deux fenêtres (choisir la cible, Entrée ; Échap annule) |
 | Meta+1…0 | Bureau 1 à 10 (+Maj : y envoyer la fenêtre) · dans la barre : un point par bureau, l'actif s'étire en pilule |
 | Meta+Maj+S | Capture d'une zone à annoter |

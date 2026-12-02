@@ -472,12 +472,20 @@ cmd_capture() (
 
 # ════════ gauche — gauche ════════
 cmd_gauche() (
-    # Meta+R : la fenêtre de gauche passe à 65 % de la largeur, ou revient à 50 %.
+    # Meta+R : la fenêtre de gauche passe à 65 % de la largeur ;
+    # rappuyer la remet exactement à la largeur qu'elle avait avant (mémorisée dans /tmp).
     # Descend dans les conteneurs à un seul enfant pour trouver les fenêtres côte à côte.
     set -- $(swaymsg -t get_tree | jq -r "def d: if (.nodes | length) == 1 then (.nodes[0] | d) else . end; [.. | select(.type? == \"workspace\") | select(any(..; .focused? == true))][0] | d | select(.layout == \"splith\" and (.nodes | length) >= 2) | \"\(.nodes[0].id) \(.nodes[0].rect.width) \(.rect.width)\"")
     if [ -z "$3" ]; then notify-send -t 1500 "Meta+R" "Pas de fenêtres côte à côte"; exit 0; fi
-    if [ $(( $2 * 100 / $3 )) -ge 60 ]; then pct=50; else pct=65; fi
-    swaymsg "[con_id=$1] resize set width $pct ppt" > /dev/null
+    memoire="/tmp/meta-r-$USER"
+    if read -r id_avant largeur_avant 2>/dev/null < "$memoire" \
+       && [ "$id_avant" = "$1" ] && [ $(( $2 * 100 / $3 )) -ge 60 ]; then
+        swaymsg "[con_id=$1] resize set width $largeur_avant px" > /dev/null
+        rm -f "$memoire"
+    else
+        echo "$1 $2" > "$memoire"
+        swaymsg "[con_id=$1] resize set width 65 ppt" > /dev/null
+    fi
 )
 
 # ════════ eco — économie d'énergie automatique (PC portables) ════════

@@ -159,7 +159,7 @@ bindsym $mod+Shift+Right   move right
 
 bindsym $mod+a focus parent
 
-# Meta+R : la fenêtre de gauche passe à 65 % (rappuyer : retour 50/50)
+# Meta+R : la fenêtre de gauche passe à 65 % (rappuyer : retour à sa largeur d'avant)
 bindsym $mod+r exec ~/.config/sway/outils.sh gauche
 
 # Meta + clic gauche maintenu = déplacer · Meta + clic droit maintenu = redimensionner
