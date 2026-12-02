@@ -229,6 +229,19 @@ chmod +x "$DOTDIR"/config/eww/scripts/*.sh "$DOTDIR"/config/sway/scripts/*.sh
 etape "Services et session"
 sudo systemctl enable --now NetworkManager >/dev/null 2>&1 || true
 sudo systemctl enable bluetooth >/dev/null 2>&1 || true
+
+# PC portable (une batterie est présente) : profils d'énergie, économie auto à 20 %
+# (le passage en mode économie est fait par config/sway/scripts/eco-batterie.sh)
+if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
+    if sudo zypper --non-interactive install power-profiles-daemon >/dev/null 2>&1; then
+        sudo systemctl enable --now power-profiles-daemon >/dev/null 2>&1 || true
+        vert "✔ PC portable : économie d'énergie automatique à 20 %"
+    else
+        jaune "⚠ power-profiles-daemon non installé : pas d'économie d'énergie automatique"
+    fi
+else
+    vert "✔ PC fixe : pas d'économie d'énergie automatique"
+fi
 systemctl --user enable pipewire pipewire-pulse wireplumber >/dev/null 2>&1 || true
 mkdir -p "$HOME/Images/Captures"
 
