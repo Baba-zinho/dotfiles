@@ -167,6 +167,9 @@ cmd_bluetooth() (
             if [ "$(etat)" = true ]; then
                 eww update bt_on=false
                 busctl --system set-property org.bluez "$a" org.bluez.Adapter1 Powered b false
+                # Blocage rfkill : mémorisé à l'extinction et restauré au démarrage par systemd
+                # (sinon BlueZ rallume le Bluetooth tout seul au démarrage)
+                rfkill block bluetooth 2>/dev/null
             else
                 eww update bt_on=true
                 rfkill unblock bluetooth 2>/dev/null
