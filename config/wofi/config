@@ -1,11 +1,11 @@
-# ~/.config/wofi/config  —  lanceur (Meta+D, rappuyer pour fermer) · format inspiré du rice « cartography »
+# ~/.config/wofi/config  —  lanceur (Meta+D, rappuyer pour fermer)
 show=drun
-width=38%
-lines=8
+width=560
+height=380
 location=center
 prompt=Rechercher…
 allow_images=true
-image_size=22
+image_size=28
 insensitive=true
 no_actions=true
 matching=fuzzy
