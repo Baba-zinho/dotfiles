@@ -1,6 +1,8 @@
 /* ~/.config/gtk-3.0/gtk.css — recoloration du thème adw-gtk3-dark en palette « Feels »
    adw-gtk3 lit ces couleurs nommées : on les surcharge, le reste du thème suit.
-   S'applique à Nemo, pavucontrol, swappy et toutes les applis GTK3. */
+   S'applique à Nemo, pavucontrol, swappy et toutes les applis GTK3.
+   Fonds à 90 % d'opacité, comme kitty : seul le fond est translucide (flou SwayFX derrière),
+   le texte et les icônes restent nets. Ces applis sont exclues de « outils.sh flou ». */
 
 @define-color accent_color          #4cc274;
 @define-color accent_bg_color       #4cc274;
@@ -13,21 +15,21 @@
 @define-color warning_color         #f2c46b;
 @define-color error_color           #e5654a;
 
-@define-color window_bg_color       #0e1726;
+@define-color window_bg_color       rgba(14, 23, 38, 0.90);
 @define-color window_fg_color       #dfe8ee;
-@define-color view_bg_color         #0b0d1a;
+@define-color view_bg_color         rgba(11, 13, 26, 0.90);
 @define-color view_fg_color         #dfe8ee;
 
-@define-color headerbar_bg_color       #0b0d1a;
+@define-color headerbar_bg_color       rgba(11, 13, 26, 0.90);
 @define-color headerbar_fg_color       #dfe8ee;
 @define-color headerbar_border_color   #2a4556;
-@define-color headerbar_backdrop_color #0e1726;
+@define-color headerbar_backdrop_color rgba(14, 23, 38, 0.90);
 @define-color headerbar_shade_color    rgba(0, 0, 0, 0.36);
 
-@define-color sidebar_bg_color          #0b0d1a;
+@define-color sidebar_bg_color          rgba(11, 13, 26, 0.90);
 @define-color sidebar_fg_color          #a8bcc8;
-@define-color sidebar_backdrop_color    #0e1726;
-@define-color secondary_sidebar_bg_color #0e1726;
+@define-color sidebar_backdrop_color    rgba(14, 23, 38, 0.90);
+@define-color secondary_sidebar_bg_color rgba(14, 23, 38, 0.90);
 
 @define-color card_bg_color         #1a2f42;
 @define-color card_fg_color         #dfe8ee;
@@ -35,7 +37,7 @@
 
 @define-color popover_bg_color      #1a2f42;
 @define-color popover_fg_color      #dfe8ee;
-@define-color dialog_bg_color       #0e1726;
+@define-color dialog_bg_color       rgba(14, 23, 38, 0.90);
 @define-color dialog_fg_color       #dfe8ee;
 
 @define-color thumbnail_bg_color    #1a2f42;

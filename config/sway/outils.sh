@@ -511,9 +511,9 @@ cmd_eco() (
 # ════════ flou — fenêtres inactives translucides (flou SwayFX derrière), ════════
 cmd_flou() (
     # fenêtre active opaque. Recalculé à chaque changement de fenêtre active.
-    # Exceptions : applis qui gèrent déjà leur propre transparence (kitty : fond seul translucide)
+    # Exceptions : applis dont seul le fond est translucide (kitty, et les applis GTK via gtk-3.0/gtk.css)
     OPACITE=0.88
-    EXCEPTIONS='^(kitty)$'
+    EXCEPTIONS='^(kitty|nemo|org.pulseaudio.pavucontrol|pavucontrol|blueman-manager|nm-connection-editor|swappy)$'
 
     appliquer() {
         local cmd
