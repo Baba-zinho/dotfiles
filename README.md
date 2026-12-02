@@ -54,7 +54,8 @@ dotfiles/
 ├── config/         sway  waybar  kitty  wofi  swappy  mako  eww  fish
 │                   fastfetch  gtk-3.0  gtk-4.0  starship.toml
 ├── firefox/        policies.json (préférences et extensions de Firefox)
-└── wallpapers/     feels.png
+├── wallpapers/     feels.png
+└── Raccourcis-Sway.pdf   aide-mémoire des raccourcis (copié dans Téléchargements)
 ```
 
 Le moins de fichiers possible :
@@ -115,8 +116,11 @@ réglages réseau complets · clic droit sur le Son : couper le son.
 ## Versions
 
 - **v1** : première version complète (barre masquée, menus eww, presse-papiers, bulles son/luminosité, Firefox, fastfetch).
+- **v2** : SwayFX 0.6 avec animations, bureaux en points, fenêtres inactives translucides (fond seul pour kitty et
+  les applis GTK), économie d'énergie à 20 % sur portable, Meta+R qui mémorise la largeur, aide-mémoire PDF des
+  raccourcis, et le moins de fichiers possible (une config Sway, un script `outils.sh`, un eww, un fish).
 
-Revenir à la v1 sur ce PC : `git -C ~/dotfiles checkout v1 -- .` puis `dsave`.
+Revenir à une version sur ce PC : `git -C ~/dotfiles checkout v1 -- .` (ou `v2`) puis `dsave`.
 
 ## Mettre à jour le système
 

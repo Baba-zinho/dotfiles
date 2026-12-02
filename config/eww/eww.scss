@@ -105,7 +105,7 @@ scale slider {
 .eteindre:hover       { color: $red; }
 
 // Menus (Wi-Fi, Bluetooth, Son) et presse-papiers
-// ~/.config/eww/menus.scss — style commun des menus (Wi-Fi, Bluetooth, Son, presse-papiers)
+// ── Style commun des menus (Wi-Fi, Bluetooth, Son, presse-papiers) ──
 .menu { padding: 16px; }
 .menu-titre { font-size: 18px; font-weight: bold; color: $fg; }
 .menu-sous-titre { font-size: 12px; color: $comment; margin: 2px 4px; }
@@ -132,7 +132,7 @@ scale slider {
 // Lien « Paramètres… » en bas des menus
 .menu-lien { padding: 6px 4px; color: $fg_dark; border-radius: 8px; }
 .menu-lien:hover { color: $fg; background-color: rgba($bg_hl, 0.8); }
-// ~/.config/eww/presse.scss — presse-papiers (le reste du style vient de menus.scss)
+// ── Presse-papiers (le reste vient du style commun ci-dessus) ──
 .presse-vider { padding: 4px 10px; border-radius: 8px; font-size: 12px; color: $fg_dark; background-color: rgba($bg_hl, 0.6); }
 .presse-vider:hover { color: $red; }
 .presse-carte { background-color: rgba($bg_hl, 0.55); border-radius: 10px; border: 1px solid transparent; }

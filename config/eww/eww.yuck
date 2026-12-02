@@ -100,8 +100,7 @@
             :onclick "~/.config/sway/outils.sh menus fermer; swaynag -t warning -m 'Éteindre ?' -B 'Oui' 'systemctl poweroff' &"
       (label :text "󰐥"))))
 
-;; ═════════════ Menus ouverts depuis Waybar (et Meta+V) ═════════════
-;; ~/.config/eww/wifi.yuck — panneau Wi-Fi façon macOS
+;; ═════════════ Menu Wi-Fi (façon macOS) ═════════════
 
 (defvar wifi_visible false)
 (defvar wifi_mdp_pour "")
@@ -155,7 +154,7 @@
       (label :class "etat"
              :text {wifi_occupe == r.ssid ? "Connexion…" : (r.actif ? "✓" : (r.secu ? "󰌾" : ""))}))))
 
-;; ~/.config/eww/son.yuck — panneau Son
+;; ═════════════ Menu Son ═════════════
 
 (deflisten son_sorties :initial "[]" "~/.config/sway/outils.sh son ecouter sorties")
 (deflisten son_entrees :initial "[]" "~/.config/sway/outils.sh son ecouter entrees")
@@ -200,7 +199,7 @@
       (label :class "nom" :halign "start" :hexpand true :limit-width 30 :text {a.desc})
       (label :class "etat" :text {a.actif ? "✓" : ""}))))
 
-;; ~/.config/eww/bluetooth.yuck — panneau Bluetooth
+;; ═════════════ Menu Bluetooth ═════════════
 
 (defvar bt_visible false)
 (defvar bt_occupe "")
@@ -246,7 +245,7 @@
       (label :class "etat"
              :text {bt_occupe == d.mac ? "Connexion…" : (d.connecte ? "✓" : (d.appaire ? "Appairé" : ""))}))))
 
-;; ~/.config/eww/presse.yuck — presse-papiers façon Windows 11 (Meta+V)
+;; ═════════════ Presse-papiers façon Windows 11 (Meta+V) ═════════════
 
 (defvar presse_liste "[]")
 (defvar presse_sel 0)
@@ -295,7 +294,7 @@
               :onclick "~/.config/sway/outils.sh presse suppr ${e.id} &"
         (label :text "󰅖")))))
 
-;; ~/.config/eww/barre.yuck — barre Waybar masquée façon Windows
+;; ═════════════ Barre Waybar masquée façon Windows ═════════════
 ;; declencheur : bande invisible de 2 px tout en haut → la barre apparaît
 ;; sortie      : bande invisible juste sous la barre (ouverte seulement quand la barre est visible)
 ;;               → la souris la traverse en quittant la barre → la barre disparaît aussitôt
