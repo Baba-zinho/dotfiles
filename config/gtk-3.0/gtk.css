@@ -44,3 +44,9 @@
 @define-color thumbnail_fg_color    #dfe8ee;
 @define-color shade_color           rgba(0, 0, 0, 0.36);
 @define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);
+
+/* Nemo : ses zones ont leur propre fond, on les rend transparentes pour laisser voir celui de la fenêtre (90 %) */
+.nemo-window.background { background-color: rgba(14, 23, 38, 0.90); }
+.nemo-window .view, .nemo-window iconview, .nemo-window treeview, .nemo-window notebook,
+.nemo-window scrolledwindow, .nemo-window viewport, .nemo-window .sidebar, .nemo-window placessidebar,
+.nemo-window toolbar, .nemo-window menubar, .nemo-window statusbar { background-color: transparent; }
