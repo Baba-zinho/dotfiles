@@ -1,4 +1,4 @@
-# ~/.config/wofi/config  —  lanceur (Meta+D, rappuyer pour fermer)
+# ~/.config/wofi/config  —  lanceur Meta+D (Échap, clic ailleurs ou Meta+D pour fermer)
 show=drun
 width=560
 height=380
