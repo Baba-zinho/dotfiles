@@ -1,4 +1,4 @@
-// ~/.config/eww/eww.scss — palette « Feels » (mêmes hex que sway/palette.conf)
+// ~/.config/eww/eww.scss — palette « Feels » (mêmes hex que sway/config)
 
 $bg:      #0e1726;
 $bg_dark: #0b0d1a;
@@ -105,8 +105,47 @@ scale slider {
 .eteindre:hover       { color: $red; }
 
 // Menus (Wi-Fi, Bluetooth, Son) et presse-papiers
-@import "menus";
-@import "presse";
+// ~/.config/eww/menus.scss — style commun des menus (Wi-Fi, Bluetooth, Son, presse-papiers)
+.menu { padding: 16px; }
+.menu-titre { font-size: 18px; font-weight: bold; color: $fg; }
+.menu-sous-titre { font-size: 12px; color: $comment; margin: 2px 4px; }
+.menu-aide { font-size: 11px; color: $comment; margin-left: 4px; }
+.separateur { min-height: 1px; background-color: $border; margin: 2px 0; }
 
-// Bande invisible qui fait apparaître la barre (barre.yuck)
+// Interrupteur façon macOS
+.interrupteur { min-width: 42px; min-height: 24px; border-radius: 12px; padding: 2px; background-color: $border; }
+.interrupteur.on { background-color: $green; }
+.pastille { min-width: 20px; min-height: 20px; border-radius: 10px; background-color: $fg; }
+
+// Lignes cliquables (réseaux, appareils, sorties audio)
+.ligne-menu { padding: 8px 10px; border-radius: 8px; color: $fg_dark; }
+.ligne-menu:hover { background-color: rgba($bg_hl, 0.8); color: $fg; }
+.ligne-menu.actif { background-color: rgba($green, 0.18); color: $fg; }
+.ligne-menu .signal { font-size: 16px; color: $cyan; }
+.ligne-menu.actif .signal, .ligne-menu.actif .etat { color: $green; }
+.ligne-menu .etat { color: $comment; font-size: 13px; }
+
+// Champ de saisie (mot de passe Wi-Fi)
+.champ { background-color: $bg_dark; border: 1px solid $border; border-radius: 8px; padding: 8px 10px; color: $fg; }
+.champ:focus { border-color: $green; }
+
+// Lien « Paramètres… » en bas des menus
+.menu-lien { padding: 6px 4px; color: $fg_dark; border-radius: 8px; }
+.menu-lien:hover { color: $fg; background-color: rgba($bg_hl, 0.8); }
+// ~/.config/eww/presse.scss — presse-papiers (le reste du style vient de menus.scss)
+.presse-vider { padding: 4px 10px; border-radius: 8px; font-size: 12px; color: $fg_dark; background-color: rgba($bg_hl, 0.6); }
+.presse-vider:hover { color: $red; }
+.presse-carte { background-color: rgba($bg_hl, 0.55); border-radius: 10px; border: 1px solid transparent; }
+.presse-carte:hover { background-color: rgba($bg_hl, 0.9); }
+.presse-carte.sel { border-color: $green; background-color: rgba($green, 0.12); }
+.presse-contenu { padding: 10px 12px; color: $fg; }
+.presse-texte { font-size: 13px; }
+.presse-image { min-height: 110px; border-radius: 6px; background-size: contain; background-repeat: no-repeat; background-position: left center; }
+.presse-suppr { padding: 8px 10px; color: $comment; }
+.presse-suppr:hover { color: $red; }
+.presse-epingle { padding: 8px 10px; color: $comment; }
+.presse-epingle:hover { color: $fg; }
+.presse-epingle.on { color: $green; }
+
+// Bande invisible qui fait apparaître la barre (fenêtres declencheur / sortie)
 .declencheur { background-color: transparent; min-height: 2px; }

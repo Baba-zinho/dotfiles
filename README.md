@@ -57,10 +57,15 @@ dotfiles/
 └── wallpapers/     feels.png
 ```
 
-Dans `config/eww/`, `menus.sh` gère tous les menus et le lanceur wofi (un seul ouvert à la fois),
-`menus.scss` contient leur style commun, et chaque menu a son fichier `.yuck`.
-Dans `config/sway/`, `config` est la config principale, `config.d/` regroupe les ajouts par thème
-(menus, presse-papiers, thème, déplacement des fenêtres, Firefox) et `scripts/` les petits scripts.
+Le moins de fichiers possible :
+
+- `config/sway/config` : toute la config Sway (palette, effets, raccourcis, modes, démarrage, thème) ;
+- `config/sway/outils.sh` : tous les petits scripts (menus, barre masquée, bulles son/luminosité,
+  captures, économie d'énergie…), appelés par `outils.sh <commande>` ;
+- `config/eww/eww.yuck` et `eww.scss` : le panneau et tous les menus ;
+- `config/fish/config.fish` : tout le shell (abréviations, couleurs, fastfetch).
+
+Les autres fichiers restent séparés parce que leur programme l'exige (Waybar, wofi, kitty, mako…).
 
 ## Modifier et sauvegarder
 
@@ -70,7 +75,7 @@ Les fichiers de `~/.config` **sont** ceux du dépôt (liens) : modifie-les norma
 - `dots` : va dans `~/dotfiles` ;
 - `fastfetch` : infos système avec le logo Pepe (s'adapte à la taille du terminal).
 
-Pour changer une couleur partout, modifie le même code hex dans `sway/palette.conf`, `waybar/style.css`,
+Pour changer une couleur partout, modifie le même code hex dans `sway/config`, `waybar/style.css`,
 `wofi/style.css`, `kitty.conf`, `mako/config`, `gtk-3.0/gtk.css`, `eww.scss`, `feels-colors.fish` et `starship.toml`.
 
 ## Raccourcis

@@ -1,7 +1,7 @@
 /* ~/.config/waybar/style.css  —  palette « Feels », modules en « pilules »
    Barre transparente, pilules semi-opaques floutées par SwayFX. */
 
-/* ── Palette (identique à sway/palette.conf) ── */
+/* ── Palette (identique à sway/config) ── */
 @define-color bg       #0e1726;
 @define-color bg_dark  #0b0d1a;
 @define-color bg_hl    #1a2f42;

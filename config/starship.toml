@@ -20,7 +20,7 @@ $cmd_duration\
 $line_break\
 $character"""
 
-# ── Palette centralisée (mêmes hex que sway/palette.conf) ──
+# ── Palette centralisée (mêmes hex que sway/config) ──
 [palettes.feels]
 bg      = "#0e1726"
 bg_dark = "#0b0d1a"

@@ -47,7 +47,7 @@ font=Maple Mono NF Italic 11
 format=%s
 border-color=#7393ea
 
-# Changement de son / luminosité (scripts/osd.sh) : petite bulle avec barre de progression
+# Changement de son / luminosité (outils.sh osd) : petite bulle avec barre de progression
 [app-name=osd]
 anchor=bottom-center
 margin=0,0,220,0

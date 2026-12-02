@@ -223,7 +223,7 @@ for element in "$DOTDIR"/config/*; do
 done
 lier "$DOTDIR/wallpapers" "$HOME/.local/share/wallpapers"
 if [ -d "$SAUVEGARDE" ]; then jaune "Anciennes configs mises de côté dans : $SAUVEGARDE"; fi
-chmod +x "$DOTDIR"/config/eww/scripts/*.sh "$DOTDIR"/config/sway/scripts/*.sh
+chmod +x "$DOTDIR"/config/sway/outils.sh
 
 # ── 7. Réglages système et session ─────────────────────────────────────
 etape "Services et session"
@@ -231,7 +231,7 @@ sudo systemctl enable --now NetworkManager >/dev/null 2>&1 || true
 sudo systemctl enable bluetooth >/dev/null 2>&1 || true
 
 # PC portable (une batterie est présente) : profils d'énergie, économie auto à 20 %
-# (le passage en mode économie est fait par config/sway/scripts/eco-batterie.sh)
+# (le passage en mode économie est fait par config/sway/outils.sh eco)
 if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
     if sudo zypper --non-interactive install power-profiles-daemon >/dev/null 2>&1; then
         sudo systemctl enable --now power-profiles-daemon >/dev/null 2>&1 || true

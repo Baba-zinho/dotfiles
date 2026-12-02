@@ -1,9 +1,37 @@
 # ~/.config/sway/config  —  SwayFX · palette « Feels »
-# Recharger : Meta+Maj+C · Les fichiers de config.d/ sont inclus à la fin.
+# Recharger : Meta+Maj+C · Toute la config Sway est dans ce fichier ; les scripts sont dans outils.sh.
 # Pas de commentaire en fin de ligne : Sway ne les accepte pas.
 
 # ═════════════════════════ Variables ═════════════════════════
-include ~/.config/sway/palette.conf
+# Palette « Feels », tirée du fond d'écran — mêmes hex dans waybar, wofi, kitty, mako et eww
+# Fonds (bleu nuit du coin gauche)
+set $bg          #0e1726
+set $bg_dark     #0b0d1a
+set $bg_hl       #1a2f42
+set $border      #2a4556
+set $comment     #5f7a8c
+
+# Textes (blanc légèrement bleuté du texte de l'image)
+set $fg          #dfe8ee
+set $fg_dark     #a8bcc8
+
+# Accents
+# grenouille — accent principal (focus)
+set $green       #4cc274
+# reflets clairs de la grenouille
+set $mint        #9bc8ab
+# t-shirt
+set $blue        #7393ea
+# éclats bleu-pétrole du fond
+set $cyan        #4fa8bd
+# éclats orange à droite
+set $orange      #e8894f
+# rouille / alertes
+set $red         #e5654a
+# point le plus chaud de l'orange
+set $yellow      #f2c46b
+# lèvres
+set $pink        #e39a8a
 
 # Meta (touche Windows)
 set $mod   Mod4
@@ -14,7 +42,7 @@ set $right l
 set $term  kitty
 set $files nemo
 # Lanceur : géré comme les menus (Échap, clic ailleurs ou Meta+D le ferment)
-set $menu  ~/.config/eww/scripts/menus.sh ouvrir lanceur
+set $menu  ~/.config/sway/outils.sh menus ouvrir lanceur
 
 # ═════════════════════════ Entrées ═════════════════════════
 input type:keyboard {
@@ -60,7 +88,6 @@ corner_radius 10
 smart_corner_radius on
 
 # Animations (SwayFX 0.6) : ouverture/fermeture, déplacements, changement de bureau · 0 = aucune
-# 400 ms, comme les fenêtres du rice « cartography » (courbe douce, sans rebond)
 animation_duration_ms 400
 
 shadows on
@@ -79,6 +106,8 @@ dim_inactive_colors.urgent    #e8894fFF
 
 layer_effects "waybar" blur enable; blur_ignore_transparent enable
 layer_effects "wofi"   blur enable; shadows enable; corner_radius 12
+layer_effects "eww"    blur enable; blur_ignore_transparent enable
+layer_effects "notifications" blur enable; blur_ignore_transparent enable
 
 # ═════════════════════════ Règles de fenêtres ═════════════════════════
 for_window [app_id="pavucontrol"]          floating enable, resize set 800 500
@@ -87,8 +116,8 @@ for_window [app_id="nm-connection-editor"] floating enable
 for_window [window_role="pop-up"]          floating enable
 for_window [window_role="dialog"]          floating enable
 # Translucidité : toutes les fenêtres inactives sont translucides (flou derrière), la fenêtre
-# active redevient opaque — sauf kitty, qui gère déjà sa propre transparence (scripts/flou-inactif.sh)
-exec ~/.config/sway/scripts/flou-inactif.sh
+# active redevient opaque — sauf kitty, qui gère déjà sa propre transparence (outils.sh flou)
+exec ~/.config/sway/outils.sh flou
 
 # ═════════════════════════ Raccourcis ═════════════════════════
 
@@ -96,6 +125,11 @@ exec ~/.config/sway/scripts/flou-inactif.sh
 bindsym $mod+Return       exec $term
 bindsym $mod+d            exec $menu
 bindsym $mod+e            exec $files
+bindsym $mod+b            exec firefox --new-window
+bindsym $mod+p            exec ~/.config/sway/outils.sh menus ouvrir panneau
+bindsym $mod+v            exec ~/.config/sway/outils.sh menus ouvrir presse
+bindsym $mod+n            exec makoctl dismiss
+bindsym $mod+Shift+n      exec makoctl dismiss --all
 bindsym $mod+q            kill
 bindsym $mod+f            fullscreen
 bindsym $mod+Shift+space  floating toggle
@@ -125,8 +159,14 @@ bindsym $mod+Shift+Right   move right
 
 bindsym $mod+a focus parent
 
+# Meta+R : la fenêtre de gauche passe à 65 % (rappuyer : retour 50/50)
+bindsym $mod+r exec ~/.config/sway/outils.sh gauche
+
 # Meta + clic gauche maintenu = déplacer · Meta + clic droit maintenu = redimensionner
+# L'aperçu de l'emplacement (couleur « indicator » de client.focused) apparaît dès 3 px
 floating_modifier $mod normal
+tiling_drag enable
+tiling_drag_threshold 3
 
 # ── Bureaux virtuels ──
 # bindcode = touche physique → marche en AZERTY (10 = touche « 1 », 19 = « 0 »)
@@ -153,24 +193,83 @@ bindcode $mod+Shift+19 move container to workspace number 10
 
 # ── Captures d'écran (dossier : ~/Images/Captures) ──
 # Meta+Maj+S : sélection d'une zone → ouverte dans swappy pour annoter
-bindsym $mod+Shift+s exec ~/.config/sway/scripts/capture.sh zone
+bindsym $mod+Shift+s exec ~/.config/sway/outils.sh capture zone
 # Impr : tout l'écran → fichier + presse-papiers
-bindsym Print exec ~/.config/sway/scripts/capture.sh ecran
+bindsym Print exec ~/.config/sway/outils.sh capture ecran
 
 # ── Son et luminosité (--locked = marche aussi écran verrouillé) ──
-bindsym --locked XF86AudioRaiseVolume  exec ~/.config/sway/scripts/osd.sh son+
-bindsym --locked XF86AudioLowerVolume  exec ~/.config/sway/scripts/osd.sh son-
-bindsym --locked XF86AudioMute         exec ~/.config/sway/scripts/osd.sh muet
+bindsym --locked XF86AudioRaiseVolume  exec ~/.config/sway/outils.sh osd son+
+bindsym --locked XF86AudioLowerVolume  exec ~/.config/sway/outils.sh osd son-
+bindsym --locked XF86AudioMute         exec ~/.config/sway/outils.sh osd muet
 bindsym --locked XF86AudioMicMute      exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
-bindsym --locked XF86MonBrightnessUp   exec ~/.config/sway/scripts/osd.sh lumi+
-bindsym --locked XF86MonBrightnessDown exec ~/.config/sway/scripts/osd.sh lumi-
+bindsym --locked XF86MonBrightnessUp   exec ~/.config/sway/outils.sh osd lumi+
+bindsym --locked XF86MonBrightnessDown exec ~/.config/sway/outils.sh osd lumi-
 
 # ── Clavier : Meta+Espace change de disposition (fr ↔ us), avec une notification ──
 bindsym $mod+space input type:keyboard xkb_switch_layout next
-exec ~/.config/sway/scripts/clavier-osd.sh
+exec ~/.config/sway/outils.sh clavier
+
+# ═════════════════════════ Modes ═════════════════════════
+# Dans un mode, seuls ses propres raccourcis marchent : les captures et les touches
+# son / luminosité y sont donc répétées.
+
+# ── Meta+M : échanger deux fenêtres ──
+# Meta+M marque la fenêtre, on choisit la cible (flèches, hjkl ou clic), Entrée échange, Échap annule
+bindsym $mod+m mark --add echange; mode "echange"
+mode "echange" {
+    bindsym Return       swap container with mark echange; unmark echange; mode "default"
+    bindsym $mod+Shift+m swap container with mark echange; unmark echange; mode "default"
+    bindsym Escape       unmark echange; mode "default"
+    bindsym $mod+m       unmark echange; mode "default"
+    bindsym Left  focus left
+    bindsym Down  focus down
+    bindsym Up    focus up
+    bindsym Right focus right
+    bindsym h     focus left
+    bindsym j     focus down
+    bindsym k     focus up
+    bindsym l     focus right
+}
+
+# ── Un menu eww est ouvert : Échap, Meta+P ou un clic sur une fenêtre le ferme ──
+mode "menu" {
+    bindsym Escape exec ~/.config/sway/outils.sh menus fermer
+    bindsym $mod+p exec ~/.config/sway/outils.sh menus fermer
+    bindsym $mod+d exec ~/.config/sway/outils.sh menus ouvrir lanceur
+    bindsym --whole-window button1 exec ~/.config/sway/outils.sh menus fermer
+    bindsym --whole-window button3 exec ~/.config/sway/outils.sh menus fermer
+    bindsym Print        exec ~/.config/sway/outils.sh capture ecran
+    bindsym $mod+Shift+s exec ~/.config/sway/outils.sh capture zone
+    bindsym --locked XF86AudioRaiseVolume  exec ~/.config/sway/outils.sh osd son+
+    bindsym --locked XF86AudioLowerVolume  exec ~/.config/sway/outils.sh osd son-
+    bindsym --locked XF86AudioMute         exec ~/.config/sway/outils.sh osd muet
+    bindsym --locked XF86AudioMicMute      exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+    bindsym --locked XF86MonBrightnessUp   exec ~/.config/sway/outils.sh osd lumi+
+    bindsym --locked XF86MonBrightnessDown exec ~/.config/sway/outils.sh osd lumi-
+}
+
+# ── Presse-papiers ouvert (Meta+V) : ↑↓ choisir · Entrée coller · Suppr effacer · Échap fermer ──
+mode "presse" {
+    bindsym Escape exec ~/.config/sway/outils.sh menus fermer
+    bindsym $mod+v exec ~/.config/sway/outils.sh menus fermer
+    bindsym Up     exec ~/.config/sway/outils.sh presse haut
+    bindsym Down   exec ~/.config/sway/outils.sh presse bas
+    bindsym Return exec ~/.config/sway/outils.sh presse entree
+    bindsym Delete exec ~/.config/sway/outils.sh presse suppr_sel
+    bindsym --whole-window button1 exec ~/.config/sway/outils.sh menus fermer
+    bindsym --whole-window button3 exec ~/.config/sway/outils.sh menus fermer
+    bindsym Print        exec ~/.config/sway/outils.sh capture ecran
+    bindsym $mod+Shift+s exec ~/.config/sway/outils.sh capture zone
+    bindsym --locked XF86AudioRaiseVolume  exec ~/.config/sway/outils.sh osd son+
+    bindsym --locked XF86AudioLowerVolume  exec ~/.config/sway/outils.sh osd son-
+    bindsym --locked XF86AudioMute         exec ~/.config/sway/outils.sh osd muet
+    bindsym --locked XF86AudioMicMute      exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+    bindsym --locked XF86MonBrightnessUp   exec ~/.config/sway/outils.sh osd lumi+
+    bindsym --locked XF86MonBrightnessDown exec ~/.config/sway/outils.sh osd lumi-
+}
 
 # ═════════════════════════ Barre ═════════════════════════
-# Barre masquée : elle apparaît en touchant le haut de l'écran (voir scripts/barre.sh)
+# Barre masquée : elle apparaît en touchant le haut de l'écran (voir outils.sh barre)
 bar {
     swaybar_command waybar
     mode hide
@@ -181,6 +280,13 @@ bar {
 # ═════════════════════════ Démarrage ═════════════════════════
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway SWAYSOCK
 exec /usr/libexec/polkit-gnome-authentication-agent-1
+exec mako
+# eww : menus et panneau, puis la bande invisible en haut de l'écran qui fait apparaître la barre
+exec eww daemon
+exec sh -c "sleep 1; eww open declencheur"
+# Historique du presse-papiers (Meta+V), enregistré par cliphist
+exec wl-paste --type text --watch cliphist store
+exec wl-paste --type image --watch cliphist store
 # Verrouillage auto : 5 min → lock, 10 min → écran éteint
 exec swayidle -w \
     timeout 300 'swaylock -f -i ~/.local/share/wallpapers/feels.png' \
@@ -188,6 +294,28 @@ exec swayidle -w \
     before-sleep 'swaylock -f -i ~/.local/share/wallpapers/feels.png'
 
 # PC portable : mode économie d'énergie automatique à 20 % de batterie
-exec ~/.config/sway/scripts/eco-batterie.sh
+exec ~/.config/sway/outils.sh eco
 
-include ~/.config/sway/config.d/*
+# ═════════════════════════ Thème ═════════════════════════
+# Curseur (taille 24)
+seat seat0 xcursor_theme Bibata-Modern-Classic 24
+
+# ── Thème GTK sous Wayland : passe par gsettings (lu par Nemo & co) ──
+exec_always {
+    gsettings set org.gnome.desktop.interface gtk-theme    'adw-gtk3-dark'
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+    gsettings set org.gnome.desktop.interface icon-theme   'Papirus-Dark'
+    gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Classic'
+    gsettings set org.gnome.desktop.interface cursor-size  24
+    gsettings set org.gnome.desktop.interface font-name    'Maple Mono NF 10'
+}
+
+# Nemo vient de Cinnamon et lit ses propres réglages (org.cinnamon…)
+exec_always {
+    gsettings set org.cinnamon.desktop.interface gtk-theme    'adw-gtk3-dark'
+    gsettings set org.cinnamon.desktop.interface icon-theme   'Papirus-Dark'
+    gsettings set org.cinnamon.desktop.interface cursor-theme 'Bibata-Modern-Classic'
+    gsettings set org.cinnamon.desktop.interface cursor-size  24
+    gsettings set org.cinnamon.desktop.default-applications.terminal exec kitty
+    gsettings set org.nemo.desktop show-desktop-icons false
+}

@@ -27,7 +27,7 @@
     // ─── Centre ───
     "clock": {
         "format": "󰥔  {:%H:%M}",
-        "on-click": "~/.config/eww/scripts/menus.sh ouvrir panneau",
+        "on-click": "~/.config/sway/outils.sh menus ouvrir panneau",
         "locale": "fr_FR.UTF-8",
         "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "calendar": {
@@ -48,7 +48,7 @@
         "format": "{icon} {volume}%",
         "format-muted": "󰝟 muet",
         "format-icons": { "headphone": "󰋋", "default": ["󰕿", "󰖀", "󰕾"] },
-        "on-click": "~/.config/eww/scripts/menus.sh ouvrir son",
+        "on-click": "~/.config/sway/outils.sh menus ouvrir son",
         "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "scroll-step": 5
     },
@@ -59,7 +59,7 @@
         "format-connected": "󰂱 {num_connections}",
         "tooltip-format-connected": "{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}",
-        "on-click": "~/.config/eww/scripts/menus.sh ouvrir bluetooth"
+        "on-click": "~/.config/sway/outils.sh menus ouvrir bluetooth"
     },
     "network": {
         "format-wifi": "{icon}",
@@ -67,14 +67,14 @@
         "format-ethernet": "󰈀 filaire",
         "format-disconnected": "󰤭 hors ligne",
         "tooltip-format": "{ifname} · {ipaddr}\n{essid}",
-        "on-click": "~/.config/eww/scripts/menus.sh ouvrir wifi",
+        "on-click": "~/.config/sway/outils.sh menus ouvrir wifi",
         "on-click-right": "nm-connection-editor"
     },
     "cpu":    { "format": "󰻠 {usage}%", "interval": 5 },
     "memory": { "format": "󰍛 {percentage}%", "interval": 10, "tooltip-format": "{used:0.1f} / {total:0.1f} Gio" },
     "backlight": {
-        "on-scroll-up": "~/.config/sway/scripts/osd.sh lumi+",
-        "on-scroll-down": "~/.config/sway/scripts/osd.sh lumi-",
+        "on-scroll-up": "~/.config/sway/outils.sh osd lumi+",
+        "on-scroll-down": "~/.config/sway/outils.sh osd lumi-",
         "format": "{icon} {percent}%",
         "format-icons": ["󰃞", "󰃟", "󰃠"]
     },

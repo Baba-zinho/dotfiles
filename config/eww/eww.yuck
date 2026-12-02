@@ -8,16 +8,16 @@
 (defpoll uptime   :interval "60s" :initial "…" "awk '{printf \"%dh%02d\", $1/3600, ($1%3600)/60}' /proc/uptime")
 
 ;; Son : mis à jour instantanément à chaque changement (pactl subscribe)
-(deflisten son :initial '{"niveau":0,"muet":false}' "~/.config/eww/scripts/volume.sh")
+(deflisten son :initial '{"niveau":0,"muet":false}' "~/.config/sway/outils.sh volume")
 
 ;; Luminosité (masquée s'il n'y a pas de rétroéclairage, ex. en VM ou sur un PC fixe)
 (defpoll a_lumi :interval "60s"
   "ls /sys/class/backlight 2>/dev/null | grep -q . && echo true || echo false")
-(deflisten lumi :initial "0" "~/.config/eww/scripts/lumi.sh")
+(deflisten lumi :initial "0" "~/.config/sway/outils.sh lumi")
 
 ;; Musique (n'importe quel lecteur compatible MPRIS : Spotify, Firefox, mpv…)
 (deflisten musique :initial '{"statut":"","artiste":"","titre":""}'
-  "~/.config/eww/scripts/musique.sh")
+  "~/.config/sway/outils.sh musique")
 
 ;; ═════════════ Fenêtre ═════════════
 (defwindow panneau
@@ -88,21 +88,235 @@
 (defwidget alimentation []
   (box :class "alimentation" :space-evenly true :spacing 10
     (button :class "btn verrou" :tooltip "Verrouiller"
-            :onclick "~/.config/eww/scripts/menus.sh fermer; swaylock -f -i ~/.local/share/wallpapers/feels.png &"
+            :onclick "~/.config/sway/outils.sh menus fermer; swaylock -f -i ~/.local/share/wallpapers/feels.png &"
       (label :text "󰌾"))
     (button :class "btn quitter" :tooltip "Se déconnecter"
-            :onclick "~/.config/eww/scripts/menus.sh fermer; swaynag -t warning -m 'Se déconnecter ?' -B 'Oui' 'swaymsg exit' &"
+            :onclick "~/.config/sway/outils.sh menus fermer; swaynag -t warning -m 'Se déconnecter ?' -B 'Oui' 'swaymsg exit' &"
       (label :text "󰍃"))
     (button :class "btn redemarrer" :tooltip "Redémarrer"
-            :onclick "~/.config/eww/scripts/menus.sh fermer; swaynag -t warning -m 'Redémarrer ?' -B 'Oui' 'systemctl reboot' &"
+            :onclick "~/.config/sway/outils.sh menus fermer; swaynag -t warning -m 'Redémarrer ?' -B 'Oui' 'systemctl reboot' &"
       (label :text "󰜉"))
     (button :class "btn eteindre" :tooltip "Éteindre"
-            :onclick "~/.config/eww/scripts/menus.sh fermer; swaynag -t warning -m 'Éteindre ?' -B 'Oui' 'systemctl poweroff' &"
+            :onclick "~/.config/sway/outils.sh menus fermer; swaynag -t warning -m 'Éteindre ?' -B 'Oui' 'systemctl poweroff' &"
       (label :text "󰐥"))))
 
 ;; ═════════════ Menus ouverts depuis Waybar (et Meta+V) ═════════════
-(include "./wifi.yuck")
-(include "./son.yuck")
-(include "./bluetooth.yuck")
-(include "./presse.yuck")
-(include "./barre.yuck")
+;; ~/.config/eww/wifi.yuck — panneau Wi-Fi façon macOS
+
+(defvar wifi_visible false)
+(defvar wifi_mdp_pour "")
+(defvar wifi_occupe "")
+(defpoll wifi_liste :interval "5s" :run-while wifi_visible :initial "[]"
+  "~/.config/sway/outils.sh wifi liste")
+(defpoll wifi_on :interval "5s" :run-while wifi_visible :initial "true"
+  "~/.config/sway/outils.sh wifi etat")
+
+(defwindow wifi
+  :monitor 0
+  :geometry (geometry :x "80px" :y "46px" :width "340px" :anchor "top right")
+  :stacking "overlay"
+  :exclusive false
+  :focusable "ondemand"
+  :namespace "eww"
+  (wifi-panneau))
+
+(defwidget wifi-panneau []
+  (box :class "panneau menu" :orientation "v" :space-evenly false :spacing 8
+    (box :class "menu-entete" :space-evenly false
+      (label :class "menu-titre" :halign "start" :hexpand true :text "Wi-Fi")
+      (button :class {wifi_on == "true" ? "interrupteur on" : "interrupteur off"}
+              :onclick "~/.config/sway/outils.sh wifi basculer &"
+        (box :class "pastille" :halign {wifi_on == "true" ? "end" : "start"})))
+    (box :class "separateur")
+    (label :class "menu-sous-titre" :halign "start"
+           :text {wifi_on == "true" ? (arraylength(wifi_liste) > 0 ? "Réseaux" : "Recherche des réseaux…") : "Wi-Fi désactivé"})
+    (scroll :vscroll true :hscroll false :height 250 :visible {wifi_on == "true"}
+      (box :orientation "v" :space-evenly false :spacing 2
+        (for r in wifi_liste
+          (wifi-reseau :r r))))
+    (box :class "wifi-mdp" :orientation "v" :space-evenly false :spacing 6
+         :visible {wifi_mdp_pour != ""}
+      (label :class "menu-sous-titre" :halign "start" :limit-width 34
+             :text "Mot de passe pour « ${wifi_mdp_pour} »")
+      (input :class "champ" :password true
+             :onaccept "~/.config/sway/outils.sh wifi connecter_mdp '{}' &")
+      (label :class "menu-aide" :halign "start" :text "Entrée pour se connecter"))
+    (box :class "separateur")
+    (button :class "menu-lien" :onclick "~/.config/sway/outils.sh menus fermer; nm-connection-editor &"
+      (label :halign "start" :text "󰒓  Paramètres réseau…"))))
+
+(defwidget wifi-reseau [r]
+  (button :class {r.actif ? "ligne-menu actif" : "ligne-menu"}
+          :onclick "~/.config/sway/outils.sh wifi connecter '${r.ssid}' ${r.secu} ${r.connu} &"
+    (box :space-evenly false :spacing 12
+      (label :class "signal"
+             :text {r.signal > 75 ? "󰤨" : (r.signal > 50 ? "󰤥" : (r.signal > 25 ? "󰤢" : "󰤟"))})
+      (label :class "nom" :halign "start" :hexpand true :limit-width 22 :text {r.ssid})
+      (label :class "etat"
+             :text {wifi_occupe == r.ssid ? "Connexion…" : (r.actif ? "✓" : (r.secu ? "󰌾" : ""))}))))
+
+;; ~/.config/eww/son.yuck — panneau Son
+
+(deflisten son_sorties :initial "[]" "~/.config/sway/outils.sh son ecouter sorties")
+(deflisten son_entrees :initial "[]" "~/.config/sway/outils.sh son ecouter entrees")
+
+(defwindow son
+  :monitor 0
+  :geometry (geometry :x "31px" :y "46px" :width "340px" :anchor "top right")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww"
+  (son-panneau))
+
+(defwidget son-panneau []
+  (box :class "panneau menu" :orientation "v" :space-evenly false :spacing 8
+    (label :class "menu-titre" :halign "start" :text "Son")
+    (box :class "ligne volume" :space-evenly false :spacing 10
+      (button :class "icone-btn" :onclick "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+        (label :text {son.muet ? "󰝟" : "󰕾"}))
+      (scale :class "curseur" :hexpand true :min 0 :max 101 :value {son.niveau}
+             :onchange "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ $(printf %.0f {})%")
+      (label :class "pourcent" :text "${son.niveau}%"))
+    (box :class "separateur")
+    (label :class "menu-sous-titre" :halign "start" :text "Sortie")
+    (box :orientation "v" :space-evenly false :spacing 2
+      (for a in son_sorties
+        (son-appareil :a a :type "sortie" :icone "󰓃")))
+    (box :class "separateur")
+    (label :class "menu-sous-titre" :halign "start" :text "Entrée")
+    (box :orientation "v" :space-evenly false :spacing 2
+      (for a in son_entrees
+        (son-appareil :a a :type "entree" :icone "󰍬")))
+    (box :class "separateur")
+    (button :class "menu-lien" :onclick "~/.config/sway/outils.sh menus fermer; pavucontrol &"
+      (label :halign "start" :text "󰒓  Paramètres du son…"))))
+
+(defwidget son-appareil [a type icone]
+  (button :class {a.actif ? "ligne-menu actif" : "ligne-menu"}
+          :onclick "~/.config/sway/outils.sh son ${type} '${a.nom}'"
+    (box :space-evenly false :spacing 12
+      (label :class "signal" :text icone)
+      (label :class "nom" :halign "start" :hexpand true :limit-width 30 :text {a.desc})
+      (label :class "etat" :text {a.actif ? "✓" : ""}))))
+
+;; ~/.config/eww/bluetooth.yuck — panneau Bluetooth
+
+(defvar bt_visible false)
+(defvar bt_occupe "")
+(defpoll bt_liste :interval "3s" :run-while bt_visible :initial "[]"
+  "~/.config/sway/outils.sh bluetooth liste")
+(defpoll bt_on :interval "3s" :run-while bt_visible :initial "true"
+  "~/.config/sway/outils.sh bluetooth etat")
+
+(defwindow bluetooth
+  :monitor 0
+  :geometry (geometry :x "120px" :y "46px" :width "340px" :anchor "top right")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww"
+  (bt-panneau))
+
+(defwidget bt-panneau []
+  (box :class "panneau menu" :orientation "v" :space-evenly false :spacing 8
+    (box :class "menu-entete" :space-evenly false
+      (label :class "menu-titre" :halign "start" :hexpand true :text "Bluetooth")
+      (button :class {bt_on == "true" ? "interrupteur on" : "interrupteur off"}
+              :onclick "~/.config/sway/outils.sh bluetooth basculer &"
+        (box :class "pastille" :halign {bt_on == "true" ? "end" : "start"})))
+    (box :class "separateur")
+    (label :class "menu-sous-titre" :halign "start"
+           :text {bt_on == "true" ? (arraylength(bt_liste) > 0 ? "Appareils" : "Recherche d'appareils…") : "Bluetooth désactivé"})
+    (scroll :vscroll true :hscroll false :height 250 :visible {bt_on == "true"}
+      (box :orientation "v" :space-evenly false :spacing 2
+        (for d in bt_liste
+          (bt-appareil :d d))))
+    (box :class "separateur")
+    (button :class "menu-lien" :onclick "~/.config/sway/outils.sh menus fermer; blueman-manager &"
+      (label :halign "start" :text "󰒓  Paramètres Bluetooth…"))))
+
+(defwidget bt-appareil [d]
+  (button :class {d.connecte ? "ligne-menu actif" : "ligne-menu"}
+          :onclick "~/.config/sway/outils.sh bluetooth clic ${d.mac} &"
+    (box :space-evenly false :spacing 12
+      (label :class "signal"
+             :text {d.type == "audio-headset" || d.type == "audio-headphones" ? "󰋋" : (d.type == "input-mouse" ? "󰍽" : (d.type == "input-keyboard" ? "󰌌" : (d.type == "phone" ? "󰏲" : (d.type == "audio-card" ? "󰓃" : "󰂯"))))})
+      (label :class "nom" :halign "start" :hexpand true :limit-width 22 :text {d.nom})
+      (label :class "etat"
+             :text {bt_occupe == d.mac ? "Connexion…" : (d.connecte ? "✓" : (d.appaire ? "Appairé" : ""))}))))
+
+;; ~/.config/eww/presse.yuck — presse-papiers façon Windows 11 (Meta+V)
+
+(defvar presse_liste "[]")
+(defvar presse_sel 0)
+
+(defwindow presse
+  :monitor 0
+  :geometry (geometry :x "0px" :y "0px" :width "400px" :anchor "center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww"
+  (presse-panneau))
+
+(defwidget presse-panneau []
+  (box :class "panneau menu presse" :orientation "v" :space-evenly false :spacing 8
+    (box :class "menu-entete" :space-evenly false
+      (label :class "menu-titre" :halign "start" :hexpand true :text "Presse-papiers")
+      (button :class "presse-vider" :onclick "~/.config/sway/outils.sh presse vider &"
+        (label :text "Tout effacer")))
+    (box :class "separateur")
+    (label :class "menu-sous-titre" :halign "start" :visible {arraylength(presse_liste) == 0}
+           :text "Rien de copié pour l'instant")
+    (scroll :vscroll true :hscroll false :height 380 :visible {arraylength(presse_liste) > 0}
+      (box :orientation "v" :space-evenly false :spacing 6
+        (for e in presse_liste
+          (presse-element :e e))))
+    (box :class "separateur")
+    (label :class "menu-aide" :halign "center"
+           :text "↑↓ choisir · Entrée coller · Suppr effacer · Échap fermer")))
+
+(defwidget presse-element [e]
+  (box :class {e.n == presse_sel ? "presse-carte sel" : "presse-carte"} :space-evenly false
+    (button :class "presse-contenu" :hexpand true
+            :onclick "~/.config/sway/outils.sh presse coller ${e.id} &"
+      (box :orientation "v" :space-evenly false
+        (label :class "presse-texte" :visible {!e.image} :halign "start" :xalign 0
+               :text {e.apercu})
+        (box :class "presse-image" :visible {e.image}
+             :style {e.image ? "background-image: url('${e.chemin}');" : ""})))
+    (box :orientation "v" :space-evenly false :valign "start"
+      (button :class {e.epingle ? "presse-epingle on" : "presse-epingle"}
+              :tooltip {e.epingle ? "Désépingler" : "Épingler"}
+              :onclick "~/.config/sway/outils.sh presse epingle ${e.id} &"
+        (label :text "󰐃"))
+      (button :class "presse-suppr" :visible {!e.epingle} :tooltip "Supprimer"
+              :onclick "~/.config/sway/outils.sh presse suppr ${e.id} &"
+        (label :text "󰅖")))))
+
+;; ~/.config/eww/barre.yuck — barre Waybar masquée façon Windows
+;; declencheur : bande invisible de 2 px tout en haut → la barre apparaît
+;; sortie      : bande invisible juste sous la barre (ouverte seulement quand la barre est visible)
+;;               → la souris la traverse en quittant la barre → la barre disparaît aussitôt
+(defwindow declencheur
+  :monitor 0
+  :geometry (geometry :x "0px" :y "0px" :width "100%" :height "2px" :anchor "top center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww-declencheur"
+  (eventbox :class "declencheur"
+            :onhover "~/.config/sway/outils.sh barre montrer"
+    (box)))
+
+(defwindow sortie
+  :monitor 0
+  :geometry (geometry :x "0px" :y "40px" :width "100%" :height "30px" :anchor "top center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww-declencheur"
+  (eventbox :class "declencheur"
+            :onhover "~/.config/sway/outils.sh barre cacher"
+    (box)))
