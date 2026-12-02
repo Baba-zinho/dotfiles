@@ -62,7 +62,7 @@
     },
     "network": {
         "format-wifi": "{icon}",
-        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+        "format-icons": ["󰖩"],
         "format-ethernet": "󰈀 filaire",
         "format-disconnected": "󰤭 hors ligne",
         "tooltip-format": "{ifname} · {ipaddr}\n{essid}",
