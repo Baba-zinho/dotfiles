@@ -18,7 +18,8 @@
     "sway/workspaces": {
         "disable-scroll": false,
         "all-outputs": false,
-        "format": "{name}"
+        "format": "",
+        "persistent-workspaces": { "1": [], "2": [], "3": [], "4": [] }
     },
     "sway/mode": { "format": "󰩨 {}" },
     "sway/window": { "max-length": 40, "rewrite": { "(.*) — Mozilla Firefox": "󰈹 $1" } },

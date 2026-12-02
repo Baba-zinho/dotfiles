@@ -95,7 +95,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/palette.c
 | Meta+A | Conteneur parent |
 | Meta+R | Fenêtre de gauche à 65 % (rappuyer : 50/50) |
 | Meta+M | Échanger deux fenêtres (choisir la cible, Entrée ; Échap annule) |
-| Meta+1…0 | Bureau 1 à 10 (+Maj : y envoyer la fenêtre) |
+| Meta+1…0 | Bureau 1 à 10 (+Maj : y envoyer la fenêtre) · dans la barre : un point par bureau, l'actif s'étire en pilule |
 | Meta+Maj+S | Capture d'une zone à annoter |
 | Impr | Capture de l'écran |
 | Meta+N / Meta+Maj+N | Fermer la dernière / toutes les notifications |

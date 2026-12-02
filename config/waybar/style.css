@@ -51,20 +51,25 @@ tooltip label { color: @fg; }
 
 window#waybar.empty #window { background: transparent; border-color: transparent; }
 
-/* ── Bureaux ── */
-#workspaces { padding: 0 4px; }
+/* ── Bureaux : des points ; le bureau actif s'étire en pilule (transition 200 ms) ── */
+#workspaces { padding: 0 8px; }
 #workspaces button {
-    color: @comment;
-    padding: 0 8px;
-    margin: 4px 2px;
-    border-radius: 7px;
-    background: transparent;
-    transition: all 0.2s ease;
+    background: @fg_dark;
+    border: none;
+    box-shadow: none;
+    border-radius: 999px;
+    min-width: 11px;
+    min-height: 11px;
+    padding: 0;
+    margin: 10px 4px;
+    transition: min-width 200ms ease, background-color 200ms ease;
 }
-#workspaces button:hover   { background: @bg_hl; color: @fg; box-shadow: none; }
-#workspaces button.visible { color: @fg_dark; }
-#workspaces button.focused { background: @green;  color: @bg_dark; }
-#workspaces button.urgent  { background: @orange; color: @bg_dark; }
+/* Le texte est vide mais réserve une ligne : on le réduit pour garder des points ronds */
+#workspaces button label { font-size: 1px; }
+#workspaces button.persistent { background: alpha(@comment, 0.5); }
+#workspaces button:hover      { background: @mint; }
+#workspaces button.focused    { background: @green; min-width: 28px; }
+#workspaces button.urgent     { background: @orange; }
 
 #mode   { background: @orange; color: @bg_dark; }
 #window { color: @fg_dark; }
