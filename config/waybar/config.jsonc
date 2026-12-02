@@ -61,7 +61,8 @@
         "on-click": "~/.config/eww/scripts/menus.sh ouvrir bluetooth"
     },
     "network": {
-        "format-wifi": "󰤨 {signalStrength}%",
+        "format-wifi": "{icon}",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
         "format-ethernet": "󰈀 filaire",
         "format-disconnected": "󰤭 hors ligne",
         "tooltip-format": "{ifname} · {ipaddr}\n{essid}",
