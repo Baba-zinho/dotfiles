@@ -59,6 +59,9 @@ client.urgent             $orange  $bg      $orange   $orange     $orange
 corner_radius 10
 smart_corner_radius on
 
+# Animations (SwayFX 0.6) : ouverture/fermeture, déplacements, changement de bureau · 0 = aucune
+animation_duration_ms 250
+
 shadows on
 shadows_on_csd off
 shadow_blur_radius 20

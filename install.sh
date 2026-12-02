@@ -65,7 +65,7 @@ ajouter_depot() {
             "https://download.opensuse.org/repositories/${chemin}/${DISTRO}/" "$alias"
     fi
 }
-ajouter_depot home_neifua               "home:/neifua"
+ajouter_depot home_Chlebqowy7           "home:/Chlebqowy7"
 ajouter_depot home_BRavens_Compositors  "home:/BRavens:/Compositors"
 sudo zypper --non-interactive --gpg-auto-import-keys refresh
 
@@ -75,10 +75,25 @@ sudo zypper --non-interactive dup --auto-agree-with-licenses \
     || jaune "⚠ Mise à jour incomplète : relance « sudo zypper dup » à la main après l'installation"
 
 # ── 4. Paquets ──────────────────────────────────────────────────────────
-etape "SwayFX"
-# --from : SwayFX vient de home:neifua (sa bibliothèque SceneFX de BRavens est tirée automatiquement)
+etape "SwayFX 0.6"
+# Le paquet SwayFX 0.6 de home:Chlebqowy7 réclame des noms de paquets d'une autre distribution
+# (json-c, cairo, pango…). Un petit paquet vide « json-c-compat » les fournit : les vraies
+# bibliothèques (wlroots 0.20, SceneFX 0.5…) sont tirées automatiquement par leurs fichiers .so.
+if ! rpm -q json-c-compat >/dev/null 2>&1; then
+    sudo zypper --non-interactive install rpm-build
+    COMPAT=$(mktemp -d)
+    printf '%s\n' 'Name: json-c-compat' 'Version: 2' 'Release: 0' \
+        'Summary: Noms de paquets attendus par SwayFX 0.6' 'License: MIT' 'BuildArch: noarch' \
+        'Provides: json-c' 'Provides: cairo' 'Provides: pango' 'Provides: pcre2' \
+        'Provides: wayland' 'Provides: wlroots' '%description' \
+        'Paquet vide : ces bibliotheques sont fournies sous leurs noms openSUSE.' '%files' \
+        > "$COMPAT/json-c-compat.spec"
+    rpmbuild -bb --define "_topdir $COMPAT" "$COMPAT/json-c-compat.spec" >/dev/null
+    sudo zypper --non-interactive install --allow-unsigned-rpm "$COMPAT"/RPMS/noarch/json-c-compat-*.rpm
+    rm -rf "$COMPAT"
+fi
 # --force-resolution : remplace le paquet « sway » s'il est installé
-sudo zypper --non-interactive install --force-resolution --from home_neifua swayfx
+sudo zypper --non-interactive install --force-resolution --from home_Chlebqowy7 swayfx
 
 etape "Paquets"
 PAQUETS=(
