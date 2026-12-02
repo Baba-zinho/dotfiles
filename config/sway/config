@@ -86,11 +86,9 @@ for_window [app_id="swappy"]               floating enable
 for_window [app_id="nm-connection-editor"] floating enable
 for_window [window_role="pop-up"]          floating enable
 for_window [window_role="dialog"]          floating enable
-# Toutes les fenêtres translucides, flou SwayFX derrière (applis Wayland et XWayland)
-# kitty gère déjà sa propre transparence (fond seul) : on le laisse opaque côté Sway
-for_window [app_id=".*"]                   opacity 0.90
-for_window [class=".*"]                    opacity 0.90
-for_window [app_id="kitty"]                opacity 1
+# Translucidité : toutes les fenêtres inactives sont translucides (flou derrière), la fenêtre
+# active redevient opaque — sauf kitty, qui gère déjà sa propre transparence (scripts/flou-inactif.sh)
+exec ~/.config/sway/scripts/flou-inactif.sh
 
 # ═════════════════════════ Raccourcis ═════════════════════════
 
