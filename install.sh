@@ -187,12 +187,14 @@ sudo zypper --non-interactive install MozillaFirefox >/dev/null 2>&1 || true
 sudo install -Dm644 "$DOTDIR/firefox/policies.json" /etc/firefox/policies/policies.json
 vert "✔ Firefox configuré (vérifiable dans about:policies)"
 
-# ── 5c. Aide-mémoire des commandes openSUSE (PDF) ─────────────────────
-# Téléchargé depuis le site de son auteur (linuxsimply.com) vers Téléchargements
-etape "Aide-mémoire openSUSE"
+# ── 5c. Aide-mémoires (PDF) dans Téléchargements ──────────────────────
+# Raccourcis Sway (Raccourcis-Sway.pdf du dépôt) + commandes openSUSE
+# (ce dernier téléchargé depuis le site de son auteur, linuxsimply.com)
+etape "Aide-mémoires"
 xdg-user-dirs-update >/dev/null 2>&1 || true
 TELECH=$(xdg-user-dir DOWNLOAD 2>/dev/null || echo "$HOME/Téléchargements")
 mkdir -p "$TELECH"
+cp -f "$DOTDIR/Raccourcis-Sway.pdf" "$TELECH/" && vert "✔ Raccourcis Sway dans $TELECH"
 if [ -f "$TELECH/Suse-Linux-Commands-Cheat-Sheet.pdf" ]; then
     vert "✔ Aide-mémoire déjà présent"
 elif curl -fsSL -o "$TELECH/Suse-Linux-Commands-Cheat-Sheet.pdf" \

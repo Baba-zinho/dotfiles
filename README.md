@@ -32,7 +32,7 @@ Les anciens fichiers de config éventuels sont mis de côté dans `~/.config-ava
 - sur un PC portable, installe `power-profiles-daemon` : mode économie d'énergie automatique à 20 % de batterie, mode normal dès que le chargeur est rebranché ;
 - installe opi et les codecs vidéo de Packman (vidéos H.264 dans Firefox, Instagram…) ;
 - télécharge ce qui n'est pas dans les dépôts : police Maple Mono NF, thème adw-gtk3, icônes xsi de Nemo, curseur Bibata, dossiers Papirus verts ;
-- télécharge l'aide-mémoire des commandes openSUSE (PDF de linuxsimply.com) dans Téléchargements ;
+- met dans Téléchargements deux aide-mémoires PDF : les raccourcis Sway (`Raccourcis-Sway.pdf` du dépôt) et les commandes openSUSE (de linuxsimply.com) ;
 - configure Firefox (`firefox/policies.json`) : Bitwarden et uBlock Origin, restauration des onglets, Startpage, densité compacte, onglets verticaux ;
 - relie chaque élément de `config/` dans `~/.config` (liens symboliques) ;
 - active les services, le démarrage automatique de Sway sur le TTY1 et l'identité Git.
