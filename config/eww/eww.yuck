@@ -91,14 +91,34 @@
             :onclick "~/.config/sway/outils.sh menus fermer; swaylock -f -i ~/.local/share/wallpapers/feels.png &"
       (label :text "󰌾"))
     (button :class "btn quitter" :tooltip "Se déconnecter"
-            :onclick "~/.config/sway/outils.sh menus fermer; swaynag -t warning -m 'Se déconnecter ?' -B 'Oui' 'swaymsg exit' &"
+            :onclick "~/.config/sway/outils.sh confirmer demander '󰍃' 'Se déconnecter ?' 'swaymsg exit' &"
       (label :text "󰍃"))
     (button :class "btn redemarrer" :tooltip "Redémarrer"
-            :onclick "~/.config/sway/outils.sh menus fermer; swaynag -t warning -m 'Redémarrer ?' -B 'Oui' 'systemctl reboot' &"
+            :onclick "~/.config/sway/outils.sh confirmer demander '󰜉' 'Redémarrer ?' 'systemctl reboot' &"
       (label :text "󰜉"))
     (button :class "btn eteindre" :tooltip "Éteindre"
-            :onclick "~/.config/sway/outils.sh menus fermer; swaynag -t warning -m 'Éteindre ?' -B 'Oui' 'systemctl poweroff' &"
+            :onclick "~/.config/sway/outils.sh confirmer demander '󰐥' 'Éteindre ?' 'systemctl poweroff' &"
       (label :text "󰐥"))))
+
+;; ═════════════ Confirmation au centre de l'écran (Meta+Maj+E, boutons d'alimentation) ═════════════
+(defvar confirmer_icone "")
+(defvar confirmer_texte "")
+(defvar confirmer_cmd "")
+
+(defwindow confirmer
+  :monitor 0
+  :geometry (geometry :x "0px" :y "0px" :width "360px" :anchor "center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "eww"
+  (box :class "panneau menu confirmer" :orientation "v" :space-evenly false :spacing 12
+    (label :class "confirmer-icone" :text {confirmer_icone})
+    (label :class "confirmer-texte" :text {confirmer_texte})
+    (label :class "menu-aide" :text "Entrée pour confirmer · Échap pour annuler")
+    (box :class "confirmer-boutons" :space-evenly true :spacing 10
+      (button :class "confirmer-non" :onclick "~/.config/sway/outils.sh confirmer non &" (label :text "Annuler"))
+      (button :class "confirmer-oui" :onclick "~/.config/sway/outils.sh confirmer oui &" (label :text "Confirmer")))))
 
 ;; ═════════════ Menu Wi-Fi (façon macOS) ═════════════
 

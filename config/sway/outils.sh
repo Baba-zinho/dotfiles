@@ -10,6 +10,7 @@
 #   eco     économie d'énergie à 20 %          presse    presse-papiers (coller, épingler…)
 #   flou    fenêtres inactives translucides    volume · lumi · musique : données en direct du panneau
 #   clavier bulle au changement fr/us
+#   confirmer demander <icône> <texte> <commande> | oui | non   fenêtre de confirmation au centre
 #
 # Chaque commande tourne dans son propre sous-shell : ses variables et fonctions restent locales.
 OUTILS=~/.config/sway/outils.sh
@@ -561,9 +562,30 @@ cmd_clavier() (
     done
 )
 
+# ════════ confirmer — fenêtre de confirmation au centre de l'écran (remplace swaynag) ════════
+cmd_confirmer() (
+    # demander : affiche l'action et attend · oui : la lance · non : annule
+    # Clavier : Entrée = confirmer, Échap = annuler (mode Sway « confirmer »)
+    case "$1" in
+        demander)
+            "$OUTILS" menus fermer
+            eww update confirmer_icone="$2" confirmer_texte="$3" confirmer_cmd="$4"
+            eww open confirmer
+            swaymsg mode confirmer >/dev/null ;;
+        oui)
+            cmd=$(eww get confirmer_cmd)
+            eww close confirmer
+            swaymsg mode default >/dev/null
+            [ -n "$cmd" ] && sh -c "$cmd" ;;
+        non)
+            eww close confirmer
+            swaymsg mode default >/dev/null ;;
+    esac
+)
+
 # ════════ Aiguillage ════════
 commande="$1"; shift
 case "$commande" in
-    menus|wifi|bluetooth|son|presse|volume|lumi|musique|barre|osd|capture|gauche|eco|flou|clavier) "cmd_$commande" "$@" ;;
+    menus|wifi|bluetooth|son|presse|volume|lumi|musique|barre|osd|capture|gauche|eco|flou|clavier|confirmer) "cmd_$commande" "$@" ;;
     *) echo "Usage : $0 <commande> [arguments] — voir l'en-tête de ce fichier" >&2; exit 1 ;;
 esac

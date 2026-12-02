@@ -97,7 +97,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/config`, 
 | Meta+F | Plein écran |
 | Meta+Maj+Espace | Flottante / rangée |
 | Meta+Maj+C | Recharger la config |
-| Meta+Maj+E | Quitter Sway |
+| Meta+Maj+E | Quitter Sway (fenêtre de confirmation au centre : Entrée confirme, Échap annule) |
 | Meta+Échap | Verrouiller l'écran (automatique après 5 min) |
 | Meta+H/J/K/L ou flèches | Changer de fenêtre (+Maj : déplacer) |
 | Meta+A | Conteneur parent |

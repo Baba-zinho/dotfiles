@@ -134,7 +134,7 @@ bindsym $mod+q            kill
 bindsym $mod+f            fullscreen
 bindsym $mod+Shift+space  floating toggle
 bindsym $mod+Shift+c      reload
-bindsym $mod+Shift+e      exec swaynag -t warning -m 'Quitter Sway ?' -B 'Oui' 'swaymsg exit'
+bindsym $mod+Shift+e      exec ~/.config/sway/outils.sh confirmer demander '󰍃' 'Quitter Sway ?' 'swaymsg exit'
 bindsym $mod+Escape       exec swaylock -f -i ~/.local/share/wallpapers/feels.png
 
 # ── Fenêtres : focus (vim + flèches) ──
@@ -246,6 +246,15 @@ mode "menu" {
     bindsym --locked XF86AudioMicMute      exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
     bindsym --locked XF86MonBrightnessUp   exec ~/.config/sway/outils.sh osd lumi+
     bindsym --locked XF86MonBrightnessDown exec ~/.config/sway/outils.sh osd lumi-
+}
+
+# ── Fenêtre de confirmation (Meta+Maj+E, boutons d'alimentation) : Entrée confirme, Échap annule ──
+mode "confirmer" {
+    bindsym Return   exec ~/.config/sway/outils.sh confirmer oui
+    bindsym KP_Enter exec ~/.config/sway/outils.sh confirmer oui
+    bindsym Escape   exec ~/.config/sway/outils.sh confirmer non
+    bindsym --whole-window button1 exec ~/.config/sway/outils.sh confirmer non
+    bindsym --whole-window button3 exec ~/.config/sway/outils.sh confirmer non
 }
 
 # ── Presse-papiers ouvert (Meta+V) : ↑↓ choisir · Entrée coller · Suppr effacer · Échap fermer ──
