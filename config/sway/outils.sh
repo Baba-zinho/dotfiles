@@ -5,7 +5,7 @@
 #   Sway / Waybar                              Menus eww
 #   barre   montrer|cacher   barre masquée     menus     ouvrir <nom>|fermer  (un menu à la fois)
 #   osd     son+|son-|muet|lumi+|lumi-         wifi      liste|etat|basculer|connecter…
-#   capture ecran|zone                         bluetooth liste|etat|basculer|clic <mac>
+#   capture ecran|zone                         bluetooth liste|etat|basculer|clic <mac>|restaurer
 #   gauche  fenêtre de gauche 65 % / 50 %      son       ecouter sorties|entrees · sortie|entree <nom>
 #   eco     économie d'énergie à 20 %          presse    presse-papiers (coller, épingler…)
 #   flou    fenêtres inactives translucides    volume · lumi · musique : données en direct du panneau
@@ -160,6 +160,10 @@ cmd_bluetooth() (
 
     rafraichir() { eww update bt_liste="$(liste)" bt_on="$(etat)"; }
 
+    # Dernier état choisi dans le menu (on / off), remis à chaque ouverture de session
+    MEMOIRE="$HOME/.local/state/bluetooth-etat"
+    memoriser() { mkdir -p "${MEMOIRE%/*}"; echo "$1" > "$MEMOIRE"; }
+
     case "$1" in
         liste) liste ;;
         etat)  etat ;;
@@ -171,13 +175,28 @@ cmd_bluetooth() (
                 # Blocage rfkill : mémorisé à l'extinction et restauré au démarrage par systemd
                 # (sinon BlueZ rallume le Bluetooth tout seul au démarrage)
                 rfkill block bluetooth 2>/dev/null
+                memoriser off
             else
                 eww update bt_on=true
                 rfkill unblock bluetooth 2>/dev/null
                 busctl --system set-property org.bluez "$a" org.bluez.Adapter1 Powered b true
                 ( bluetoothctl --timeout 20 scan on >/dev/null 2>&1 & )
+                memoriser on
             fi
             rafraichir ;;
+        restaurer)
+            # Au démarrage de Sway : remet le Bluetooth dans l'état choisi la dernière fois
+            # (BlueZ l'allume sinon tout seul au démarrage)
+            [ -r "$MEMOIRE" ] || exit 0
+            for _ in $(seq 15); do a=$(adaptateur); [ -n "$a" ] && break; sleep 1; done
+            [ -n "$a" ] || exit 0
+            if [ "$(cat "$MEMOIRE")" = off ]; then
+                busctl --system set-property org.bluez "$a" org.bluez.Adapter1 Powered b false
+                rfkill block bluetooth 2>/dev/null
+            else
+                rfkill unblock bluetooth 2>/dev/null
+                busctl --system set-property org.bluez "$a" org.bluez.Adapter1 Powered b true
+            fi ;;
         clic)
             mac=$2
             eww update bt_occupe="$mac"

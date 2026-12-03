@@ -305,6 +305,9 @@ exec swayidle -w \
 # PC portable : mode économie d'énergie automatique à 20 % de batterie
 exec ~/.config/sway/outils.sh eco
 
+# Bluetooth : remis dans le dernier état choisi dans le menu (allumé ou coupé)
+exec ~/.config/sway/outils.sh bluetooth restaurer
+
 # ═════════════════════════ Thème ═════════════════════════
 # Curseur (taille 24)
 seat seat0 xcursor_theme Bibata-Modern-Classic 24
