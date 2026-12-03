@@ -20,7 +20,7 @@
 
 * {
     font-family: "Maple Mono NF";
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     min-height: 0;
     border: none;
@@ -109,8 +109,8 @@ window#waybar.empty #window { background: transparent; border-color: transparent
     background-position: center;
     border-radius: 999px;
     border: 2px solid transparent;
-    min-width: 26px;
-    min-height: 26px;
+    min-width: 30px;
+    min-height: 30px;
     padding: 0;
     margin: 2px 0;
 }

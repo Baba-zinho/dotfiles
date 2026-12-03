@@ -22,7 +22,7 @@
 ;; ═════════════ Fenêtre ═════════════
 (defwindow panneau
   :monitor 0
-  :geometry (geometry :x "6px" :y "46px" :width "380px" :anchor "top right")
+  :geometry (geometry :x "6px" :y "52px" :width "380px" :anchor "top right")
   :stacking "overlay"
   :exclusive false
   :focusable false
@@ -134,7 +134,7 @@
 
 (defwindow wifi
   :monitor 0
-  :geometry (geometry :x "6px" :y "46px" :width "340px" :anchor "top right")
+  :geometry (geometry :x "6px" :y "52px" :width "340px" :anchor "top right")
   :stacking "overlay"
   :exclusive false
   :focusable "ondemand"
@@ -183,7 +183,7 @@
 
 (defwindow son
   :monitor 0
-  :geometry (geometry :x "6px" :y "46px" :width "340px" :anchor "top right")
+  :geometry (geometry :x "6px" :y "52px" :width "340px" :anchor "top right")
   :stacking "overlay"
   :exclusive false
   :focusable false
@@ -232,7 +232,7 @@
 
 (defwindow bluetooth
   :monitor 0
-  :geometry (geometry :x "6px" :y "46px" :width "340px" :anchor "top right")
+  :geometry (geometry :x "6px" :y "52px" :width "340px" :anchor "top right")
   :stacking "overlay"
   :exclusive false
   :focusable false
@@ -333,7 +333,7 @@
 
 (defwindow sortie
   :monitor 0
-  :geometry (geometry :x "0px" :y "40px" :width "100%" :height "30px" :anchor "top center")
+  :geometry (geometry :x "0px" :y "46px" :width "100%" :height "30px" :anchor "top center")
   :stacking "overlay"
   :exclusive false
   :focusable false
