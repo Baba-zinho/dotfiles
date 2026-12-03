@@ -33,6 +33,7 @@
 (defwidget panneau []
   (box :class "panneau" :orientation "v" :space-evenly false :spacing 14
     (entete)
+    (box :class "carte calendrier-carte" (calendar :class "calendrier" :show-week-numbers false))
     (jauges)
     (curseurs)
     (musique-carte)

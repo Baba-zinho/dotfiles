@@ -12,7 +12,7 @@
 
     "modules-left":   ["sway/workspaces", "sway/mode", "sway/window"],
     "modules-center": ["cpu", "clock", "memory"],
-    "modules-right":  ["bluetooth", "network", "pulseaudio", "backlight", "battery", "tray"],
+    "modules-right":  ["bluetooth", "network", "pulseaudio", "backlight", "battery", "custom/pepe", "tray"],
 
     // ─── Gauche ───
     "sway/workspaces": {
@@ -29,17 +29,7 @@
         "format": "󰥔  {:%H:%M}",
         "on-click": "~/.config/sway/outils.sh menus ouvrir panneau",
         "locale": "fr_FR.UTF-8",
-        "tooltip-format": "<tt><small>{calendar}</small></tt>",
-        "calendar": {
-            "mode": "month",
-            "weeks-pos": "left",
-            "format": {
-                "months":   "<span color='#e8894f'><b>{}</b></span>",
-                "weekdays": "<span color='#4fa8bd'><b>{}</b></span>",
-                "weeks":    "<span color='#5f7a8c'>S{}</span>",
-                "today":    "<span color='#4cc274'><b><u>{}</u></b></span>"
-            }
-        }
+        "tooltip": false
     },
 
     // ─── Droite ───
@@ -91,6 +81,12 @@
             "plugged":  ["󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
             "full":     ["󰂅"]
         }
+    },
+    // Logo rond (pepe.png, à côté de ce fichier) : ouvre le même panneau que Meta
+    "custom/pepe": {
+        "format": " ",
+        "tooltip": false,
+        "on-click": "~/.config/sway/outils.sh menus ouvrir panneau"
     },
     "tray": { "icon-size": 16, "spacing": 8 }
 }

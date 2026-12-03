@@ -90,7 +90,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/config`, 
 | Meta+B | Nouvelle fenêtre Firefox |
 | (automatique) | Fenêtres inactives translucides et floutées, fenêtre active opaque · kitty, Nemo, pavucontrol, Bluetooth, réseau et swappy : seul le fond est translucide, en permanence |
 | Meta+E | Fichiers (Nemo) |
-| Meta (appuyer puis relâcher seul) | Panneau : heure, jauges, son, luminosité, musique, alimentation |
+| Meta (appuyer puis relâcher seul) | Panneau : heure, calendrier, jauges, son, luminosité, musique, alimentation |
 | Touches son / luminosité | Son par 5 %, luminosité par 10 %, avec une petite bulle (son ≤ 100 %, luminosité ≥ 5 %), même menu ouvert |
 | Meta+V | Presse-papiers (↑↓ choisir · Entrée coller · Suppr effacer · épingler) |
 | Meta+Espace | Changer la disposition du clavier (fr ↔ us) |
@@ -110,7 +110,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/config`, 
 | Meta+N / Meta+Maj+N | Fermer la dernière / toutes les notifications |
 | Meta + clic gauche / droit | Déplacer (aperçu bleu de l'emplacement) / redimensionner à la souris |
 
-**Menus de la barre** : clic sur l'icône Bluetooth, Wi-Fi ou Son, ou sur l'horloge (panneau).
+**Menus de la barre** : clic sur l'icône Bluetooth, Wi-Fi ou Son, ou sur l'horloge ou le logo rond à droite de la batterie (panneau).
 Le Bluetooth reste dans l'état choisi dans son menu (allumé ou coupé), même après un redémarrage.
 Un seul menu à la fois ; Échap ou un clic sur une fenêtre le ferme. Clic droit sur le Wi-Fi :
 réglages réseau complets · clic droit sur le Son : couper le son.

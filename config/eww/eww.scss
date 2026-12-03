@@ -45,6 +45,25 @@ tooltip {
 .date  { font-size: 15px; color: $green; margin-top: -4px; }
 .info  { font-size: 12px; color: $comment; margin-top: 6px; }
 
+// ── Calendrier du mois (sous « allumé depuis ») ──
+.calendrier-carte { padding: 8px 10px; }
+.calendrier {
+  font-size: 12px;
+  color: $fg;
+  padding: 2px;
+}
+.calendrier.header { color: $orange; font-weight: bold; }
+.calendrier.button { color: $fg_dark; }
+.calendrier.button:hover { color: $green; }
+.calendrier.highlight { color: $cyan; font-weight: bold; }
+.calendrier:indeterminate { color: $comment; }
+.calendrier:selected {
+  background-color: $green;
+  color: $bg_dark;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
 // ── Cartes ──
 .carte {
   background-color: rgba($bg_hl, 0.65);

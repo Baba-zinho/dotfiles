@@ -97,3 +97,17 @@ window#waybar.empty #window { background: transparent; border-color: transparent
 @keyframes clignote { to { background: alpha(@red, 0.4); } }
 
 #tray > .needs-attention { background: @orange; }
+
+/* ── Logo rond (ouvre le panneau) : l'image remplit un cercle, contour vert au survol ── */
+#custom-pepe {
+    background-image: url("pepe.png");
+    background-size: cover;
+    background-position: center;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    min-width: 26px;
+    min-height: 26px;
+    padding: 0;
+    margin: 2px 0;
+}
+#custom-pepe:hover { border-color: @green; }
