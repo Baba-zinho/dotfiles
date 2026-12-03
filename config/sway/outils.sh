@@ -21,6 +21,24 @@ MENUS='wifi|son|bluetooth|panneau|presse|confirmer'
 cmd_menus() (
     ouverts=$(eww active-windows 2>/dev/null | cut -d: -f1 | grep -xE "$MENUS" | tr '\n' ' ')
 
+    # Écart entre le bord droit de l'écran et celui du menu (340 px) pour le centrer sous son icône.
+    # Largeurs des modules de droite de Waybar (bordure comprise), de droite à gauche, espacés de 6 px,
+    # après la marge de 10 px : logo 30, batterie 82, luminosité 82, son 82, Wi-Fi 46, Bluetooth 60
+    # (mêmes valeurs que les min-width de waybar/style.css). Batterie et luminosité absentes sur PC fixe.
+    position() {
+        local x=10 m w
+        for m in pepe batterie lumi son wifi bluetooth; do
+            case $m in
+                pepe) w=30 ;;
+                batterie) compgen -G '/sys/class/power_supply/BAT*' >/dev/null || continue; w=82 ;;
+                lumi) compgen -G '/sys/class/backlight/*' >/dev/null || continue; w=82 ;;
+                son) w=82 ;; wifi) w=46 ;; bluetooth) w=60 ;;
+            esac
+            if [ "$m" = "$1" ]; then x=$(( x + w / 2 - 170 )); echo $(( x < 6 ? 6 : x )); return; fi
+            x=$(( x + w + 6 ))
+        done
+    }
+
     fermer_tout() {
         pkill -x wofi
         [ -n "$ouverts" ] && eww close $ouverts >/dev/null 2>&1
@@ -43,7 +61,10 @@ cmd_menus() (
             case " $ouverts " in *" $nom "*) fermer_tout; exit 0 ;; esac
             [ -n "$ouverts" ] && eww close $ouverts >/dev/null 2>&1
             [ "$nom" = presse ] && eww update presse_sel=0 presse_liste="$("$OUTILS" presse liste)"
-            eww open "$nom"
+            case "$nom" in
+                wifi|son|bluetooth) eww open "$nom" --pos "$(position "$nom")x46" ;;
+                *) eww open "$nom" ;;
+            esac
             pkill -x wofi
             if [ "$nom" = presse ]; then swaymsg mode presse >/dev/null &
             else swaymsg mode menu >/dev/null &

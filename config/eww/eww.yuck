@@ -22,7 +22,7 @@
 ;; ═════════════ Fenêtre ═════════════
 (defwindow panneau
   :monitor 0
-  :geometry (geometry :x "0px" :y "46px" :width "380px" :anchor "top center")
+  :geometry (geometry :x "6px" :y "46px" :width "380px" :anchor "top right")
   :stacking "overlay"
   :exclusive false
   :focusable false
@@ -122,6 +122,7 @@
       (button :class "confirmer-oui" :onclick "~/.config/sway/outils.sh confirmer oui &" (label :text "Confirmer")))))
 
 ;; ═════════════ Menu Wi-Fi (façon macOS) ═════════════
+;; Wi-Fi, Son et Bluetooth : « outils.sh menus » les centre sous leur icône (eww open --pos)
 
 (defvar wifi_visible false)
 (defvar wifi_mdp_pour "")
@@ -133,7 +134,7 @@
 
 (defwindow wifi
   :monitor 0
-  :geometry (geometry :x "0px" :y "46px" :width "340px" :anchor "top center")
+  :geometry (geometry :x "6px" :y "46px" :width "340px" :anchor "top right")
   :stacking "overlay"
   :exclusive false
   :focusable "ondemand"
@@ -182,7 +183,7 @@
 
 (defwindow son
   :monitor 0
-  :geometry (geometry :x "0px" :y "46px" :width "340px" :anchor "top center")
+  :geometry (geometry :x "6px" :y "46px" :width "340px" :anchor "top right")
   :stacking "overlay"
   :exclusive false
   :focusable false
@@ -231,7 +232,7 @@
 
 (defwindow bluetooth
   :monitor 0
-  :geometry (geometry :x "0px" :y "46px" :width "340px" :anchor "top center")
+  :geometry (geometry :x "6px" :y "46px" :width "340px" :anchor "top right")
   :stacking "overlay"
   :exclusive false
   :focusable false

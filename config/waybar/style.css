@@ -49,6 +49,12 @@ tooltip label { color: @fg; }
     margin: 2px 0;
 }
 
+/* Largeurs fixes à droite : « outils.sh menus » s'en sert pour centrer chaque menu sous son icône.
+   Si tu les changes, change aussi les largeurs dans outils.sh (fonction position). */
+#pulseaudio, #backlight, #battery { min-width: 56px; }
+#network   { min-width: 20px; }
+#bluetooth { min-width: 34px; }
+
 window#waybar.empty #window { background: transparent; border-color: transparent; }
 
 /* ── Bureaux : des points ; le bureau actif s'étire en pilule (transition 200 ms) ── */

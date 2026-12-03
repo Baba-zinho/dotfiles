@@ -12,7 +12,7 @@
 
     "modules-left":   ["sway/workspaces", "sway/mode", "sway/window"],
     "modules-center": ["clock"],
-    "modules-right":  ["bluetooth", "network", "pulseaudio", "backlight", "battery", "custom/pepe", "tray"],
+    "modules-right":  ["tray", "bluetooth", "network", "pulseaudio", "backlight", "battery", "custom/pepe"],
 
     // ─── Gauche ───
     "sway/workspaces": {
@@ -54,8 +54,10 @@
     "network": {
         "format-wifi": "{icon}",
         "format-icons": ["󰖩"],
-        "format-ethernet": "󰈀 filaire",
-        "format-disconnected": "󰤭 hors ligne",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰤭",
+        "format-disabled": "󰤭",
+        "format-disconnected": "󰤭",
         "tooltip-format": "{ifname} · {ipaddr}\n{essid}",
         "on-click": "~/.config/sway/outils.sh menus ouvrir wifi",
         "on-click-right": "nm-connection-editor"
