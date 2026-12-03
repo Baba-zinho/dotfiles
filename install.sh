@@ -105,7 +105,7 @@ PAQUETS=(
     # Socle absent d'une installation minimale
     pipewire pipewire-pulseaudio wireplumber
     NetworkManager NetworkManager-connection-editor bluez blueman
-    Mesa-dri intel-media-driver
+    Mesa-dri
     # Pour que les applis du commerce fonctionnent : XWayland (Electron, X11), Qt en Wayland,
     # icônes de notification, disques et corbeille dans Nemo,
     # emojis, son ALSA, liens web, Flatpak, zip (SpotX…)
@@ -125,6 +125,36 @@ if ! sudo zypper --non-interactive install "${PAQUETS[@]}"; then
             && echo "  ✔ $p" || jaune "  ⚠ $p introuvable — ignoré"
     done
 fi
+
+# ── 4a. Pilotes graphiques selon la carte détectée (Intel, AMD, NVIDIA) ─
+# Lu dans /sys (identifiant du fabricant de chaque carte) : marche aussi sur les portables hybrides
+etape "Pilotes graphiques"
+GPU=""
+for v in /sys/class/drm/card*/device/vendor; do
+    case "$(cat "$v" 2>/dev/null)" in
+        0x8086) GPU="$GPU intel" ;; 0x1002) GPU="$GPU amd" ;; 0x10de) GPU="$GPU nvidia" ;;
+    esac
+done
+case "$GPU" in *intel*)
+    sudo zypper --non-interactive install intel-media-driver libvdpau_va_gl1 >/dev/null 2>&1 || true
+    vert "✔ Intel : décodage vidéo matériel (intel-media-driver)" ;;
+esac
+case "$GPU" in *amd*)
+    sudo zypper --non-interactive install kernel-firmware-amdgpu Mesa-libva Mesa-vulkan-device-select libvulkan_radeon >/dev/null 2>&1 || true
+    vert "✔ AMD : pilotes Mesa (radeonsi, RADV) et décodage vidéo" ;;
+esac
+case "$GPU" in *nvidia*)
+    # Dépôt NVIDIA officiel d'openSUSE, puis « inr » installe le pilote adapté à la carte
+    sudo zypper --non-interactive install "openSUSE-repos-${DISTRO#openSUSE_}-NVIDIA" >/dev/null 2>&1 \
+        || zypper lr nvidia >/dev/null 2>&1 \
+        || sudo zypper --non-interactive addrepo -f https://download.nvidia.com/opensuse/tumbleweed nvidia
+    sudo zypper --non-interactive --gpg-auto-import-keys refresh >/dev/null 2>&1 || true
+    sudo zypper --non-interactive install-new-recommends \
+        && vert "✔ NVIDIA : pilote propriétaire installé (Sway lancé avec --unsupported-gpu)" \
+        || jaune "⚠ Pilote NVIDIA non installé : lance « sudo zypper inr » à la main"
+    ;;
+esac
+[ -n "$GPU" ] || jaune "⚠ Carte graphique non reconnue : seuls les pilotes Mesa de base sont installés"
 
 # ── 4b. Codecs vidéo (Packman via opi) ─────────────────────────────────
 # Indispensables pour les vidéos H.264 (Instagram, etc.) dans Firefox
@@ -277,6 +307,8 @@ if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
 fi
 EOF
 fi
+# NVIDIA : Sway refuse de démarrer sans cette option
+case "$GPU" in *nvidia*) sed -i 's/^    exec sway$/    exec sway --unsupported-gpu/' "$HOME/.bash_profile" ;; esac
 
 # ── 8. Git : identité pour « dsave » ───────────────────────────────────
 etape "Git"

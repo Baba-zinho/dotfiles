@@ -29,7 +29,7 @@ Les anciens fichiers de config éventuels sont mis de côté dans `~/.config-ava
 - ajoute les dépôts `home:Chlebqowy7` (SwayFX 0.6) et `home:BRavens:Compositors` (SceneFX), puis met tout le système à jour (`zypper dup`) ;
 - installe SwayFX 0.6 (animations), avec un petit paquet vide `json-c-compat` qui corrige les noms de dépendances de ce paquet ;
 - installe XWayland et ce qu'il faut pour que les applis fonctionnent (Qt en Wayland,
-  disques dans Nemo, emojis, Flatpak avec Flathub…), les applis, le son PipeWire, NetworkManager, le Bluetooth, les pilotes Intel, fish, Starship… ;
+  disques dans Nemo, emojis, Flatpak avec Flathub…), les applis, le son PipeWire, NetworkManager, le Bluetooth, les pilotes graphiques (Intel, AMD ou NVIDIA détectés automatiquement), fish, Starship… ;
 - sur un PC portable, installe `power-profiles-daemon` : mode économie d'énergie automatique à 20 % de batterie, mode normal dès que le chargeur est rebranché ;
 - installe opi et les codecs vidéo de Packman (vidéos H.264 dans Firefox, Instagram…) ;
 - télécharge ce qui n'est pas dans les dépôts : police Maple Mono NF, thème adw-gtk3, icônes xsi de Nemo, curseur Bibata, dossiers Papirus verts ;
