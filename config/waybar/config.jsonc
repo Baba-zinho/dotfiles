@@ -27,7 +27,6 @@
     // ─── Centre ───
     "clock": {
         "format": "󰥔  {:%H:%M}",
-        "on-click": "~/.config/sway/outils.sh menus ouvrir panneau",
         "locale": "fr_FR.UTF-8",
         "tooltip": false
     },

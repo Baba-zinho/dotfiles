@@ -110,7 +110,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/config`, 
 | Meta+N / Meta+Maj+N | Fermer la dernière / toutes les notifications |
 | Meta + clic gauche / droit | Déplacer (aperçu bleu de l'emplacement) / redimensionner à la souris |
 
-**Menus de la barre** : clic sur l'icône Bluetooth, Wi-Fi ou Son, ou sur l'horloge ou le logo rond à droite de la batterie (panneau).
+**Menus de la barre** : clic sur l'icône Bluetooth, Wi-Fi ou Son, ou sur le logo rond à droite de la batterie (panneau).
 Le Bluetooth reste dans l'état choisi dans son menu (allumé ou coupé), même après un redémarrage.
 Un seul menu à la fois ; Échap ou un clic sur une fenêtre le ferme. Clic droit sur le Wi-Fi :
 réglages réseau complets · clic droit sur le Son : couper le son.
