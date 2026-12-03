@@ -19,18 +19,18 @@ default-timeout=1500
 format=<b>%s</b>\n%b
 
 # Fond semi-transparent (e0 = 88 %) : SwayFX le floute
-background-color=#121212e0
-text-color=#e6e6e6
-border-color=#ececec
-progress-color=over #242424
+background-color=#0e1726e0
+text-color=#dfe8ee
+border-color=#4cc274
+progress-color=over #1a2f42
 
 [urgency=low]
-border-color=#3a3a3a
-text-color=#b4b4b4
+border-color=#2a4556
+text-color=#a8bcc8
 default-timeout=3000
 
 [urgency=critical]
-border-color=#cfcfcf
+border-color=#e5654a
 default-timeout=5000
 
 
@@ -45,7 +45,7 @@ border-radius=8
 text-alignment=center
 font=Maple Mono NF Italic 11
 format=%s
-border-color=#9a9a9a
+border-color=#7393ea
 
 # Changement de son / luminosité (outils.sh osd) : petite bulle avec barre de progression
 [app-name=osd]
@@ -58,5 +58,5 @@ border-radius=8
 text-alignment=center
 font=Maple Mono NF Italic 11
 format=%s
-border-color=#ececec
-progress-color=over #ececec55
+border-color=#4cc274
+progress-color=over #4cc27455

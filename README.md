@@ -1,8 +1,7 @@
 # dotfiles « Feels »
 
 SwayFX · Waybar · kitty · wofi · Nemo · fish + Starship · mako · eww · fastfetch, sur openSUSE Tumbleweed **Slowroll**.
-Palette **monochrome** (niveaux de gris) : fond `#121212`, texte `#e6e6e6`, accent blanc `#ececec`, gris `#9a9a9a`.
-Seule la grenouille du fond d'écran garde ses couleurs.
+Palette tirée du fond d'écran : bleu nuit `#0e1726`, vert grenouille `#4cc274`, bleu `#7393ea`, orange `#e8894f`.
 
 ## Installer sur un PC neuf
 
@@ -33,7 +32,7 @@ Les anciens fichiers de config éventuels sont mis de côté dans `~/.config-ava
   disques dans Nemo, emojis, Flatpak avec Flathub…), les applis, le son PipeWire, NetworkManager, le Bluetooth, les pilotes graphiques (Intel, AMD ou NVIDIA détectés automatiquement), fish, Starship… ;
 - sur un PC portable, installe `power-profiles-daemon` : mode économie d'énergie automatique à 20 % de batterie, mode normal dès que le chargeur est rebranché ;
 - installe opi et les codecs vidéo de Packman (vidéos H.264 dans Firefox, Instagram…) ;
-- télécharge ce qui n'est pas dans les dépôts : police Maple Mono NF, thème adw-gtk3, icônes xsi de Nemo, curseur Bibata, dossiers Papirus gris ;
+- télécharge ce qui n'est pas dans les dépôts : police Maple Mono NF, thème adw-gtk3, icônes xsi de Nemo, curseur Bibata, dossiers Papirus verts ;
 - met dans Téléchargements deux aide-mémoires PDF : les raccourcis Sway (`Raccourcis-Sway.pdf` du dépôt) et les commandes openSUSE (de linuxsimply.com) ;
 - configure Firefox (`firefox/policies.json`) : Bitwarden et uBlock Origin, restauration des onglets, Startpage, densité compacte, onglets verticaux ;
 - relie chaque élément de `config/` dans `~/.config` (liens symboliques) ;
@@ -109,7 +108,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/config`, 
 | Meta+Maj+S | Capture d'une zone à annoter |
 | Impr | Capture de l'écran |
 | Meta+N / Meta+Maj+N | Fermer la dernière / toutes les notifications |
-| Meta + clic gauche / droit | Déplacer (aperçu de l'emplacement) / redimensionner à la souris |
+| Meta + clic gauche / droit | Déplacer (aperçu bleu de l'emplacement) / redimensionner à la souris |
 
 **Menus de la barre** : clic sur l'icône Bluetooth, Wi-Fi ou Son, ou sur le logo rond à droite de la batterie (panneau).
 Le Bluetooth reste dans l'état choisi dans son menu (allumé ou coupé), même après un redémarrage.

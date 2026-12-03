@@ -3,36 +3,35 @@
 # Pas de commentaire en fin de ligne : Sway ne les accepte pas.
 
 # ═════════════════════════ Variables ═════════════════════════
-# Palette « Feels » monochrome (niveaux de gris) — mêmes hex dans waybar, wofi, kitty, mako, eww, gtk, fish
-# et starship. Les noms ($green, $orange…) sont ceux de l'ancienne palette en couleurs : seul leur rôle compte.
-# Fonds
-set $bg          #121212
-set $bg_dark     #0a0a0a
-set $bg_hl       #242424
-set $border      #3a3a3a
-set $comment     #707070
+# Palette « Feels », tirée du fond d'écran — mêmes hex dans waybar, wofi, kitty, mako et eww
+# Fonds (bleu nuit du coin gauche)
+set $bg          #0e1726
+set $bg_dark     #0b0d1a
+set $bg_hl       #1a2f42
+set $border      #2a4556
+set $comment     #5f7a8c
 
-# Textes
-set $fg          #e6e6e6
-set $fg_dark     #b4b4b4
+# Textes (blanc légèrement bleuté du texte de l'image)
+set $fg          #dfe8ee
+set $fg_dark     #a8bcc8
 
 # Accents
-# accent principal (focus)
-set $green       #ececec
-# accent clair
-set $mint        #c8c8c8
-# gris moyen (indicateur de placement)
-set $blue        #9a9a9a
-# gris
-set $cyan        #8a8a8a
-# gris clair (urgent, horloge)
-set $orange      #d4d4d4
-# alertes
-set $red         #cfcfcf
-# gris clair
-set $yellow      #dedede
-# gris clair
-set $pink        #c4c4c4
+# grenouille — accent principal (focus)
+set $green       #4cc274
+# reflets clairs de la grenouille
+set $mint        #9bc8ab
+# t-shirt
+set $blue        #7393ea
+# éclats bleu-pétrole du fond
+set $cyan        #4fa8bd
+# éclats orange à droite
+set $orange      #e8894f
+# rouille / alertes
+set $red         #e5654a
+# point le plus chaud de l'orange
+set $yellow      #f2c46b
+# lèvres
+set $pink        #e39a8a
 
 # Meta (touche Windows)
 set $mod   Mod4
@@ -103,7 +102,7 @@ blur_radius 4
 
 default_dim_inactive 0.08
 dim_inactive_colors.unfocused #000000FF
-dim_inactive_colors.urgent    #d4d4d4FF
+dim_inactive_colors.urgent    #e8894fFF
 
 layer_effects "waybar" blur enable; blur_ignore_transparent enable
 layer_effects "wofi"   blur enable; shadows enable; corner_radius 12

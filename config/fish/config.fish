@@ -16,9 +16,9 @@ if status is-interactive
         fzf --fish | source
         set -gx FZF_DEFAULT_OPTS "\
 --height=40% --layout=reverse --border=rounded --info=inline \
---color=bg+:#242424,bg:-1,fg:#b4b4b4,fg+:#e6e6e6,hl:#ececec,hl+:#ececec \
---color=border:#3a3a3a,prompt:#ececec,pointer:#d4d4d4,marker:#c4c4c4 \
---color=info:#707070,spinner:#8a8a8a,header:#9a9a9a"
+--color=bg+:#1a2f42,bg:-1,fg:#a8bcc8,fg+:#dfe8ee,hl:#4cc274,hl+:#4cc274 \
+--color=border:#2a4556,prompt:#4cc274,pointer:#e8894f,marker:#e39a8a \
+--color=info:#5f7a8c,spinner:#4fa8bd,header:#7393ea"
     end
 
     # eza : ls moderne avec icônes (utilise les couleurs du terminal → palette Feels)
@@ -70,34 +70,34 @@ set -e SSH_ASKPASS
 # Coloration syntaxique de fish — palette « Feels » (mêmes hex que sway/config)
 # En "set -g" (et non -U) : tout vit dans ce fichier, donc versionnable avec tes dotfiles.
 
-set -g fish_color_normal          e6e6e6
-set -g fish_color_command         ececec            # commande valide → accent
-set -g fish_color_error           cfcfcf            # commande inconnue
-set -g fish_color_keyword         c4c4c4            # if, for, function…
-set -g fish_color_param           b4b4b4
-set -g fish_color_option          c8c8c8            # --options
-set -g fish_color_quote           dedede            # "chaînes"
-set -g fish_color_redirection     8a8a8a            # > | <
-set -g fish_color_operator        8a8a8a            # * ~ $
-set -g fish_color_end             d4d4d4            # ; && ||
-set -g fish_color_escape          c4c4c4            # \n \t
-set -g fish_color_comment         707070 --italics
-set -g fish_color_autosuggestion  707070            # suggestion grisée
+set -g fish_color_normal          dfe8ee
+set -g fish_color_command         4cc274            # commande valide → vert grenouille
+set -g fish_color_error           e5654a            # commande inconnue → rouille
+set -g fish_color_keyword         e39a8a            # if, for, function…
+set -g fish_color_param           a8bcc8
+set -g fish_color_option          9bc8ab            # --options
+set -g fish_color_quote           f2c46b            # "chaînes"
+set -g fish_color_redirection     4fa8bd            # > | <
+set -g fish_color_operator        4fa8bd            # * ~ $
+set -g fish_color_end             e8894f            # ; && ||
+set -g fish_color_escape          e39a8a            # \n \t
+set -g fish_color_comment         5f7a8c --italics
+set -g fish_color_autosuggestion  5f7a8c            # suggestion grisée
 set -g fish_color_valid_path      --underline
-set -g fish_color_cancel          cfcfcf
-set -g fish_color_cwd             9a9a9a
-set -g fish_color_user            ececec
-set -g fish_color_host            9a9a9a
-set -g fish_color_selection       --background=333333
-set -g fish_color_search_match    --background=242424
+set -g fish_color_cancel          e5654a
+set -g fish_color_cwd             7393ea
+set -g fish_color_user            4cc274
+set -g fish_color_host            7393ea
+set -g fish_color_selection       --background=1f4a5c
+set -g fish_color_search_match    --background=1a2f42
 set -g fish_color_history_current --bold
 
 # Menu de complétion (Tab)
-set -g fish_pager_color_prefix              ececec --bold --underline
-set -g fish_pager_color_completion          e6e6e6
-set -g fish_pager_color_description         707070 --italics
-set -g fish_pager_color_progress            0a0a0a --background=ececec
-set -g fish_pager_color_selected_background --background=242424
+set -g fish_pager_color_prefix              4cc274 --bold --underline
+set -g fish_pager_color_completion          dfe8ee
+set -g fish_pager_color_description         5f7a8c --italics
+set -g fish_pager_color_progress            0b0d1a --background=4cc274
+set -g fish_pager_color_selected_background --background=1a2f42
 
 # ── fastfetch ──
 # Choisit la disposition selon la taille du terminal :

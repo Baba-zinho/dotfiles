@@ -2,21 +2,21 @@
    Barre transparente, pilules semi-opaques floutées par SwayFX. */
 
 /* ── Palette (identique à sway/config) ── */
-@define-color bg       #121212;
-@define-color bg_dark  #0a0a0a;
-@define-color bg_hl    #242424;
-@define-color border   #3a3a3a;
-@define-color comment  #707070;
-@define-color fg       #e6e6e6;
-@define-color fg_dark  #b4b4b4;
-@define-color green    #ececec;
-@define-color mint     #c8c8c8;
-@define-color blue     #9a9a9a;
-@define-color cyan     #8a8a8a;
-@define-color orange   #d4d4d4;
-@define-color red      #cfcfcf;
-@define-color yellow   #dedede;
-@define-color pink     #c4c4c4;
+@define-color bg       #0e1726;
+@define-color bg_dark  #0b0d1a;
+@define-color bg_hl    #1a2f42;
+@define-color border   #2a4556;
+@define-color comment  #5f7a8c;
+@define-color fg       #dfe8ee;
+@define-color fg_dark  #a8bcc8;
+@define-color green    #4cc274;
+@define-color mint     #9bc8ab;
+@define-color blue     #7393ea;
+@define-color cyan     #4fa8bd;
+@define-color orange   #e8894f;
+@define-color red      #e5654a;
+@define-color yellow   #f2c46b;
+@define-color pink     #e39a8a;
 
 * {
     font-family: "Maple Mono NF";
@@ -102,7 +102,7 @@ window#waybar.empty #window { background: transparent; border-color: transparent
 
 #tray > .needs-attention { background: @orange; }
 
-/* ── Logo rond (ouvre le panneau) : l'image remplit un cercle, contour clair au survol ── */
+/* ── Logo rond (ouvre le panneau) : l'image remplit un cercle, contour vert au survol ── */
 #custom-pepe {
     background-image: url("pepe.png");
     background-size: cover;
