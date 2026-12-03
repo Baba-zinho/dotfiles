@@ -17,7 +17,7 @@ OUTILS=~/.config/sway/outils.sh
 
 # ════════ menus — gestion des menus eww et du lanceur wofi (un seul ouvert à la fois) ════════
 cmd_menus() (
-    MENUS=" wifi son bluetooth panneau presse "
+    MENUS=" wifi son bluetooth panneau presse confirmer "
 
     ouverts=""
     for w in $(eww active-windows 2>/dev/null | cut -d: -f1); do
@@ -40,7 +40,7 @@ cmd_menus() (
                 eww close $ouverts >/dev/null 2>&1
                 swaymsg mode menu >/dev/null
                 wofi --show drun
-                eww active-windows 2>/dev/null | grep -qE "^(wifi|son|bluetooth|panneau|presse):" || swaymsg mode default >/dev/null
+                eww active-windows 2>/dev/null | grep -qE "^(wifi|son|bluetooth|panneau|presse|confirmer):" || swaymsg mode default >/dev/null
                 exit 0
             fi
             case " $ouverts " in *" $nom "*) fermer_tout; exit 0 ;; esac
@@ -416,7 +416,7 @@ cmd_barre() (
     }
 
     menu_ouvert() {
-        eww active-windows 2>/dev/null | grep -qE '^(wifi|son|bluetooth|panneau|presse):' \
+        eww active-windows 2>/dev/null | grep -qE '^(wifi|son|bluetooth|panneau|presse|confirmer):' \
             || pgrep -x wofi >/dev/null
     }
 
@@ -456,6 +456,7 @@ cmd_osd() (
         muet)  wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle ;;
         lumi+|lumi-)
                for dev in /sys/class/backlight/*; do break; done
+               [ -r "$dev/max_brightness" ] || exit 0   # pas d'écran réglable (PC fixe)
                read -r max < "$dev/max_brightness"; read -r cur < "$dev/brightness"
                v=$(( (cur * 100 + max / 2) / max ))
                if [ "$1" = lumi+ ]; then v=$(( (v + 10) / 10 * 10 )); (( v > 100 )) && v=100

@@ -110,6 +110,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/config`, 
 | Meta + clic gauche / droit | Déplacer (aperçu bleu de l'emplacement) / redimensionner à la souris |
 
 **Menus de la barre** : clic sur l'icône Bluetooth, Wi-Fi ou Son, ou sur l'horloge (panneau).
+Le Bluetooth reste dans l'état choisi dans son menu (allumé ou coupé), même après un redémarrage.
 Un seul menu à la fois ; Échap ou un clic sur une fenêtre le ferme. Clic droit sur le Wi-Fi :
 réglages réseau complets · clic droit sur le Son : couper le son.
 
@@ -120,7 +121,10 @@ réglages réseau complets · clic droit sur le Son : couper le son.
   les applis GTK), économie d'énergie à 20 % sur portable, Meta+R qui mémorise la largeur, aide-mémoire PDF des
   raccourcis, et le moins de fichiers possible (une config Sway, un script `outils.sh`, un eww, un fish).
 
-Revenir à une version sur ce PC : `git -C ~/dotfiles checkout v1 -- .` (ou `v2`) puis `dsave`.
+- **v3** : fenêtre de confirmation au centre de l'écran (déconnexion, redémarrage, extinction), Bluetooth qui garde
+  son état au redémarrage, petites corrections.
+
+Revenir à une version sur ce PC : `git -C ~/dotfiles checkout v2 -- .` (ou `v1`, `v3`) puis `dsave`.
 
 ## Mettre à jour le système
 
