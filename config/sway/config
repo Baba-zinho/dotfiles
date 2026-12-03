@@ -288,6 +288,9 @@ bar {
 
 # ═════════════════════════ Démarrage ═════════════════════════
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway SWAYSOCK
+# Signale à systemd que la session graphique est ouverte : sans ça, le portail (xdg-desktop-portal)
+# refuse de démarrer et les applis Flatpak ne peuvent ni ouvrir le navigateur ni des fichiers
+exec systemctl --user start sway-session.target
 exec /usr/libexec/polkit-gnome-authentication-agent-1
 exec mako
 # eww : menus et panneau, puis la bande invisible en haut de l'écran qui fait apparaître la barre

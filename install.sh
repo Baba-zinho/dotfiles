@@ -245,6 +245,15 @@ else
     vert "✔ PC fixe : pas d'économie d'énergie automatique"
 fi
 systemctl --user enable pipewire pipewire-pulse wireplumber >/dev/null 2>&1 || true
+
+# Session Sway pour systemd : démarre graphical-session.target, dont dépend le portail
+# xdg-desktop-portal (ouverture du navigateur et des fichiers depuis les applis Flatpak).
+# Fichier créé ici plutôt que lié depuis le dépôt : ~/.config/systemd contient déjà d'autres réglages.
+mkdir -p "$HOME/.config/systemd/user"
+printf '%s\n' '[Unit]' 'Description=Session Sway (active graphical-session.target pour les portails)' \
+    'BindsTo=graphical-session.target' 'Wants=graphical-session-pre.target' 'After=graphical-session-pre.target' \
+    > "$HOME/.config/systemd/user/sway-session.target"
+systemctl --user daemon-reload >/dev/null 2>&1 || true
 mkdir -p "$HOME/Images/Captures"
 
 # Sway démarre tout seul après connexion sur le TTY1 (bash reste le shell de connexion)
