@@ -11,7 +11,7 @@
     "spacing": 6,
 
     "modules-left":   ["sway/workspaces", "sway/mode", "sway/window"],
-    "modules-center": ["cpu", "clock", "memory"],
+    "modules-center": ["clock"],
     "modules-right":  ["bluetooth", "network", "pulseaudio", "backlight", "battery", "custom/pepe", "tray"],
 
     // ─── Gauche ───
@@ -60,8 +60,6 @@
         "on-click": "~/.config/sway/outils.sh menus ouvrir wifi",
         "on-click-right": "nm-connection-editor"
     },
-    "cpu":    { "format": "󰻠 {usage}%", "interval": 5 },
-    "memory": { "format": "󰍛 {percentage}%", "interval": 10, "tooltip-format": "{used:0.1f} / {total:0.1f} Gio" },
     "backlight": {
         "on-scroll-up": "~/.config/sway/outils.sh osd lumi+",
         "on-scroll-down": "~/.config/sway/outils.sh osd lumi-",

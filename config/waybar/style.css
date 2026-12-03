@@ -41,7 +41,7 @@ tooltip label { color: @fg; }
 
 /* ── Pilules ── */
 #workspaces, #mode, #window, #clock, #pulseaudio, #network, #bluetooth,
-#cpu, #memory, #backlight, #battery, #tray {
+#backlight, #battery, #tray {
     background: alpha(@bg, 0.72);
     border: 1px solid alpha(@border, 0.6);
     border-radius: 10px;
@@ -83,8 +83,6 @@ window#waybar.empty #window { background: transparent; border-color: transparent
 #bluetooth { color: @blue; }
 #bluetooth.disabled, #bluetooth.off { color: @comment; }
 #bluetooth.connected { color: @cyan; }
-#cpu        { color: @green; }
-#memory     { color: @mint; }
 #backlight  { color: @yellow; }
 #battery    { color: @green; }
 #battery.charging, #battery.plugged, #battery.full { color: @mint; }
