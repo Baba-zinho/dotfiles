@@ -200,11 +200,11 @@ if ! compgen -G '/usr/share/icons/hicolor/scalable/actions/xsi-*' >/dev/null; th
 fi
 vert "✔ icônes xsi"
 
-etape "Dossiers Papirus en vert"
+etape "Dossiers Papirus en gris"
 curl -fsSL -o "$TMP/papirus-folders" \
     https://raw.githubusercontent.com/PapirusDevelopmentTeam/papirus-folders/master/papirus-folders
 chmod +x "$TMP/papirus-folders"
-sudo "$TMP/papirus-folders" -C green --theme Papirus-Dark || jaune "⚠ recoloration ignorée"
+sudo "$TMP/papirus-folders" -C grey --theme Papirus-Dark || jaune "⚠ recoloration ignorée"
 
 etape "Curseur Bibata"
 if [ ! -d "$HOME/.local/share/icons/Bibata-Modern-Classic" ]; then

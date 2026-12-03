@@ -1,14 +1,14 @@
 /* ~/.config/wofi/style.css  —  palette « Feels » (mêmes hex que sway/config) */
 
-@define-color bg       #0e1726;
-@define-color bg_dark  #0b0d1a;
-@define-color bg_hl    #1a2f42;
-@define-color border   #2a4556;
-@define-color comment  #5f7a8c;
-@define-color fg       #dfe8ee;
-@define-color fg_dark  #a8bcc8;
-@define-color green    #4cc274;
-@define-color orange   #e8894f;
+@define-color bg       #121212;
+@define-color bg_dark  #0a0a0a;
+@define-color bg_hl    #242424;
+@define-color border   #3a3a3a;
+@define-color comment  #707070;
+@define-color fg       #e6e6e6;
+@define-color fg_dark  #b4b4b4;
+@define-color green    #ececec;
+@define-color orange   #d4d4d4;
 
 * {
     font-family: "Maple Mono NF";

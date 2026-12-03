@@ -507,7 +507,7 @@ cmd_capture() (
             mkdir -p ~/Images/Captures
             grim - | tee ~/Images/Captures/ecran_"$(date +%Y-%m-%d_%H-%M-%S)".png | wl-copy ;;
         zone)
-            zone=$(slurp -b 0e172699 -c 4cc274ff -w 2) || exit 0
+            zone=$(slurp -b 12121299 -c ecececff -w 2) || exit 0
             grim -g "$zone" - | swappy -f - ;;
     esac
 )
