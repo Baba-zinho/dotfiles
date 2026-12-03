@@ -87,9 +87,9 @@ window#waybar.empty #window { background: transparent; border-color: transparent
 #memory     { color: @mint; }
 #backlight  { color: @yellow; }
 #battery    { color: @green; }
-#battery.charging, #battery.plugged { color: @mint; }
-#battery.warning:not(.charging)  { color: @orange; }
-#battery.critical:not(.charging) {
+#battery.charging, #battery.plugged, #battery.full { color: @mint; }
+#battery.warning:not(.charging):not(.plugged)  { color: @orange; }
+#battery.critical:not(.charging):not(.plugged) {
     color: @bg_dark;
     background: @red;
     animation: clignote 1s steps(12) infinite alternate;
