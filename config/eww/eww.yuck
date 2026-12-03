@@ -1,5 +1,5 @@
 ;; ~/.config/eww/eww.yuck — Panneau « Feels »
-;; Ouvrir / fermer : Meta+P, ou clic sur l'horloge de Waybar
+;; Ouvrir / fermer : Meta seul (appuyé puis relâché), ou clic sur l'horloge de Waybar
 ;; Déboguer : eww logs   ·   Recharger : eww reload
 
 ;; ═════════════ Données ═════════════

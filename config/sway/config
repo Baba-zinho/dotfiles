@@ -126,7 +126,9 @@ bindsym $mod+Return       exec $term
 bindsym $mod+d            exec $menu
 bindsym $mod+e            exec $files
 bindsym $mod+b            exec firefox --new-window
-bindsym $mod+p            exec ~/.config/sway/outils.sh menus ouvrir panneau
+# Meta appuyé puis relâché seul (sans autre touche entre les deux) : panneau
+bindsym --release Super_L exec ~/.config/sway/outils.sh menus ouvrir panneau
+bindsym --release Super_R exec ~/.config/sway/outils.sh menus ouvrir panneau
 bindsym $mod+v            exec ~/.config/sway/outils.sh menus ouvrir presse
 bindsym $mod+n            exec makoctl dismiss
 bindsym $mod+Shift+n      exec makoctl dismiss --all
@@ -231,10 +233,11 @@ mode "echange" {
     bindsym l     focus right
 }
 
-# ── Un menu eww est ouvert : Échap, Meta+P ou un clic sur une fenêtre le ferme ──
+# ── Un menu eww est ouvert : Échap, Meta seul ou un clic sur une fenêtre le ferme ──
 mode "menu" {
     bindsym Escape exec ~/.config/sway/outils.sh menus fermer
-    bindsym $mod+p exec ~/.config/sway/outils.sh menus fermer
+    bindsym --release Super_L exec ~/.config/sway/outils.sh menus fermer
+    bindsym --release Super_R exec ~/.config/sway/outils.sh menus fermer
     bindsym $mod+d exec ~/.config/sway/outils.sh menus ouvrir lanceur
     bindsym --whole-window button1 exec ~/.config/sway/outils.sh menus fermer
     bindsym --whole-window button3 exec ~/.config/sway/outils.sh menus fermer

@@ -90,7 +90,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/config`, 
 | Meta+B | Nouvelle fenêtre Firefox |
 | (automatique) | Fenêtres inactives translucides et floutées, fenêtre active opaque · kitty, Nemo, pavucontrol, Bluetooth, réseau et swappy : seul le fond est translucide, en permanence |
 | Meta+E | Fichiers (Nemo) |
-| Meta+P | Panneau : heure, jauges, son, luminosité, musique, alimentation |
+| Meta (appuyer puis relâcher seul) | Panneau : heure, jauges, son, luminosité, musique, alimentation |
 | Touches son / luminosité | Son par 5 %, luminosité par 10 %, avec une petite bulle (son ≤ 100 %, luminosité ≥ 5 %), même menu ouvert |
 | Meta+V | Presse-papiers (↑↓ choisir · Entrée coller · Suppr effacer · épingler) |
 | Meta+Espace | Changer la disposition du clavier (fr ↔ us) |
