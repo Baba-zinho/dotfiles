@@ -293,6 +293,7 @@ exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DE
 exec systemctl --user start sway-session.target
 exec /usr/libexec/polkit-gnome-authentication-agent-1
 exec mako
+# Trousseau de mots de passe (VS Code, Spotify, applis Electron…)
 # eww : menus et panneau, puis la bande invisible en haut de l'écran qui fait apparaître la barre
 exec eww daemon
 exec sh -c "sleep 1; eww open declencheur"

@@ -106,6 +106,11 @@ PAQUETS=(
     pipewire pipewire-pulseaudio wireplumber
     NetworkManager NetworkManager-connection-editor bluez blueman
     Mesa-dri intel-media-driver
+    # Pour que les applis du commerce fonctionnent : XWayland (Electron, X11), Qt en Wayland,
+    # icônes de notification, disques et corbeille dans Nemo,
+    # emojis, son ALSA, liens web, Flatpak, zip (SpotX…)
+    xdg-utils qt6-wayland libqt5-qtwayland libayatana-appindicator3-1
+    udisks2 gvfs gvfs-backends pipewire-alsa noto-coloremoji-fonts zip flatpak
     # Thème
     papirus-icon-theme adwaita-icon-theme
     # Shell
@@ -246,6 +251,10 @@ else
 fi
 systemctl --user enable pipewire pipewire-pulse wireplumber >/dev/null 2>&1 || true
 
+# Flatpak : dépôt Flathub, et applis Electron en Wayland natif (sans XWayland, texte plus net)
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo >/dev/null 2>&1 || true
+flatpak override --user --socket=wayland --env=ELECTRON_OZONE_PLATFORM_HINT=auto >/dev/null 2>&1 || true
+
 # Session Sway pour systemd : démarre graphical-session.target, dont dépend le portail
 # xdg-desktop-portal (ouverture du navigateur et des fichiers depuis les applis Flatpak).
 # Fichier créé ici plutôt que lié depuis le dépôt : ~/.config/systemd contient déjà d'autres réglages.
@@ -262,6 +271,8 @@ if ! grep -q "exec sway" "$HOME/.bash_profile" 2>/dev/null; then
 
 # Lance Sway automatiquement en se connectant sur tty1
 if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+    # Applis Electron (VS Code, FreeTube…) en Wayland natif quand elles le gèrent
+    export ELECTRON_OZONE_PLATFORM_HINT=auto
     exec sway
 fi
 EOF
