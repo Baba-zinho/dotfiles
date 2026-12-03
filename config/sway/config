@@ -293,7 +293,6 @@ exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DE
 exec systemctl --user start sway-session.target
 exec /usr/libexec/polkit-gnome-authentication-agent-1
 exec mako
-# Trousseau de mots de passe (VS Code, Spotify, applis Electron…)
 # eww : menus et panneau, puis la bande invisible en haut de l'écran qui fait apparaître la barre
 exec eww daemon
 exec sh -c "sleep 1; eww open declencheur"
@@ -316,7 +315,8 @@ exec ~/.config/sway/outils.sh bluetooth restaurer
 # Curseur (taille 24)
 seat seat0 xcursor_theme Bibata-Modern-Classic 24
 
-# ── Thème GTK sous Wayland : passe par gsettings (lu par Nemo & co) ──
+# ── Thème GTK sous Wayland : passe par gsettings ──
+# org.gnome… pour les applis GTK, org.cinnamon… et org.nemo… pour Nemo (qui vient de Cinnamon)
 exec_always {
     gsettings set org.gnome.desktop.interface gtk-theme    'adw-gtk3-dark'
     gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
@@ -324,10 +324,6 @@ exec_always {
     gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Classic'
     gsettings set org.gnome.desktop.interface cursor-size  24
     gsettings set org.gnome.desktop.interface font-name    'Maple Mono NF 10'
-}
-
-# Nemo vient de Cinnamon et lit ses propres réglages (org.cinnamon…)
-exec_always {
     gsettings set org.cinnamon.desktop.interface gtk-theme    'adw-gtk3-dark'
     gsettings set org.cinnamon.desktop.interface icon-theme   'Papirus-Dark'
     gsettings set org.cinnamon.desktop.interface cursor-theme 'Bibata-Modern-Classic'

@@ -6,7 +6,7 @@
 #   barre   montrer|cacher   barre masquée     menus     ouvrir <nom>|fermer  (un menu à la fois)
 #   osd     son+|son-|muet|lumi+|lumi-         wifi      liste|etat|basculer|connecter…
 #   capture ecran|zone                         bluetooth liste|etat|basculer|clic <mac>|restaurer
-#   gauche  fenêtre de gauche 65 % / 50 %      son       ecouter sorties|entrees · sortie|entree <nom>
+#   gauche  gauche à 65 % / largeur d'avant    son       ecouter sorties|entrees · sortie|entree <nom>
 #   eco     économie d'énergie à 20 %          presse    presse-papiers (coller, épingler…)
 #   flou    fenêtres inactives translucides    volume · lumi · musique : données en direct du panneau
 #   clavier bulle au changement fr/us
@@ -14,15 +14,12 @@
 #
 # Chaque commande tourne dans son propre sous-shell : ses variables et fonctions restent locales.
 OUTILS=~/.config/sway/outils.sh
+# Fenêtres eww qui comptent comme des menus (un seul ouvert à la fois)
+MENUS='wifi|son|bluetooth|panneau|presse|confirmer'
 
 # ════════ menus — gestion des menus eww et du lanceur wofi (un seul ouvert à la fois) ════════
 cmd_menus() (
-    MENUS=" wifi son bluetooth panneau presse confirmer "
-
-    ouverts=""
-    for w in $(eww active-windows 2>/dev/null | cut -d: -f1); do
-        case "$MENUS" in *" $w "*) ouverts="$ouverts $w" ;; esac
-    done
+    ouverts=$(eww active-windows 2>/dev/null | cut -d: -f1 | grep -xE "$MENUS" | tr '\n' ' ')
 
     fermer_tout() {
         pkill -x wofi
@@ -40,7 +37,7 @@ cmd_menus() (
                 eww close $ouverts >/dev/null 2>&1
                 swaymsg mode menu >/dev/null
                 wofi --show drun
-                eww active-windows 2>/dev/null | grep -qE "^(wifi|son|bluetooth|panneau|presse|confirmer):" || swaymsg mode default >/dev/null
+                eww active-windows 2>/dev/null | grep -qE "^($MENUS):" || swaymsg mode default >/dev/null
                 exit 0
             fi
             case " $ouverts " in *" $nom "*) fermer_tout; exit 0 ;; esac
@@ -172,7 +169,7 @@ cmd_bluetooth() (
             if [ "$(etat)" = true ]; then
                 eww update bt_on=false
                 busctl --system set-property org.bluez "$a" org.bluez.Adapter1 Powered b false
-                # Blocage rfkill : mémorisé à l'extinction et restauré au démarrage par systemd
+                # Blocage rfkill + choix mémorisé : remis par « restaurer » à l'ouverture de session
                 # (sinon BlueZ rallume le Bluetooth tout seul au démarrage)
                 rfkill block bluetooth 2>/dev/null
                 memoriser off
@@ -352,7 +349,7 @@ cmd_presse() (
     esac
 )
 
-# ════════ volume — volume ════════
+# ════════ volume — niveau du son, pour le panneau eww ════════
 cmd_volume() (
     # Envoie {"niveau":42,"muet":false} à chaque changement de son (instantané, sans sondage)
     emit() {
@@ -364,7 +361,7 @@ cmd_volume() (
     LC_ALL=C pactl subscribe | grep --line-buffered -E "'change' on (sink|server)" | while read -r _; do emit; done
 )
 
-# ════════ lumi — lumi ════════
+# ════════ lumi — luminosité, pour le panneau eww ════════
 cmd_lumi() (
     # Envoie le pourcentage de luminosité dès qu'il change.
     # Tout en commandes internes de bash (aucun programme lancé) : relevé toutes les 0,05 s sans coût.
@@ -381,7 +378,7 @@ cmd_lumi() (
     done
 )
 
-# ════════ musique — musique ════════
+# ════════ musique — lecteur en cours, pour le panneau eww ════════
 cmd_musique() (
     # Suit le lecteur en cours (playerctl) et sort une ligne JSON à chaque changement :
     #   {"statut":"Playing","artiste":"…","titre":"…"}
@@ -416,7 +413,7 @@ cmd_barre() (
     }
 
     menu_ouvert() {
-        eww active-windows 2>/dev/null | grep -qE '^(wifi|son|bluetooth|panneau|presse|confirmer):' \
+        eww active-windows 2>/dev/null | grep -qE "^($MENUS):" \
             || pgrep -x wofi >/dev/null
     }
 
@@ -441,7 +438,7 @@ cmd_barre() (
 
 # ════════ osd — touches son / luminosité + petite notification avec le pourcentage ════════
 cmd_osd() (
-    # osd.sh son+ | son- | muet | lumi+ | lumi-
+    # osd son+ | son- | muet | lumi+ | lumi-
     # Son : pas de 5 %, plafonné à 100 % · Luminosité : pas de 10 %, jamais sous 5 % (à 0 l'écran s'éteint)
     # La luminosité est lue directement dans /sys (aucun programme en plus) pour suivre une touche maintenue
     ID="/tmp/osd-id-$USER"
@@ -482,8 +479,8 @@ cmd_osd() (
 
 # ════════ capture — captures d'écran (dossier ~/Images/Captures) ════════
 cmd_capture() (
-    # capture.sh ecran : tout l'écran → fichier + presse-papiers
-    # capture.sh zone  : sélection d'une zone → ouverte dans swappy pour annoter (Échap = annuler)
+    # capture ecran : tout l'écran → fichier + presse-papiers
+    # capture zone  : sélection d'une zone → ouverte dans swappy pour annoter (Échap = annuler)
     case "$1" in
         ecran)
             mkdir -p ~/Images/Captures
@@ -494,7 +491,7 @@ cmd_capture() (
     esac
 )
 
-# ════════ gauche — gauche ════════
+# ════════ gauche — Meta+R : fenêtre de gauche à 65 % ════════
 cmd_gauche() (
     # Meta+R : la fenêtre de gauche passe à 65 % de la largeur ;
     # rappuyer la remet exactement à la largeur qu'elle avait avant (mémorisée dans /tmp).
@@ -540,9 +537,9 @@ cmd_eco() (
     done
 )
 
-# ════════ flou — fenêtres inactives translucides (flou SwayFX derrière), ════════
+# ════════ flou — fenêtres inactives translucides (flou SwayFX derrière) ════════
 cmd_flou() (
-    # fenêtre active opaque. Recalculé à chaque changement de fenêtre active.
+    # Fenêtre active opaque. Recalculé à chaque changement de fenêtre active.
     # Exceptions : applis dont seul le fond est translucide (kitty, et les applis GTK via gtk-3.0/gtk.css)
     OPACITE=0.88
     EXCEPTIONS='^(kitty|nemo|org.pulseaudio.pavucontrol|pavucontrol|blueman-manager|nm-connection-editor|swappy)$'
@@ -563,7 +560,7 @@ cmd_flou() (
         | while read -r _; do appliquer; done
 )
 
-# ════════ clavier — clavier ════════
+# ════════ clavier — bulle au changement de disposition ════════
 cmd_clavier() (
     # Affiche une petite notification à chaque changement de disposition du clavier.
     icone=$(printf '\xf3\xb0\x8c\x8c')

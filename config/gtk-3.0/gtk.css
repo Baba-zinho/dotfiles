@@ -1,4 +1,5 @@
-/* ~/.config/gtk-3.0/gtk.css — recoloration du thème adw-gtk3-dark en palette « Feels »
+/* ~/.config/gtk-3.0/gtk.css — recoloration du thème adw-gtk3-dark en palette « Feels » (GTK3 et GTK4 :
+   config/gtk-4.0 est un lien vers ce dossier, une seule source pour les deux)
    adw-gtk3 lit ces couleurs nommées : on les surcharge, le reste du thème suit.
    S'applique à Nemo, pavucontrol, swappy et toutes les applis GTK3.
    Fonds à 90 % d'opacité, comme kitty : seul le fond est translucide (flou SwayFX derrière),

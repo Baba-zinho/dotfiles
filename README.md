@@ -53,7 +53,7 @@ Tout est dans **`config/`**, rangé exactement comme `~/.config` :
 dotfiles/
 ├── install.sh      installe tout (une commande)
 ├── config/         sway  waybar  kitty  wofi  swappy  mako  eww  fish
-│                   fastfetch  gtk-3.0  gtk-4.0  starship.toml
+│                   fastfetch  gtk-3.0  gtk-4.0  xdg-desktop-portal  starship.toml
 ├── firefox/        policies.json (préférences et extensions de Firefox)
 ├── wallpapers/     feels.png
 └── Raccourcis-Sway.pdf   aide-mémoire des raccourcis (copié dans Téléchargements)
@@ -78,7 +78,7 @@ Les fichiers de `~/.config` **sont** ceux du dépôt (liens) : modifie-les norma
 - `fastfetch` : infos système avec le logo Pepe (s'adapte à la taille du terminal).
 
 Pour changer une couleur partout, modifie le même code hex dans `sway/config`, `waybar/style.css`,
-`wofi/style.css`, `kitty.conf`, `mako/config`, `gtk-3.0/gtk.css`, `eww.scss`, `feels-colors.fish` et `starship.toml`.
+`wofi/style.css`, `kitty.conf`, `mako/config`, `gtk-3.0/gtk.css`, `eww.scss`, `fish/config.fish` et `starship.toml`.
 
 ## Raccourcis
 
@@ -121,7 +121,6 @@ réglages réseau complets · clic droit sur le Son : couper le son.
 - **v2** : SwayFX 0.6 avec animations, bureaux en points, fenêtres inactives translucides (fond seul pour kitty et
   les applis GTK), économie d'énergie à 20 % sur portable, Meta+R qui mémorise la largeur, aide-mémoire PDF des
   raccourcis, et le moins de fichiers possible (une config Sway, un script `outils.sh`, un eww, un fish).
-
 - **v3** : fenêtre de confirmation au centre de l'écran (déconnexion, redémarrage, extinction), Bluetooth qui garde
   son état au redémarrage, petites corrections.
 
