@@ -88,7 +88,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/config`, 
 | Meta+D | Lanceur (Échap, clic ailleurs ou Meta+D pour fermer) |
 | Haut de l'écran (souris) | Afficher la barre (elle se cache dès que la souris la quitte) |
 | Meta+B | Nouvelle fenêtre Firefox |
-| (automatique) | Fenêtres inactives translucides et floutées, fenêtre active opaque · kitty, Nemo, pavucontrol, Bluetooth, réseau et swappy : seul le fond est translucide, en permanence |
+| (automatique) | Fenêtres inactives translucides et floutées, fenêtre active opaque · kitty, Nemo, pavucontrol, Bluetooth, réseau et swappy : seul le fond est translucide, en permanence · une nouvelle fenêtre ne prend pas le focus, il reste sous la souris |
 | Meta+E | Fichiers (Nemo) |
 | Meta (appuyer puis relâcher seul) | Panneau : heure, calendrier, jauges, son, luminosité, musique, alimentation |
 | Touches son / luminosité | Son par 5 %, luminosité par 10 %, avec une petite bulle (son ≤ 100 %, luminosité ≥ 5 %), même menu ouvert |

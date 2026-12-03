@@ -110,6 +110,10 @@ layer_effects "eww"    blur enable; blur_ignore_transparent enable
 layer_effects "notifications" blur enable; blur_ignore_transparent enable
 
 # ═════════════════════════ Règles de fenêtres ═════════════════════════
+# Une nouvelle fenêtre rangée ne prend pas le focus : il reste sur la fenêtre sous la souris
+# (les fenêtres flottantes — dialogues, swappy, pavucontrol — le prennent toujours)
+focus_follows_mouse yes
+no_focus [tiling]
 for_window [app_id="pavucontrol"]          floating enable, resize set 800 500
 for_window [app_id="swappy"]               floating enable
 for_window [app_id="nm-connection-editor"] floating enable
