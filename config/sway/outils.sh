@@ -501,7 +501,17 @@ cmd_osd() (
 # ════════ capture — captures d'écran (dossier ~/Images/Captures) ════════
 cmd_capture() (
     # Sélection d'une zone à la souris, ou un clic sur un écran pour le prendre en entier (-o),
-    # puis ouverture dans swappy pour annoter, copier ou enregistrer (Échap = annuler)
+    # puis ouverture dans swappy pour annoter, copier ou enregistrer (Échap = annuler).
+    # Deuxième appui pendant la sélection : tout l'écran, directement en fichier + presse-papiers.
+    if pkill -x slurp; then
+        while pgrep -x slurp >/dev/null; do sleep 0.05; done
+        sleep 0.15   # le voile de sélection doit avoir disparu de l'écran
+        mkdir -p ~/Images/Captures
+        f=~/Images/Captures/ecran_"$(date +%Y-%m-%d_%H-%M-%S)".png
+        grim - | tee "$f" | wl-copy
+        notify-send -a capture -i "$f" "Capture de l'écran" "Copiée et enregistrée dans Images/Captures"
+        exit 0
+    fi
     zone=$(slurp -o -b 0e172699 -c 4cc274ff -w 2) || exit 0
     grim -g "$zone" - | swappy -f -
 )

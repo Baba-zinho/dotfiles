@@ -105,7 +105,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/config`, 
 | Meta+R | Fenêtre de gauche à 65 % (rappuyer : retour à sa largeur d'avant) |
 | Meta+M | Échanger deux fenêtres (choisir la cible, Entrée ; Échap annule) |
 | Meta+1…0 | Bureau 1 à 10 (+Maj : y envoyer la fenêtre) · dans la barre : un point par bureau, l'actif s'étire en pilule |
-| Meta+Maj+S ou Impr | Capture d'une zone à annoter (un clic = tout l'écran) |
+| Meta+Maj+S ou Impr | Capture d'une zone à annoter (un clic = tout l'écran) · Impr deux fois : tout l'écran, copié et enregistré directement |
 | Meta+N / Meta+Maj+N | Fermer la dernière / toutes les notifications |
 | Meta + clic gauche / droit | Déplacer (aperçu bleu de l'emplacement) / redimensionner à la souris |
 
