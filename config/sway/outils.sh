@@ -7,9 +7,10 @@
 #   osd     son+|son-|muet|lumi+|lumi-         wifi      liste|etat|basculer|connecter…
 #   capture                                    bluetooth liste|etat|basculer|clic <mac>|restaurer
 #   gauche  gauche à 65 % / largeur d'avant    son       ecouter sorties|entrees · sortie|entree <nom>
-#   eco     économie d'énergie à 20 %          presse    presse-papiers (coller, épingler…)
+#   eco     économie 20 %, alertes, veille     presse    presse-papiers (coller, épingler…)
 #   flou    fenêtres inactives translucides    volume · lumi · musique : données en direct du panneau
-#   clavier bulle au changement fr/us
+#   clavier bulle au changement fr/us          usb       ouvre dans Nemo chaque clé USB montée
+#   couvercle ferme|ouvert   écran du portable éteint si écran externe
 #   confirmer demander <icône> <texte> <commande> | oui | non   fenêtre de confirmation au centre
 #
 # Chaque commande tourne dans son propre sous-shell : ses variables et fonctions restent locales.
@@ -536,29 +537,76 @@ cmd_gauche() (
 
 # ════════ eco — économie d'énergie automatique (PC portables) ════════
 cmd_eco() (
-    # Sur batterie à 20 % ou moins → profil « power-saver » ; chargeur rebranché → « balanced »
-    # Ne fait rien sur un PC fixe (pas de batterie) ou sans power-profiles-daemon
+    # eco        : sur batterie à 20 % ou moins → profil « power-saver » (si power-profiles-daemon) ;
+    #              alertes à 10 % puis 5 % (urgente) ; chargeur rebranché → « balanced »
+    # eco veille : mise en veille si le portable est sur batterie (appelé par swayidle après 15 min)
+    # Ne fait rien sur un PC fixe (pas de batterie)
     SEUIL=20
 
     for bat in /sys/class/power_supply/BAT*; do break; done
     [ -r "$bat/capacity" ] || exit 0
-    command -v powerprofilesctl >/dev/null || exit 0
 
-    eco=0
+    if [ "$1" = veille ]; then
+        read -r etat < "$bat/status"
+        [ "$etat" = Discharging ] && systemctl suspend
+        exit 0
+    fi
+
+    ppd=0; command -v powerprofilesctl >/dev/null && ppd=1
+    eco=0 alerte=100
     while true; do
         read -r niveau < "$bat/capacity"
         read -r etat   < "$bat/status"
-        if [ "$etat" = Discharging ] && [ "$niveau" -le "$SEUIL" ]; then
-            if [ "$eco" = 0 ] && powerprofilesctl set power-saver; then
+        if [ "$etat" = Discharging ]; then
+            if [ "$niveau" -le "$SEUIL" ] && [ "$eco" = 0 ] && [ "$ppd" = 1 ] && powerprofilesctl set power-saver; then
                 notify-send -i battery-caution "Économie d'énergie" "Batterie à $niveau % : mode économie activé"
                 eco=1
             fi
-        elif [ "$eco" = 1 ] && [ "$etat" != Discharging ]; then
-            powerprofilesctl set balanced
-            notify-send -i battery-good "Économie d'énergie" "Chargeur branché : mode normal rétabli"
-            eco=0
+            if [ "$niveau" -le 5 ] && [ "$alerte" -gt 5 ]; then
+                notify-send -u critical -i battery-empty "Batterie presque vide" "$niveau % : branche le chargeur, le PC va bientôt s'éteindre"
+                alerte=5
+            elif [ "$niveau" -le 10 ] && [ "$alerte" -gt 10 ]; then
+                notify-send -i battery-low "Batterie faible" "$niveau % restants : pense à brancher le chargeur"
+                alerte=10
+            fi
+        else
+            alerte=100
+            if [ "$eco" = 1 ]; then
+                powerprofilesctl set balanced
+                notify-send -i battery-good "Économie d'énergie" "Chargeur branché : mode normal rétabli"
+                eco=0
+            fi
         fi
         sleep 60
+    done
+)
+
+# ════════ couvercle — écran du portable rabattu (bindswitch lid:on / lid:off) ════════
+cmd_couvercle() (
+    # ferme  : éteint l'écran du portable seulement si un autre écran est allumé
+    # ouvert : le rallume
+    sorties=$(swaymsg -t get_outputs -r)
+    interne=$(jq -r '[.[] | select(.name | test("^(eDP|LVDS|DSI)"))][0].name // empty' <<< "$sorties")
+    [ -n "$interne" ] || exit 0
+    case "$1" in
+        ferme)
+            autres=$(jq --arg i "$interne" '[.[] | select(.name != $i and .active)] | length' <<< "$sorties")
+            [ "$autres" -gt 0 ] && swaymsg output "$interne" disable ;;
+        ouvert)
+            swaymsg output "$interne" enable ;;
+    esac
+)
+
+# ════════ usb — ouvre dans Nemo chaque clé USB ou disque monté (par udiskie) ════════
+cmd_usb() (
+    dossier=/run/media/$USER
+    avant=$(ls -1 "$dossier" 2>/dev/null)
+    while sleep 2; do
+        apres=$(ls -1 "$dossier" 2>/dev/null)
+        comm -13 <(sort <<< "$avant") <(sort <<< "$apres") | while IFS= read -r nom; do
+            [ -n "$nom" ] && nemo "$dossier/$nom" >/dev/null 2>&1 &
+        done
+        avant=$apres
     done
 )
 
@@ -628,6 +676,6 @@ cmd_confirmer() (
 # ════════ Aiguillage ════════
 commande="$1"; shift
 case "$commande" in
-    menus|wifi|bluetooth|son|presse|volume|lumi|musique|barre|osd|capture|gauche|eco|flou|clavier|confirmer) "cmd_$commande" "$@" ;;
+    menus|wifi|bluetooth|son|presse|volume|lumi|musique|barre|osd|capture|gauche|eco|flou|clavier|confirmer|couvercle|usb) "cmd_$commande" "$@" ;;
     *) echo "Usage : $0 <commande> [arguments] — voir l'en-tête de ce fichier" >&2; exit 1 ;;
 esac

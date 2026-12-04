@@ -113,6 +113,8 @@ for_window [window_role="dialog"]          floating enable
 # Translucidité : toutes les fenêtres inactives sont translucides (flou derrière), la fenêtre
 # active redevient opaque — sauf kitty, qui gère déjà sa propre transparence (outils.sh flou)
 exec ~/.config/sway/outils.sh flou
+# Vidéo ou jeu en plein écran : pas de verrouillage ni d'écran éteint
+for_window [all] inhibit_idle fullscreen
 
 # ═════════════════════════ Raccourcis ═════════════════════════
 
@@ -201,13 +203,30 @@ bindsym --locked XF86AudioMicMute      exec pactl set-source-mute @DEFAULT_SOURC
 bindsym --locked XF86MonBrightnessUp   exec ~/.config/sway/outils.sh osd lumi+
 bindsym --locked XF86MonBrightnessDown exec ~/.config/sway/outils.sh osd lumi-
 
+# ── Musique : lecture/pause, suivant, précédent (lecteur actif : Spotify, Firefox, FreeTube…) ──
+# Sans ces touches sur le clavier (souvent sur Fn + F10/F11/F12), rien ne se passe : boutons du panneau
+bindsym --locked XF86AudioPlay  exec playerctl play-pause
+bindsym --locked XF86AudioPause exec playerctl play-pause
+bindsym --locked XF86AudioNext  exec playerctl next
+bindsym --locked XF86AudioPrev  exec playerctl previous
+bindsym --locked XF86AudioStop  exec playerctl stop
+
+# ── Pavé tactile : 3 doigts vers la gauche / la droite = bureau suivant / précédent ──
+bindgesture swipe:3:left  workspace next_on_output
+bindgesture swipe:3:right workspace prev_on_output
+
+# ── Portable : écran rabattu avec un écran externe branché → l'écran du portable s'éteint ──
+# (sans écran externe, le portable se met en veille comme d'habitude)
+bindswitch --reload --locked lid:on  exec ~/.config/sway/outils.sh couvercle ferme
+bindswitch --reload --locked lid:off exec ~/.config/sway/outils.sh couvercle ouvert
+
 # ── Clavier : Meta+Espace change de disposition (fr ↔ us), avec une notification ──
 bindsym $mod+space input type:keyboard xkb_switch_layout next
 exec ~/.config/sway/outils.sh clavier
 
 # ═════════════════════════ Modes ═════════════════════════
 # Dans un mode, seuls ses propres raccourcis marchent : les captures et les touches
-# son / luminosité y sont donc répétées.
+# son / luminosité / musique y sont donc répétées.
 
 # ── Meta+M : échanger deux fenêtres ──
 # Meta+M marque la fenêtre, on choisit la cible (flèches, hjkl ou clic), Entrée échange, Échap annule
@@ -243,6 +262,10 @@ mode "menu" {
     bindsym --locked XF86AudioMicMute      exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
     bindsym --locked XF86MonBrightnessUp   exec ~/.config/sway/outils.sh osd lumi+
     bindsym --locked XF86MonBrightnessDown exec ~/.config/sway/outils.sh osd lumi-
+    bindsym --locked XF86AudioPlay  exec playerctl play-pause
+    bindsym --locked XF86AudioPause exec playerctl play-pause
+    bindsym --locked XF86AudioNext  exec playerctl next
+    bindsym --locked XF86AudioPrev  exec playerctl previous
 }
 
 # ── Fenêtre de confirmation (Meta+Maj+E, boutons d'alimentation) : Entrée confirme, Échap annule ──
@@ -272,6 +295,10 @@ mode "presse" {
     bindsym --locked XF86AudioMicMute      exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
     bindsym --locked XF86MonBrightnessUp   exec ~/.config/sway/outils.sh osd lumi+
     bindsym --locked XF86MonBrightnessDown exec ~/.config/sway/outils.sh osd lumi-
+    bindsym --locked XF86AudioPlay  exec playerctl play-pause
+    bindsym --locked XF86AudioPause exec playerctl play-pause
+    bindsym --locked XF86AudioNext  exec playerctl next
+    bindsym --locked XF86AudioPrev  exec playerctl previous
 }
 
 # ═════════════════════════ Barre ═════════════════════════
@@ -296,14 +323,22 @@ exec sh -c "sleep 1; eww open declencheur"
 # Historique du presse-papiers (Meta+V), enregistré par cliphist
 exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
-# Verrouillage auto : 5 min → lock, 10 min → écran éteint
+# Verrouillage auto : 5 min → lock, 10 min → écran éteint, 15 min → veille (portable sur batterie)
 exec swayidle -w \
     timeout 300 'swaylock -f -i ~/.local/share/wallpapers/feels.png' \
     timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    timeout 900 '~/.config/sway/outils.sh eco veille' \
     before-sleep 'swaylock -f -i ~/.local/share/wallpapers/feels.png'
 
-# PC portable : mode économie d'énergie automatique à 20 % de batterie
+# PC portable : mode économie d'énergie à 20 %, alertes batterie faible à 10 % et 5 %
 exec ~/.config/sway/outils.sh eco
+
+# Lumière nocturne : écran plus chaud (4000 K) de 20 h 30 à 7 h 30, transition en douceur
+exec wlsunset -s 20:30 -S 07:30 -t 4000 -T 6500
+
+# Clés USB et disques : montés tout seuls, avec une notification, puis ouverts dans Nemo
+exec udiskie --automount --notify --no-tray
+exec ~/.config/sway/outils.sh usb
 
 # Bluetooth : remis dans le dernier état choisi dans le menu (allumé ou coupé)
 exec ~/.config/sway/outils.sh bluetooth restaurer

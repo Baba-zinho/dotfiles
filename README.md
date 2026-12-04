@@ -88,10 +88,12 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/config`, 
 | Meta+D | Lanceur (Échap, clic ailleurs ou Meta+D pour fermer) |
 | Haut de l'écran (souris) | Afficher la barre (elle se cache dès que la souris la quitte) |
 | Meta+B | Nouvelle fenêtre Firefox |
-| (automatique) | Fenêtres inactives translucides et floutées, fenêtre active opaque · kitty, Nemo, pavucontrol, Bluetooth, réseau et swappy : seul le fond est translucide, en permanence · une nouvelle fenêtre ne prend pas le focus, il reste sous la souris |
+| (automatique) | Lumière nocturne de 20 h 30 à 7 h 30 · clés USB montées et ouvertes dans Nemo · alertes batterie à 10 % et 5 % · écran rabattu avec un écran externe : l'écran du portable s'éteint · Fenêtres inactives translucides et floutées, fenêtre active opaque · kitty, Nemo, pavucontrol, Bluetooth, réseau et swappy : seul le fond est translucide, en permanence · une nouvelle fenêtre ne prend pas le focus, il reste sous la souris |
 | Meta+E | Fichiers (Nemo) |
 | Meta (appuyer puis relâcher seul) | Panneau : heure, calendrier, jauges, son, luminosité, musique, alimentation |
 | Touches son / luminosité | Son par 5 %, luminosité par 10 %, avec une petite bulle (son ≤ 100 %, luminosité ≥ 5 %), même menu ouvert |
+| Touches lecture / suivant / précédent | Contrôlent le lecteur actif (Spotify, Firefox, FreeTube…) |
+| 3 doigts gauche / droite | Bureau suivant / précédent (pavé tactile) |
 | Meta+V | Presse-papiers (↑↓ choisir · Entrée coller · Suppr effacer · épingler) |
 | Meta+Espace | Changer la disposition du clavier (fr ↔ us) |
 | Meta+Q | Fermer la fenêtre |
@@ -99,7 +101,7 @@ Pour changer une couleur partout, modifie le même code hex dans `sway/config`, 
 | Meta+Maj+Espace | Flottante / rangée |
 | Meta+Maj+C | Recharger la config |
 | Meta+Maj+E | Quitter Sway (fenêtre de confirmation au centre : Entrée confirme, Échap annule) |
-| Meta+Échap | Verrouiller l'écran (automatique après 5 min) |
+| Meta+Échap | Verrouiller l'écran (automatique après 5 min, sauf vidéo en plein écran ; veille après 15 min sur batterie) |
 | Meta+H/J/K/L ou flèches | Changer de fenêtre (+Maj : déplacer) |
 | Meta+A | Conteneur parent |
 | Meta+R | Fenêtre de gauche à 65 % (rappuyer : retour à sa largeur d'avant) |

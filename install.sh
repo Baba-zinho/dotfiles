@@ -101,6 +101,8 @@ PAQUETS=(
     waybar kitty wofi nemo eww mako libnotify-tools
     swaybg swayidle swaylock grim slurp swappy wl-clipboard xwayland
     brightnessctl playerctl pavucontrol polkit-gnome
+    # Lumière nocturne, montage auto des clés USB, réglage des écrans à la souris
+    wlsunset udiskie wdisplays
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-user-dirs
     # Socle absent d'une installation minimale
     pipewire pipewire-pulseaudio wireplumber
