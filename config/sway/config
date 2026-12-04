@@ -4,6 +4,7 @@
 
 # ═════════════════════════ Variables ═════════════════════════
 # Palette « Feels », tirée du fond d'écran — mêmes hex dans waybar, wofi, kitty, mako et eww
+# (seules les teintes utilisées ici ; la palette complète est dans eww.scss et waybar/style.css)
 # Fonds (bleu nuit du coin gauche)
 set $bg          #0e1726
 set $bg_dark     #0b0d1a
@@ -18,20 +19,10 @@ set $fg_dark     #a8bcc8
 # Accents
 # grenouille — accent principal (focus)
 set $green       #4cc274
-# reflets clairs de la grenouille
-set $mint        #9bc8ab
 # t-shirt
 set $blue        #7393ea
-# éclats bleu-pétrole du fond
-set $cyan        #4fa8bd
 # éclats orange à droite
 set $orange      #e8894f
-# rouille / alertes
-set $red         #e5654a
-# point le plus chaud de l'orange
-set $yellow      #f2c46b
-# lèvres
-set $pink        #e39a8a
 
 # Meta (touche Windows)
 set $mod   Mod4

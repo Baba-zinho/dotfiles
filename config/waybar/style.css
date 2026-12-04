@@ -4,7 +4,6 @@
 /* ── Palette (identique à sway/config) ── */
 @define-color bg       #0e1726;
 @define-color bg_dark  #0b0d1a;
-@define-color bg_hl    #1a2f42;
 @define-color border   #2a4556;
 @define-color comment  #5f7a8c;
 @define-color fg       #dfe8ee;
@@ -16,7 +15,6 @@
 @define-color orange   #e8894f;
 @define-color red      #e5654a;
 @define-color yellow   #f2c46b;
-@define-color pink     #e39a8a;
 
 * {
     font-family: "Maple Mono NF";
