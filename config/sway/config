@@ -198,10 +198,9 @@ bindcode $mod+Shift+18 move container to workspace number 9
 bindcode $mod+Shift+19 move container to workspace number 10
 
 # ── Captures d'écran (dossier : ~/Images/Captures) ──
-# Meta+Maj+S : sélection d'une zone → ouverte dans swappy pour annoter
-bindsym $mod+Shift+s exec ~/.config/sway/outils.sh capture zone
-# Impr : tout l'écran → fichier + presse-papiers
-bindsym Print exec ~/.config/sway/outils.sh capture ecran
+# Meta+Maj+S ou Impr : sélection d'une zone (un clic = tout l'écran) → ouverte dans swappy pour annoter
+bindsym $mod+Shift+s exec ~/.config/sway/outils.sh capture
+bindsym Print exec ~/.config/sway/outils.sh capture
 
 # ── Son et luminosité (--locked = marche aussi écran verrouillé) ──
 bindsym --locked XF86AudioRaiseVolume  exec ~/.config/sway/outils.sh osd son+
@@ -245,8 +244,8 @@ mode "menu" {
     bindsym $mod+d exec ~/.config/sway/outils.sh menus ouvrir lanceur
     bindsym --whole-window button1 exec ~/.config/sway/outils.sh menus fermer
     bindsym --whole-window button3 exec ~/.config/sway/outils.sh menus fermer
-    bindsym Print        exec ~/.config/sway/outils.sh capture ecran
-    bindsym $mod+Shift+s exec ~/.config/sway/outils.sh capture zone
+    bindsym Print        exec ~/.config/sway/outils.sh capture
+    bindsym $mod+Shift+s exec ~/.config/sway/outils.sh capture
     bindsym --locked XF86AudioRaiseVolume  exec ~/.config/sway/outils.sh osd son+
     bindsym --locked XF86AudioLowerVolume  exec ~/.config/sway/outils.sh osd son-
     bindsym --locked XF86AudioMute         exec ~/.config/sway/outils.sh osd muet
@@ -274,8 +273,8 @@ mode "presse" {
     bindsym Delete exec ~/.config/sway/outils.sh presse suppr_sel
     bindsym --whole-window button1 exec ~/.config/sway/outils.sh menus fermer
     bindsym --whole-window button3 exec ~/.config/sway/outils.sh menus fermer
-    bindsym Print        exec ~/.config/sway/outils.sh capture ecran
-    bindsym $mod+Shift+s exec ~/.config/sway/outils.sh capture zone
+    bindsym Print        exec ~/.config/sway/outils.sh capture
+    bindsym $mod+Shift+s exec ~/.config/sway/outils.sh capture
     bindsym --locked XF86AudioRaiseVolume  exec ~/.config/sway/outils.sh osd son+
     bindsym --locked XF86AudioLowerVolume  exec ~/.config/sway/outils.sh osd son-
     bindsym --locked XF86AudioMute         exec ~/.config/sway/outils.sh osd muet

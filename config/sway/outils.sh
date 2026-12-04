@@ -5,7 +5,7 @@
 #   Sway / Waybar                              Menus eww
 #   barre   montrer|cacher   barre masquée     menus     ouvrir <nom>|fermer  (un menu à la fois)
 #   osd     son+|son-|muet|lumi+|lumi-         wifi      liste|etat|basculer|connecter…
-#   capture ecran|zone                         bluetooth liste|etat|basculer|clic <mac>|restaurer
+#   capture                                    bluetooth liste|etat|basculer|clic <mac>|restaurer
 #   gauche  gauche à 65 % / largeur d'avant    son       ecouter sorties|entrees · sortie|entree <nom>
 #   eco     économie d'énergie à 20 %          presse    presse-papiers (coller, épingler…)
 #   flou    fenêtres inactives translucides    volume · lumi · musique : données en direct du panneau
@@ -500,16 +500,10 @@ cmd_osd() (
 
 # ════════ capture — captures d'écran (dossier ~/Images/Captures) ════════
 cmd_capture() (
-    # capture ecran : tout l'écran → fichier + presse-papiers
-    # capture zone  : sélection d'une zone → ouverte dans swappy pour annoter (Échap = annuler)
-    case "$1" in
-        ecran)
-            mkdir -p ~/Images/Captures
-            grim - | tee ~/Images/Captures/ecran_"$(date +%Y-%m-%d_%H-%M-%S)".png | wl-copy ;;
-        zone)
-            zone=$(slurp -b 0e172699 -c 4cc274ff -w 2) || exit 0
-            grim -g "$zone" - | swappy -f - ;;
-    esac
+    # Sélection d'une zone à la souris, ou un clic sur un écran pour le prendre en entier (-o),
+    # puis ouverture dans swappy pour annoter, copier ou enregistrer (Échap = annuler)
+    zone=$(slurp -o -b 0e172699 -c 4cc274ff -w 2) || exit 0
+    grim -g "$zone" - | swappy -f -
 )
 
 # ════════ gauche — Meta+R : fenêtre de gauche à 65 % ════════
