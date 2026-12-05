@@ -20,6 +20,10 @@ MENUS='wifi|son|bluetooth|panneau|presse|confirmer'
 
 # ════════ menus — gestion des menus eww et du lanceur wofi (un seul ouvert à la fois) ════════
 cmd_menus() (
+    # Un seul appel à la fois : deux appuis rapprochés (Meta+V Meta+V…) ne se marchent plus dessus
+    # (eww open, wofi et les tâches en arrière-plan reçoivent « 9>&- » pour ne pas garder le verrou)
+    exec 9>"${XDG_RUNTIME_DIR:-/tmp}/outils-menus.lock"
+    flock -w 2 9
     ouverts=$(eww active-windows 2>/dev/null | cut -d: -f1 | grep -xE "$MENUS" | tr '\n' ' ')
 
     # Écart entre le bord droit de l'écran et celui du menu (340 px) pour le centrer sous son icône.
@@ -42,10 +46,11 @@ cmd_menus() (
 
     fermer_tout() {
         pkill -x wofi
-        [ -n "$ouverts" ] && eww close $ouverts >/dev/null 2>&1
-        swaymsg mode default >/dev/null &
+        # Ferme tous les menus, même ceux qu'eww croit déjà fermés : sinon l'un d'eux peut rester affiché
+        for w in ${MENUS//|/ }; do eww close "$w" >/dev/null 2>&1; done
+        swaymsg mode default >/dev/null
         ( eww update wifi_visible=false wifi_mdp_pour="" wifi_occupe="" bt_visible=false bt_occupe=""
-          bluetoothctl scan off ) >/dev/null 2>&1 &
+          bluetoothctl scan off ) >/dev/null 2>&1 9>&- &
     }
 
     case "$1" in
@@ -55,7 +60,8 @@ cmd_menus() (
                 if pkill -x wofi; then fermer_tout; exit 0; fi
                 eww close $ouverts >/dev/null 2>&1
                 swaymsg mode menu >/dev/null
-                wofi --show drun
+                flock -u 9   # wofi reste ouvert : libère le verrou pour qu'un autre raccourci puisse le fermer
+                wofi --show drun 9>&-
                 eww active-windows 2>/dev/null | grep -qE "^($MENUS):" || swaymsg mode default >/dev/null
                 exit 0
             fi
@@ -63,23 +69,24 @@ cmd_menus() (
             [ -n "$ouverts" ] && eww close $ouverts >/dev/null 2>&1
             [ "$nom" = presse ] && eww update presse_sel=0 presse_liste="$("$OUTILS" presse liste)"
             case "$nom" in
-                wifi|son|bluetooth) eww open "$nom" --pos "$(position "$nom")x52" ;;
-                *) eww open "$nom" ;;
+                wifi|son|bluetooth) eww open "$nom" --pos "$(position "$nom")x52" 9>&- ;;
+                *) eww open "$nom" 9>&- ;;
             esac
             pkill -x wofi
-            if [ "$nom" = presse ]; then swaymsg mode presse >/dev/null &
-            else swaymsg mode menu >/dev/null &
+            # Mode réglé tout de suite (pas en arrière-plan) : Échap et le clic ailleurs marchent à coup sûr
+            if [ "$nom" = presse ]; then swaymsg mode presse >/dev/null
+            else swaymsg mode menu >/dev/null
             fi
             case "$nom" in
                 wifi)
                     ( eww update wifi_visible=true wifi_mdp_pour="" wifi_occupe=""
                       eww update wifi_liste="$("$OUTILS" wifi liste)" wifi_on="$("$OUTILS" wifi etat)"
                       nmcli device wifi rescan; sleep 2
-                      eww update wifi_liste="$("$OUTILS" wifi liste)" ) >/dev/null 2>&1 & ;;
+                      eww update wifi_liste="$("$OUTILS" wifi liste)" ) >/dev/null 2>&1 9>&- & ;;
                 bluetooth)
                     ( eww update bt_visible=true bt_occupe=""
                       eww update bt_liste="$("$OUTILS" bluetooth liste)" bt_on="$("$OUTILS" bluetooth etat)"
-                      bluetoothctl --timeout 20 scan on ) >/dev/null 2>&1 & ;;
+                      bluetoothctl --timeout 20 scan on ) >/dev/null 2>&1 9>&- & ;;
             esac ;;
         fermer)
             fermer_tout ;;
